@@ -3,8 +3,8 @@
  "source_task": "G2-13",
  "source_version": "V7",
  "geometry_file": "blender/blockout/mascote_sculpt_v07.blend",
- "geometry_git_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
- "geometry_source_commit": "1e88ef1b1c7638048f30184609c2093f687e372a",
+ "geometry_git_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
+ "geometry_source_commit": "aae2fcb413b5ac0f7fb40f10b87a5a796baad991",
  "interface_commit": null,
  "interface_commit_note": "Preenchido fora deste arquivo, no relatório da G2-13: o contrato não pode conter o hash do próprio commit.",
  "unit": "mm",
@@ -302,7 +302,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Meião E",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   },
   {
@@ -542,7 +542,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Braço E",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   },
   {
@@ -782,7 +782,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Shorts • pelve e coxas",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   },
   {
@@ -1023,7 +1023,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Meião E",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   },
   {
@@ -1263,7 +1263,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Chuteira E",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   },
   {
@@ -1552,7 +1552,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Cabeça • focinho e mandíbula",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   },
   {
@@ -1793,7 +1793,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Meião D",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   },
   {
@@ -2033,7 +2033,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Braço D",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   },
   {
@@ -2273,7 +2273,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Shorts • pelve e coxas",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   },
   {
@@ -2514,7 +2514,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Meião D",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   },
   {
@@ -2754,7 +2754,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Chuteira D",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   },
   {
@@ -2995,7 +2995,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Camisa • caixa torácica",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   },
   {
@@ -3236,7 +3236,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Shorts • pelve e coxas",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   },
   {
@@ -3476,7 +3476,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Cauda",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   },
   {
@@ -3716,7 +3716,7 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Cauda",
-   "source_geometry_blob": "2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e",
+   "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
    "approval_status": "pending_approval"
   }
  ]
