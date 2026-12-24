@@ -27,6 +27,7 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Campo | Conteúdo |
 |---|---|
 | Agente sugerido | Claude Code |
+| Absorvida por | G2-11 |
 | Regiões editáveis | HEAD-EYE, HEAD-BROW |
 | Objetos Blender | Cabeça • focinho e mandíbula, Olho D, Olho E |
 | Regiões protegidas | todas as demais do atlas |
@@ -34,7 +35,7 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Referências | REF-002, REF-003, REF-004 |
 | Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
 | Dependências | G2-01 |
-| Objetivo geométrico | Ampliar a abertura dos olhos com aro de pálpebras e facetar os supercílios em V. |
+| Objetivo geométrico | Absorvida pela G2-11 (revisão integrada da cabeça). Objetivo original: ampliar a abertura dos olhos com aro de pálpebras e facetar os supercílios em V. |
 | Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis |
 | Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
 | Concluída quando | F-007 e F-008 resolvidos |
@@ -166,6 +167,24 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Concluída quando | F-021 resolvido |
 | Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido |
 
+## G2-11 — Revisão integrada da cabeça (absorve a G2-02)
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | HEAD-CRANIUM, HEAD-SNOUT, HEAD-EYE, HEAD-BROW, HEAD-JAW, HEAD-MOUTH, HEAD-TEETH, NECK |
+| Objetos Blender | Cabeça • focinho e mandíbula, Camisa • caixa torácica, Dentes inferiores, Dentes superiores, Gengiva inferior, Gengiva superior, Língua, Olho D, Olho E |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-001, RA-002, RA-003, RA-004, RA-005, RA-006, RA-007 |
+| Referências | REF-002, REF-003, REF-004 |
+| Entradas | blender/blockout/mascote_sculpt_v04.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
+| Dependências | G2-01, G2-03 |
+| Objetivo geométrico | Silhueta frontal em ovo com bochechas mais largas que os supercílios, supercílios dentro do contorno, olhos maiores, focinho em bulbo, queixo redondo sem anel, dentes maiores, brânquias sutis e canto da boca sem degrau. |
+| Testes | validação dimensional com os limites de PC-002 e PC-003; corpo idêntico ao da V4; topologia: malhas fechadas, sem túneis; medidas dos dentes |
+| Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
+| Concluída quando | itens 1 a 8 do pedido aprovados visualmente pelo usuário; F-005, F-007 e F-008 resolvidos |
+| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido |
+
 ## G2-10 — Integração anatômica
 
 | Campo | Conteúdo |
@@ -177,7 +196,7 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Requisitos | RNF-001, RNF-013 |
 | Referências | REF-001, REF-002, REF-003, REF-004 |
 | Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
-| Dependências | G2-01, G2-02, G2-03, G2-04, G2-05, G2-06, G2-07, G2-08, G2-09 |
+| Dependências | G2-01, G2-03, G2-11, G2-04, G2-05, G2-06, G2-07, G2-08, G2-09 |
 | Objetivo geométrico | Unificar transições, comparar as vistas e preparar a aprovação do G2. |
 | Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis; comparação de vistas e closes |
 | Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |

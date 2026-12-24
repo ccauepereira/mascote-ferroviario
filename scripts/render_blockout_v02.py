@@ -33,6 +33,8 @@ CLOSES = {
     '12_boca_frontal': ((0, 300, 163), (0, 10, 163), 40),
     '13_boca_perfil': ((-300, 12, 163), (0, 12, 163), 40),
     '14_boca_tres_quartos': ((-190, 230, 192), (-2, 14, 162), 40),
+    '15_cabeca_costas': ((0, -300, 180), (0, -5, 173), 62),
+    '16_cabeca_lateral_direita': ((300, 5, 173), (0, 5, 173), 74),
 }
 views = [(o.name, o, (640, 720)) for o in sorted(scene.objects, key=lambda o: o.name)
          if o.type == 'CAMERA']

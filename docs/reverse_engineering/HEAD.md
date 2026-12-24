@@ -20,7 +20,7 @@ Observado nas referências:
 | Volumes secundários | quilha mediana, têmporas |
 | Transições | Sem degrau para pescoço e base da nadadeira. |
 | Superfície | Lisa nos planos grandes; sulcos apenas onde há dobra anatômica. |
-| Restrições | cabeça com crista 48–53 mm de altura; largura 36–43 mm; profundidade 52–66 mm |
+| Restrições | cabeça com crista 48–53 mm de altura; largura 36–43 mm; profundidade do focinho à nuca, sem a nadadeira, 52–66 mm (PC-003); de frente, largura nas bochechas pelo menos 1,2 × a largura nos supercílios; alvo do usuário sobre leitura estimada na REF-002 |
 | Estado na V2 | Crânio e crista numa malha única; topo liso, sem quilha mediana. |
 | Critérios de aceitação | silhueta frontal e lateral reconhecível como tubarão |
 | Evidência exigida | render frontal, perfil e três quartos com material neutro; relatório de validação dimensional; comparação com REF-002/003 aprovada pelo usuário |
@@ -53,7 +53,7 @@ Observado nas referências:
 | Volumes secundários | lóbulo da ponta, recesso das narinas |
 | Transições | Funde-se às órbitas pela ponte nasal e à maxila sem vinco. |
 | Superfície | Lisa; narinas com recesso mínimo imprimível. |
-| Restrições | ponta anterior em Y 35,8–36,8 mm |
+| Restrições | ponta anterior em Y 35,8–40 mm (PC-002) |
 | Estado na V2 | Ponta rombuda que cai para baixo, narinas redondas e grandes; o conjunto lê como réptil. |
 | Critérios de aceitação | perfil cônico de tubarão nas duas laterais; narinas em fenda |
 | Evidência exigida | render frontal, perfil e três quartos com material neutro; relatório de validação dimensional; comparação com REF-002/003 aprovada pelo usuário |

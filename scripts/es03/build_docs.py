@@ -56,7 +56,8 @@ def outputs(root):
     by_id = {r['id']: r for r in regions}
 
     def task_of(region):
-        own = [t['task_id'] for t in tasks if region in t['editable_regions'] and t['task_id'] != 'G2-10']
+        own = [t['task_id'] for t in tasks
+               if region in t['editable_regions'] and t['task_id'] != 'G2-10' and not t.get('absorbed_by')]
         return own[0] if own else ('G2-10' if region != 'BASE' else 'G3')
 
     def found(region):
@@ -111,7 +112,8 @@ def outputs(root):
                  '[backlog_g2.json](../../engineering/specifications/backlog_g2.json). Na ordem sugerida:\n\n')
     for t in tasks:
         text += (f'## {t["task_id"]} — {t["title"]}\n\n'+table(['Campo', 'Conteúdo'], [
-            ['Agente sugerido', t['agent']], ['Regiões editáveis', ', '.join(t['editable_regions'])],
+            ['Agente sugerido', t['agent']], *([['Absorvida por', t['absorbed_by']]] if t.get('absorbed_by') else []),
+            ['Regiões editáveis', ', '.join(t['editable_regions'])],
             ['Objetos Blender', ', '.join(sorted({o for i in t['editable_regions'] for o in by_id[i]['blender_objects']})) or 'a criar'],
             ['Regiões protegidas', 'todas as demais do atlas' if t['protected_regions'] else '—'],
             ['Requisitos', ', '.join(t['requirements'])], ['Referências', ', '.join(t['references'])],

@@ -11,12 +11,13 @@ Projeto de uma miniatura colecionável do mascote do Ferroviário Atlético Club
 | Entregáveis finais previstos | BLEND, STL, 3MF e documentação de impressão e montagem |
 | Fluxo | GPT Work e Claude Code, com Blender e GitHub ([SKILL.md](SKILL.md)) |
 
-**Estágio atual.** Gate G1 aprovado com a V2, kit de engenharia reversa (ES-03) concluído e G2-01 (cabeça, focinho, nadadeira e pescoço) aprovada com ressalvas na V3. A G2-03 (mandíbula, gengivas e dentes) foi aprovada como etapa intermediária na V4. Os gates G2, G3 e G4 estão pendentes.
+**Estágio atual.** Gate G1 aprovado com a V2, kit de engenharia reversa (ES-03) concluído e G2-01 (cabeça, focinho, nadadeira e pescoço) aprovada com ressalvas na V3. A G2-03 (mandíbula, gengivas e dentes) foi aprovada como etapa intermediária na V4. A revisão integrada da cabeça (G2-11) está na V5 e aguarda aprovação visual. Os gates G2, G3 e G4 estão pendentes.
 
 - [Retomar o projeto: handoff do G2](docs/reverse_engineering/HANDOFF_G2.md)
 - [Kit de engenharia reversa](docs/reverse_engineering/README.md): atlas por região, conflitos e backlog
 - [Malha V2, base aprovada do G1](blender/blockout/mascote_blockout_v02.blend)
 - [Malha V3 da G2-01](blender/blockout/mascote_sculpt_v03.blend), [parecer](reports/claude_g2_01_review.md) e [validação](reports/sculpt_v03_validation.md)
+- [Malha V5 da revisão integrada](blender/blockout/mascote_sculpt_v05.blend), [parecer](reports/claude_g2_11_review.md) e [validação](reports/sculpt_v05_validation.md)
 - [Malha V4 da G2-03](blender/blockout/mascote_sculpt_v04.blend), [parecer](reports/claude_g2_03_review.md) e [validação](reports/sculpt_v04_validation.md)
 - [Parecer e ressalvas do G1](reports/claude_g1_review.md) e [validação geométrica da V2](reports/blockout_v02_validation.md)
 

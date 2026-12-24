@@ -42,7 +42,8 @@
    "geometric_constraints": [
     "cabeça com crista 48–53 mm de altura",
     "largura 36–43 mm",
-    "profundidade 52–66 mm"
+    "profundidade do focinho à nuca, sem a nadadeira, 52–66 mm (PC-003)",
+    "de frente, largura nas bochechas pelo menos 1,2 × a largura nos supercílios; alvo do usuário sobre leitura estimada na REF-002"
    ],
    "v02_state": "Crânio e crista numa malha única; topo liso, sem quilha mediana.",
    "acceptance": [
@@ -93,7 +94,7 @@
     "M-HEAD-DEPTH"
    ],
    "geometric_constraints": [
-    "ponta anterior em Y 35,8–36,8 mm"
+    "ponta anterior em Y 35,8–40 mm (PC-002)"
    ],
    "v02_state": "Ponta rombuda que cai para baixo, narinas redondas e grandes; o conjunto lê como réptil.",
    "acceptance": [
@@ -145,7 +146,8 @@
     "M-EYE-HEIGHT"
    ],
    "geometric_constraints": [
-    "simetria bilateral"
+    "simetria bilateral",
+    "área visível de cada olho 6–7 mm de largura por 4–5 mm de altura (pedido do usuário)"
    ],
    "v02_state": "Globo recuado com pálpebra inferior discreta e área visível pequena.",
    "acceptance": [
@@ -194,7 +196,8 @@
     "M-EYE-SPACING"
    ],
    "geometric_constraints": [
-    "não elevar a crista nem alargar a cabeça além dos limites"
+    "não elevar a crista nem alargar a cabeça além dos limites",
+    "dentro do contorno frontal da cabeça, sem sair para os lados"
    ],
    "v02_state": "Arcos arredondados em forma de rolo, ponta externa bulbosa.",
    "acceptance": [
@@ -353,7 +356,8 @@
    "geometric_constraints": [
     "proposta de modelagem: 16 superiores e 14 inferiores (não é contagem observada)",
     "largura aparente estimada: central ≈2,0 mm, cantos ≈0,8 mm; o mínimo de trabalho do risco é 0,9–1,0 mm",
-    "largura mínima de 0,9 mm medida a 1 mm da ponta, com a raiz dentro da gengiva"
+    "largura mínima de 0,9 mm medida a 1 mm da ponta, com a raiz dentro da gengiva",
+    "V5: a pedido do usuário, bases maiores e quase encostadas, par central de cima maior e dente da frente entre 1/4 e 1/3 da abertura da boca"
    ],
    "v02_state": "Ausentes.",
    "acceptance": [

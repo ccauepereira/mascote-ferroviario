@@ -164,7 +164,7 @@
     "alteração em arquivo protegido"
    ],
    "handoff_target": "GPT Work",
-   "objective": "Ampliar a abertura dos olhos com aro de pálpebras e facetar os supercílios em V.",
+   "objective": "Absorvida pela G2-11 (revisão integrada da cabeça). Objetivo original: ampliar a abertura dos olhos com aro de pálpebras e facetar os supercílios em V.",
    "completion_criteria": [
     "F-007 e F-008 resolvidos"
    ],
@@ -172,7 +172,8 @@
     "REF-002",
     "REF-003",
     "REF-004"
-   ]
+   ],
+   "absorbed_by": "G2-11"
   },
   {
    "task_id": "G2-03",
@@ -782,6 +783,102 @@
    ]
   },
   {
+   "task_id": "G2-11",
+   "title": "Revisão integrada da cabeça (absorve a G2-02)",
+   "agent": "Claude Code",
+   "source_branch": "main",
+   "source_commit": "226a76eed950422dfe28b6a920c4273066170237",
+   "requirements": [
+    "RA-001",
+    "RA-002",
+    "RA-003",
+    "RA-004",
+    "RA-005",
+    "RA-006",
+    "RA-007"
+   ],
+   "input_files": [
+    "blender/blockout/mascote_sculpt_v04.blend",
+    "engineering/specifications/anatomy_regions.json",
+    "engineering/quality/v02_findings.csv"
+   ],
+   "editable_files": [
+    "blender/blockout/mascote_sculpt_v05.blend",
+    "scripts/sculpt_v05/"
+   ],
+   "protected_files": [
+    "blender/blockout/mascote_blockout_v01.blend",
+    "blender/blockout/mascote_blockout_v02.blend",
+    "blender/blockout/mascote_sculpt_v03.blend",
+    "blender/blockout/mascote_sculpt_v04.blend"
+   ],
+   "editable_regions": [
+    "HEAD-CRANIUM",
+    "HEAD-SNOUT",
+    "HEAD-EYE",
+    "HEAD-BROW",
+    "HEAD-JAW",
+    "HEAD-MOUTH",
+    "HEAD-TEETH",
+    "NECK"
+   ],
+   "protected_regions": [
+    "HEAD-FIN",
+    "TORSO-CHEST",
+    "ARM-SHOULDER",
+    "ARM-UPPER",
+    "ARM-FOREARM",
+    "HAND",
+    "LEG-THIGH",
+    "LEG-KNEE",
+    "LEG-CALF",
+    "CLOTH-SHIRT",
+    "CLOTH-SHORTS",
+    "CLOTH-SOCKS",
+    "CLEAT",
+    "TAIL",
+    "EMBLEM",
+    "BASE"
+   ],
+   "dependencies": [
+    "G2-01",
+    "G2-03"
+   ],
+   "expected_outputs": [
+    "nova versão do BLEND",
+    "renders antes e depois",
+    "relatório de regressão"
+   ],
+   "required_tests": [
+    "validação dimensional com os limites de PC-002 e PC-003",
+    "corpo idêntico ao da V4",
+    "topologia: malhas fechadas, sem túneis",
+    "medidas dos dentes"
+   ],
+   "required_evidence": [
+    "renders com material neutro nas mesmas câmeras",
+    "validação dimensional",
+    "lista de vértices ou objetos alterados"
+   ],
+   "quality_gate": "G2",
+   "stop_conditions": [
+    "conflito sem decisão que afete a região",
+    "dimensão fora de modeling_constraints.json",
+    "alteração em arquivo protegido"
+   ],
+   "handoff_target": "usuário, para aprovação visual",
+   "objective": "Silhueta frontal em ovo com bochechas mais largas que os supercílios, supercílios dentro do contorno, olhos maiores, focinho em bulbo, queixo redondo sem anel, dentes maiores, brânquias sutis e canto da boca sem degrau.",
+   "completion_criteria": [
+    "itens 1 a 8 do pedido aprovados visualmente pelo usuário",
+    "F-005, F-007 e F-008 resolvidos"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003",
+    "REF-004"
+   ]
+  },
+  {
    "task_id": "G2-10",
    "title": "Integração anatômica",
    "agent": "Claude Code",
@@ -834,8 +931,8 @@
    ],
    "dependencies": [
     "G2-01",
-    "G2-02",
     "G2-03",
+    "G2-11",
     "G2-04",
     "G2-05",
     "G2-06",

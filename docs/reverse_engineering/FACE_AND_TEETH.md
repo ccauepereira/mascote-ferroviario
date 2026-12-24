@@ -4,7 +4,7 @@
 
 ## HEAD-EYE — Olhos e órbitas
 
-Prioridade P2 · estado na V2: `refined_v02` · tarefa G2-02 · requisitos RA-003 · referências REF-002, REF-003
+Prioridade P2 · estado na V2: `refined_v02` · tarefa G2-11 · requisitos RA-003 · referências REF-002, REF-003
 
 Objetos Blender: Cabeça • focinho e mandíbula, Olho D, Olho E
 
@@ -20,7 +20,7 @@ Observado nas referências:
 | Volumes secundários | pálpebra superior e inferior, íris em relevo |
 | Transições | Aro contínuo com bochecha e supercílio. |
 | Superfície | Lisa; íris definida por relevo ou cor. |
-| Restrições | simetria bilateral |
+| Restrições | simetria bilateral; área visível de cada olho 6–7 mm de largura por 4–5 mm de altura (pedido do usuário) |
 | Estado na V2 | Globo recuado com pálpebra inferior discreta e área visível pequena. |
 | Critérios de aceitação | olhar intenso sem depender de cor; área visível comparável à REF-002 |
 | Evidência exigida | render frontal, perfil e três quartos com material neutro; relatório de validação dimensional; comparação com REF-002/003 aprovada pelo usuário |
@@ -41,7 +41,7 @@ Divergências da V2:
 
 ## HEAD-BROW — Supercílios
 
-Prioridade P2 · estado na V2: `refined_v02` · tarefa G2-02 · requisitos RA-003 · referências REF-002, REF-003
+Prioridade P2 · estado na V2: `refined_v02` · tarefa G2-11 · requisitos RA-003 · referências REF-002, REF-003
 
 Objetos Blender: Cabeça • focinho e mandíbula
 
@@ -58,7 +58,7 @@ Observado nas referências:
 | Volumes secundários | vinco superior, vale central |
 | Transições | Contínuo com testa e ponte nasal. |
 | Superfície | Planos suaves com um vinco legível. |
-| Restrições | não elevar a crista nem alargar a cabeça além dos limites |
+| Restrições | não elevar a crista nem alargar a cabeça além dos limites; dentro do contorno frontal da cabeça, sem sair para os lados |
 | Estado na V2 | Arcos arredondados em forma de rolo, ponta externa bulbosa. |
 | Critérios de aceitação | inclinação em V e pontas angulosas visíveis de frente e três quartos |
 | Evidência exigida | render frontal, perfil e três quartos com material neutro; relatório de validação dimensional; comparação com REF-002/003 aprovada pelo usuário |
@@ -170,7 +170,7 @@ Observado nas referências:
 | Volumes secundários | par de dentes maiores |
 | Transições | Base de cada dente fundida à gengiva e, se preciso, aos vizinhos. |
 | Superfície | Faces lisas, pontas arredondadas para FDM. |
-| Restrições | proposta de modelagem: 16 superiores e 14 inferiores (não é contagem observada); largura aparente estimada: central ≈2,0 mm, cantos ≈0,8 mm; o mínimo de trabalho do risco é 0,9–1,0 mm; largura mínima de 0,9 mm medida a 1 mm da ponta, com a raiz dentro da gengiva |
+| Restrições | proposta de modelagem: 16 superiores e 14 inferiores (não é contagem observada); largura aparente estimada: central ≈2,0 mm, cantos ≈0,8 mm; o mínimo de trabalho do risco é 0,9–1,0 mm; largura mínima de 0,9 mm medida a 1 mm da ponta, com a raiz dentro da gengiva; V5: a pedido do usuário, bases maiores e quase encostadas, par central de cima maior e dente da frente entre 1/4 e 1/3 da abertura da boca |
 | Estado na V2 | Ausentes. |
 | Critérios de aceitação | duas arcadas visíveis de frente e nos perfis; nenhum dente abaixo da espessura calibrada |
 | Evidência exigida | closes frontal e laterais; medição de largura mínima; cupom impresso no G3/G4 |
