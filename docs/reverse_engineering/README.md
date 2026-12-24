@@ -6,7 +6,7 @@ Não altera geometria e não aprova o G2.
 ## Ordem de leitura
 
 1. [Especificação mestre](MASTER_SPEC.md): coordenadas, referências, prioridades e limites.
-2. [Handoff para o G2](HANDOFF_G2.md) e [backlog](BACKLOG_G2.md).
+2. [Handoff para o G2](HANDOFF_G2.md) e [backlog G2](BACKLOG_G2.md); [backlog G3/G4](BACKLOG_G3_G4.md) e [ROADMAP](../roadmap/ROADMAP.md) para a fase de produção.
 3. Rosto e pescoço: [catálogo de detalhes e medidas de expressão](FACE_DETAILS.md).
 4. Atlas da região em que vai trabalhar: [cabeça](HEAD.md), [face e dentes](FACE_AND_TEETH.md),
    [braços e mãos](ARMS_AND_HANDS.md), [pernas](LEGS.md), [roupa](CLOTHING.md),
