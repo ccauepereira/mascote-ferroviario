@@ -17,7 +17,7 @@ KEEP_ABOVE = 89.0      # acima desta altura o eixo é o mesmo da V7 (a interface
 # Depois da raiz: (x, y, z, raio no plano). X− é o lado esquerdo do mascote.
 TURN = [(-6.3, -28, 86.6, 8.6), (-12.8, -31.5, 81.4, 9.5), (-18, -34.5, 71.5, 10.0), (-21.5, -35.5, 60, 10.0), (-24.5, -36, 49.5, 9.5),
         (-31.5, -36.5, 45, 8.8), (-39, -38.5, 46.5, 7.8), (-44.5, -41, 52, 6.5), (-46.5, -43, 59, 4.9),
-        (-45.8, -44.5, 64.5, 3.0), (-44.6, -45.2, 67.6, .9)]
+        (-45.8, -44.5, 64.2, 3.0), (-44.6, -45.2, 67.1, .9)]
 OFFSET = 200.0         # o motor espelha em X; a cauda é calculada longe do eixo para não se duplicar
 ROOT_AT, ROOT_UP = (-22.14, 90.499), (.3264, .9452)     # (y, z) e normal (y, z) de tail_root no contrato
 MARGIN = 2.5           # o trecho novo termina esta distância abaixo do plano da raiz
