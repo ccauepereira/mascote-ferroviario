@@ -1,0 +1,31 @@
+name: DOC-01 validation
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install schema validator
+        run: python -m pip install jsonschema
+      - name: Regenerate derived docs
+        run: python3 scripts/es03/build_docs.py
+      - name: Ensure derived files are current
+        run: git diff --exit-code
+      - name: Validate kit
+        run: python3 scripts/es03/validate_kit.py
+      - name: Run tests
+        run: python3 -m unittest discover -s tests/es03 -v
+      - name: Verify agent architecture
+        run: python3 scripts/check_agent_architecture.py
