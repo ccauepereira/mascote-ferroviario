@@ -14,4 +14,4 @@ M-SHOE-WIDTH,Largura de uma chuteira,front,25.77,26.50,26.75,0.98,2.00,sim,refer
 M-SHOE-LENGTH,Comprimento da chuteira no perfil,side_left,38.39,48.50,40.00,1.61,3.94,sim,reference_estimate,"extensão em Y, não ao longo do pé"
 M-CHEST-DEPTH,Profundidade do peito,side_left,52.17,45.25,53.25,1.08,3.94,sim,reference_estimate,
 M-TAIL-TIP-HEIGHT,Altura da ponta da cauda,side_left,76.04,59.88,76.62,0.58,3.94,sim,reference_estimate,
-M-TAIL-LOW-HEIGHT,Altura do arco inferior da cauda,side_left,42.32,16.88,41.88,-0.45,3.94,sim,reference_estimate,
+M-TAIL-LOW-HEIGHT,Altura do arco inferior da cauda,side_left,42.32,16.88,41.62,-0.70,3.94,sim,reference_estimate,

@@ -37,17 +37,17 @@ Panturrilhas (meião),front,2.57,5.84,8.50,0.65,1.58,1.90,0.75,1.00,2.00,sim,mel
 Panturrilhas (meião),back,4.52,11.86,17.59,0.31,0.79,1.46,0.50,1.97,3.94,sim,melhorou,reference_estimate
 Panturrilhas (meião),side_left,4.30,7.25,8.39,0.16,0.35,0.50,0.25,1.97,3.94,sim,melhorou,reference_estimate
 Panturrilhas (meião),side_right,5.29,7.79,8.72,0.46,0.79,0.90,0.25,1.97,3.94,sim,melhorou,reference_estimate
-Tornozelos (meião),todas,2.68,6.75,8.49,0.55,1.50,3.01,0.50,1.66,3.32,sim,melhorou,reference_estimate
-Tornozelos (meião),front,2.87,6.75,7.36,0.49,1.12,1.35,0.50,1.00,2.00,sim,melhorou,reference_estimate
-Tornozelos (meião),back,1.89,5.15,7.29,0.59,2.25,3.01,0.25,1.97,3.94,sim,melhorou,reference_estimate
-Tornozelos (meião),side_left,2.80,7.60,8.49,0.30,1.00,1.06,0.25,1.97,3.94,sim,melhorou,reference_estimate
-Tornozelos (meião),side_right,3.92,7.39,8.11,0.81,1.50,1.77,1.00,1.97,3.94,sim,melhorou,reference_estimate
-Chuteiras,todas,2.11,6.33,9.06,0.56,1.27,3.00,0.69,1.66,3.32,sim,melhorou,reference_estimate
-Chuteiras,front,2.18,6.25,7.43,0.49,1.06,1.35,0.50,1.00,2.00,sim,melhorou,reference_estimate
-Chuteiras,back,0.79,2.30,3.25,0.66,1.95,3.00,1.00,1.97,3.94,sim,melhorou,reference_estimate
-Chuteiras,side_left,3.49,7.75,9.06,0.38,1.00,1.06,0.50,1.97,3.94,sim,melhorou,reference_estimate
-Chuteiras,side_right,2.56,5.88,8.07,0.70,1.27,1.60,0.75,1.97,3.94,sim,melhorou,reference_estimate
-Cauda,todas,10.92,38.30,45.91,0.68,1.46,4.01,0.75,1.97,3.94,sim,melhorou,reference_estimate
-Cauda,back,16.84,45.55,45.91,0.70,1.46,2.25,1.25,1.97,3.94,sim,melhorou,reference_estimate
-Cauda,side_left,7.12,26.30,28.18,0.73,1.77,4.01,0.50,1.97,3.94,sim,melhorou,reference_estimate
-Cauda,side_right,7.13,25.90,27.97,0.62,1.06,3.82,0.50,1.97,3.94,sim,melhorou,reference_estimate
+Tornozelos (meião),todas,2.68,6.75,8.49,0.55,1.50,2.70,0.44,1.66,3.31,sim,melhorou,reference_estimate
+Tornozelos (meião),front,2.87,6.75,7.36,0.52,1.00,1.25,0.50,1.00,2.00,sim,melhorou,reference_estimate
+Tornozelos (meião),back,1.89,5.15,7.29,0.58,2.14,2.70,0.25,1.97,3.94,sim,melhorou,reference_estimate
+Tornozelos (meião),side_left,2.80,7.60,8.49,0.31,0.90,1.25,0.25,1.97,3.94,sim,melhorou,reference_estimate
+Tornozelos (meião),side_right,3.92,7.39,8.11,0.78,1.25,1.60,0.75,1.97,3.94,sim,melhorou,reference_estimate
+Chuteiras,todas,2.11,6.33,9.06,0.59,1.41,2.70,0.69,1.66,3.32,sim,melhorou,reference_estimate
+Chuteiras,front,2.18,6.25,7.43,0.55,1.06,1.77,0.50,1.00,2.00,sim,melhorou,reference_estimate
+Chuteiras,back,0.79,2.30,3.25,0.67,1.95,2.70,1.00,1.97,3.94,sim,melhorou,reference_estimate
+Chuteiras,side_left,3.49,7.75,9.06,0.36,1.00,1.25,0.50,1.97,3.94,sim,melhorou,reference_estimate
+Chuteiras,side_right,2.56,5.88,8.07,0.74,1.25,1.68,0.75,1.97,3.94,sim,melhorou,reference_estimate
+Cauda,todas,10.92,38.30,45.91,0.69,1.50,4.01,0.83,1.97,3.94,sim,melhorou,reference_estimate
+Cauda,back,16.84,45.55,45.91,0.68,1.25,2.00,1.50,1.97,3.94,sim,melhorou,reference_estimate
+Cauda,side_left,7.12,26.30,28.18,0.75,1.77,4.01,0.50,1.97,3.94,sim,melhorou,reference_estimate
+Cauda,side_right,7.13,25.90,27.97,0.65,1.12,3.82,0.50,1.97,3.94,sim,melhorou,reference_estimate

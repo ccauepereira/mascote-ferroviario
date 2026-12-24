@@ -126,15 +126,16 @@ def sock_top(x, y):
     return 53.5+.12*(x-21)-.1*(y+6)
 
 
+_MOUTH = curve([(-20, 29.5), (-5, 29.2), (-1.5, 27.7), (3, 25.6), (7, 27.6), (11, 31.2), (15, 32.5), (40, 33)])
+
+
 def shoe_top(x, y):
     """Boca da chuteira ao longo do pé: contraforte atrás, rebaixo no tornozelo e língua na frente."""
     a = ((x-HEEL[0])*(TOE[0]-HEEL[0])+(y-HEEL[1])*(TOE[1]-HEEL[1]))/math.dist(HEEL, TOE)
-    pts = [(-19, 29.4), (-3.2, 29.2), (0, 26.8), (3, 25.4), (6.2, 26.8), (8.9, 29.6), (11, 31.6), (14.5, 32.5), (40, 33)]
-    for (p, u), (q, v) in zip(pts, pts[1:]):
-        if a <= q:
-            t = (max(a, p)-p)/(q-p)
-            return u+(v-u)*t*t*(3-2*t)
-    return pts[-1][1]
+    lo, hi, step, table = _MOUTH
+    k = (min(max(a, lo), hi)-lo)/step
+    n = min(int(k), len(table)-2)
+    return table[n][0]+(k-n)*(table[n+1][0]-table[n][0])
 
 
 # ------------------------------------------------------------------ peças
