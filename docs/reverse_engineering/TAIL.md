@@ -4,7 +4,7 @@
 
 ## TAIL — Cauda
 
-Prioridade P1 · estado na V2: `refined_v02` · tarefa G2-09 · requisitos RA-017 · referências REF-003, REF-002, REF-001
+Prioridade P1 · estado na V2: `refined_v02` · tarefa G2-13 · requisitos RA-017 · referências REF-003, REF-002, REF-001
 
 Objetos Blender: Cauda, Shorts • pelve e coxas
 
