@@ -7,7 +7,7 @@ Claude Code.
 G2-01 (cabeça, focinho, nadadeira dorsal e pescoço). Achados F-003, F-004, F-006 e F-009 atendidos na avaliação técnica; **a aprovação visual do usuário está pendente** e o G2 como um todo continua aberto.
 
 ## Branch e commit de entrega
-Branch feat/g2-01-cabeca-focinho-dorsal-pescoco, **só local, não publicada**, a partir de feat/es03-reverse-engineering-kit em 742489b (a branch remota avançou depois para 3c6acf4, com a decisão da cauda). O commit de entrega é o HEAD que contém este handoff. Sem merge.
+Branch feat/g2-01-cabeca-focinho-dorsal-pescoco, publicada em origin a pedido do usuário, a partir de feat/es03-reverse-engineering-kit em 742489b (a branch remota avançou depois para 3c6acf4, com a decisão da cauda). O commit de entrega é o HEAD que contém este handoff. Sem merge.
 
 Há uma entrega paralela da mesma tarefa em origin/feat/g2-01-head-fin-neck (9830b89), feita ao mesmo tempo. **Recomendo seguir com ela**: nadadeira maior e com ponta mais espessa, narinas mais legíveis. Esta branch fica como alternativa e não deve ser integrada junto com a outra: as duas criam blender/blockout/mascote_sculpt_v03.blend.
 
@@ -45,6 +45,7 @@ scripts/validate_sculpt_v03.py: blobs de V1 e V2, objetos protegidos, zonas prot
 reports/sculpt_v03_validation.md e inspection/sculpt_v03/ (antes/, depois/ e comparacao.png). A comparação com REF-002/003 foi feita localmente e não é publicada.
 
 ## Problemas pendentes
+- O focinho continua bem mais curto que o da REF-003, nesta entrega e na paralela. O supercílio, protegido, avança sobre ele (G2-02), e a mandíbula é longa (G2-03).
 - Aprovação visual do usuário. Os status em engineering/quality/v02_findings.csv continuam `open` até lá.
 - F-005 (G2-03): a mandíbula segue longa. O lábio superior ficou alinhado ao queixo (Y 32,5 e 32,6 nas alturas medidas); na referência a arcada superior passa à frente. Encurtar a mandíbula deve acompanhar novo ajuste do lábio.
 - F-007 e F-008 (G2-02): olhos e supercílios como na V2.
