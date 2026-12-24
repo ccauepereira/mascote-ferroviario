@@ -23,7 +23,8 @@ particular, na mesma escala, porque as referências não podem ser publicadas (R
 - Olhos, supercílios, mandíbula e boca estão nas posições da V2, vértice a vértice.
 - A camisa não mudou. O pescoço é o da V2 até Z 155 e até Z 162 na nuca, para a gola continuar assentada.
 - O canto do lábio superior à frente de Y 23 pertence à maxila e acompanhou o focinho.
-- A ponta da nadadeira tem cerca de 3,4 mm de espessura. A resistência impressa não foi testada.
+- Espessura da nadadeira: 2,6 a 3,6 mm na ponta (Z 197 a 198,5, a 1 mm da borda) e cerca de 7 mm na base. O
+  contorno é arredondado e afina até zero. A resistência impressa não foi testada.
 - Só Blender 4.0.2 foi usado. A 4.3.2 continua sem verificação.
 
 ## Como refazer
