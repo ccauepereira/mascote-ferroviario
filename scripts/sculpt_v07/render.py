@@ -33,6 +33,8 @@ CLOSES = {
     '39_cauda_perfil': ((-300, -28, 78), (0, -28, 78), 76),
     '40_tronco_e_cintura': ((110, 280, 130), (0, 0, 118), 100),
     '41_cintura_costas': ((-90, -280, 140), (0, -8, 112), 100),
+    '42_cauda_tres_quartos': ((-230, -250, 120), (-22, -28, 68), 98),
+    '43_cauda_perfil_inteira': ((-300, -30, 70), (0, -30, 70), 96),
 }
 views = [(o.name, o, (640, 720)) for o in sorted(scene.objects, key=lambda o: o.name) if o.type == 'CAMERA']
 for name, (pos, target, width) in CLOSES.items():
