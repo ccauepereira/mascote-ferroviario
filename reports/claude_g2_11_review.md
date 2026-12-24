@@ -12,6 +12,11 @@ A cabeça é uma forma nova (`scripts/sculpt_v05/shape.py`), sem mistura com as 
 aprovações anteriores de crânio, focinho e pescoço deixam de valer para a forma e precisam ser refeitas na V5. A
 nadadeira usa o mesmo campo da V3: acima de Z 194 os vértices coincidem com os da V4.
 
+## Decisão do usuário
+
+Em 24/12/2026 a V5 foi aprovada **como base**: o contorno de frente e de perfil está aprovado. A expressão e os
+detalhes do rosto e do pescoço ficam para a tarefa seguinte (V6).
+
 ## Situação dos itens do pedido
 
 | Item | O que mudou | Medida | O que ainda difere ou não foi medido |

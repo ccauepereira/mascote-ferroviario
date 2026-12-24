@@ -4,10 +4,10 @@
 Claude Code.
 
 ## Tarefa concluída
-G2-11: revisão integrada da cabeça, que absorve a G2-02. Entrega técnica sem pendência numérica; **a aprovação visual do usuário está pendente.** Antes dela, a G2-03 foi aprovada como etapa intermediária e integrada na main (226a76e).
+G2-11: revisão integrada da cabeça, que absorve a G2-02. **Aprovada pelo usuário em 24/12/2026 como base**: o contorno de frente e de perfil está aprovado; a expressão e os detalhes ficam para a tarefa seguinte. Antes dela, a G2-03 foi aprovada como etapa intermediária e integrada na main (226a76e).
 
 ## Branch e commit de entrega
-feat/g2-head-integrated, criada da main em 226a76e. O commit de entrega é o que contém este registro. Sem merge.
+feat/g2-head-integrated, criada da main em 226a76e. Entrega em a45b91a; integrada na main com este registro, por autorização do usuário.
 
 ## Versão da malha
 blender/blockout/mascote_sculpt_v05.blend, derivada de blender/blockout/mascote_sculpt_v04.blend.
@@ -31,7 +31,7 @@ scripts/sculpt_v05/validate.py em Blender 4.0.2 sem pendência, com reprovação
 reports/sculpt_v05_validation.md, reports/claude_g2_11_review.md e inspection/sculpt_v05/.
 
 ## Problemas pendentes
-Aprovação visual da V5, que refaz também a de crânio, focinho e pescoço. F-001, F-002, F-005, F-007 e F-008 continuam open até ela. C-MOUTH-001 para o G3. Malhas da boca e olhos sem união com a cabeça, sem fatiamento nem cupom. Blender 4.3.2 sem verificação.
+Expressão e detalhes do rosto e do pescoço (olhos, supercílios, queixo, dobras de sorriso, brânquias e dentes). F-001, F-002, F-005, F-007 e F-008 continuam open. C-MOUTH-001 para o G3. Malhas da boca e olhos sem união com a cabeça, sem fatiamento nem cupom. Blender 4.3.2 sem verificação.
 
 ## Próxima tarefa recomendada
-Aprovação visual da V5. Depois, G2-04 (tronco e braços superiores).
+Expressão e detalhes do rosto e do pescoço (V5 → V6), na branch feat/g2-11-face-details.
