@@ -11,7 +11,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent/'sculpt_v06'), str(HERE.parent)]
-from mesh import Field, chain, polygonize, smooth  # noqa: E402
+from mesh import Field, chain, polygonize  # noqa: E402
+from v02_field import spline  # noqa: E402
 
 SOLE = 12.0
 
@@ -251,20 +252,21 @@ def shoe():
 
 
 # Linha média da cauda no plano sagital (y, z, raio no plano), pela REF-003.
-TAIL = [(-13, 103, 4.4), (-17.5, 98.6, 5.6), (-21.6, 92, 7), (-23.7, 84.5, 8.4), (-25, 76, 9.5), (-28, 68.4, 10), (-33.4, 63.7, 9.8), (-39.4, 64.4, 8.9),
+TAIL = [(-13, 103, 4.4), (-17.5, 98.6, 5.6), (-21.6, 92, 7), (-23.7, 84.5, 8.4), (-25, 76, 9.5), (-28, 68.4, 10), (-33.4, 63.9, 9.5), (-39.4, 64.6, 8.7),
         (-44.2, 68.6, 7.4), (-46.9, 74.4, 5.4), (-47.6, 80.4, 3.6), (-47.2, 85, 2.1), (-46.6, 87.6, .95)]
 FLAT = 1.13                                  # a cauda é mais alta que larga: 19,6 × 17,2 mm na barriga
 
 
 def tail():
+    """Dois trechos do mesmo tubo, unidos no fundo do gancho para a curva interna não formar vinco."""
     s = Field()
-    tube = chain([(0, y, z, r) for y, z, r in TAIL], 8)
-
-    def f(x, y, z):
-        return tube(x*FLAT, y, z)
-    f.bound = tube.bound
-    f.clip = lambda p, r: _scaled(tube.clip((p[0]*FLAT, p[1], p[2]), r*FLAT), tube.bound)
-    s.add(f)
+    line = spline([(0, y, z, r) for y, z, r in TAIL], 8)
+    low = min(range(len(line)), key=lambda i: line[i][2])
+    for part in (line[:low+1], line[low:]):
+        tube = chain(part, 1)
+        f = _scaled(tube, tube.bound)
+        f.clip = lambda p, r, tube=tube: _scaled(tube.clip((p[0]*FLAT, p[1], p[2]), r*FLAT), tube.bound)
+        s.add(f, 3)
     return s
 
 
@@ -311,7 +313,7 @@ PIECES = {
     'Shorts • pelve e coxas': (shorts, (-35, -28, 62), (35, 21, 107), .55, False),
     'Cauda': (tail, (-12, -56, 50), (12, -4, 110), .5, False),
     'Braço': (arm, (25, -28, 74), (57, 17, 142), .45, True),
-    'Perna': (leg, (3, -21, 22), (35, 14, 79), .45, True),
+    'Perna': (leg, (3, -21, 22), (35, 14, 84), .45, True),
     'Meião': (sock, (6, -22, 22), (36, 10, 60), .45, True),
     'Chuteira': (shoe, (13, -19, 10), (46, 26, 36), .45, True),
 }

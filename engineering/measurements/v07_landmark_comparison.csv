@@ -1,0 +1,17 @@
+metric_id,name,view,reference_mm,v6_mm,v7_mm,v7_deviation_mm,tolerance_mm,within,source_type,notes
+M-SHOULDER-WIDTH,Largura dos deltoides em Z 143,front,87.53,93.50,86.50,-1.03,2.00,sim,reference_estimate,altura do marco ARM-SHOULDER-001/002
+M-ARM-WIDTH,Largura total com os braços,front,107.20,107.50,107.00,-0.20,2.00,sim,reference_estimate,
+M-WAIST-WIDTH,"Largura da cintura em Z 102,5",front,45.69,51.00,44.00,-1.69,2.00,sim,reference_estimate,
+M-WAIST-HEIGHT,"Altura da barra da camisa sobre o cós, no eixo",front,88.40,82.88,88.62,0.22,2.00,sim,reference_estimate,
+M-SHORTS-HEM-WIDTH,"Largura do short na bainha, em Z 69,5",front,62.87,60.00,62.50,-0.37,2.00,sim,reference_estimate,
+M-SHORTS-HEM-HEIGHT,Altura do ponto baixo da bainha,front,54.41,51.12,53.88,-0.53,2.00,sim,reference_estimate,
+M-SOCKTOP-HEIGHT,Altura do ponto alto da borda do meião,front,42.58,35.62,43.12,0.55,2.00,sim,reference_estimate,borda inclinada; marco lido entre os dois lados
+M-SOCKS-WIDTH,Largura externa dos meiões,front,65.74,70.00,66.00,0.26,2.00,sim,reference_estimate,
+M-FIST-BOTTOM,Altura da base do punho,front,66.24,62.38,65.88,-0.36,2.00,sim,reference_estimate,
+M-FIST-WIDTH,"Largura do punho em Z 89,4",front,19.17,16.50,19.50,0.33,2.00,sim,reference_estimate,
+M-SHOE-OUTER,Largura externa das chuteiras,front,84.66,82.50,86.00,1.34,2.00,sim,reference_estimate,
+M-SHOE-WIDTH,Largura de uma chuteira,front,25.77,26.50,26.75,0.98,2.00,sim,reference_estimate,
+M-SHOE-LENGTH,Comprimento da chuteira no perfil,side_left,38.39,48.50,40.00,1.61,3.94,sim,reference_estimate,"extensão em Y, não ao longo do pé"
+M-CHEST-DEPTH,Profundidade do peito,side_left,52.17,45.25,53.25,1.08,3.94,sim,reference_estimate,
+M-TAIL-TIP-HEIGHT,Altura da ponta da cauda,side_left,76.04,59.88,76.62,0.58,3.94,sim,reference_estimate,
+M-TAIL-LOW-HEIGHT,Altura do arco inferior da cauda,side_left,42.32,16.88,41.88,-0.45,3.94,sim,reference_estimate,
