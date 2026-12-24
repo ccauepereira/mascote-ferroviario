@@ -1,37 +1,37 @@
 # Handoff Claude Code
 
 ## Agente responsável
-Claude Code. Este registro inicial foi transcrito pelo GPT Work a partir de documentos versionados, sem inventar uma comunicação nova.
+Claude Code.
 
 ## Tarefa concluída
-Correção G1 da V2 e registro posterior da aprovação estética.
+G2-01: cabeça, focinho, nadadeira e pescoço, precedida de uma arrumação do repositório sem geometria. A entrega técnica está completa e a aprovação visual do usuário está pendente.
 
 ## Branch e commit de entrega
-fix/claude-g1-anatomy; geometria em 812f71ffd2e275344a384452138a84ad244769be; aprovação registrada em c995ce621ac3b19f973a5f4202636de5152761e7.
+feat/g2-01-head-fin-neck, criada da main em 592005a. Arrumação em 3a8d2e6; a V3 está no commit que contém este registro. Sem merge.
 
 ## Versão da malha
-blender/blockout/mascote_blockout_v02.blend.
+blender/blockout/mascote_sculpt_v03.blend, derivada de blender/blockout/mascote_blockout_v02.blend.
 
 ## Arquivos alterados
-blender/blockout/mascote_blockout_v02.blend, scripts/*v02*.py, scripts/compare_v01_v02.py, inspection/blockout_v02/, reports/claude_g1_review.md, reports/blockout_v02_validation.md e docs/handoff_prompt04.md.
+Novos: blender/blockout/mascote_sculpt_v03.blend, scripts/sculpt_v03/, scripts/protected_blend.py, inspection/sculpt_v03/, reports/sculpt_v03_validation.md, reports/claude_g2_01_review.md, docs/reverse_engineering/G2-01_CONTRACT.md e tests/es03/test_protected_blend.py. Atualizados: README.md, .gitignore, scripts/generate_blockout.py, scripts/es03/validate_kit.py, tests/es03/test_kit.py, avisos nos handoffs antigos e em scripts/validate_blockout.py, docs/reverse_engineering/HANDOFF_G2.md e agents/CLAUDE/.
 
 ## Regiões modificadas
-Cabeça, braços, punhos, camisa, shorts na raiz e cauda.
+HEAD-CRANIUM, HEAD-SNOUT, HEAD-FIN e NECK, todas na malha "Cabeça • focinho e mandíbula".
 
 ## Regiões protegidas
-Segundo reports/blockout_v02_validation.md, escudo, pernas, meiões e chuteiras foram preservados da V1.
+Olhos, supercílios, mandíbula, boca e pescoço junto à gola têm os vértices da V2. Os outros 24 objetos do arquivo são idênticos aos da V2. V1 e V2 não foram alteradas.
 
 ## Requisitos envolvidos
-RG-008, RA-001, RA-004, RA-008, RA-017; mapeamento retrospectivo da ES-01.
+RA-001, RA-002, RA-007, RG-008 e RG-009.
 
 ## Testes executados
-Segundo reports/blockout_v02_validation.md, medições comparativas e topologia das malhas de controle em Blender 4.0.2. Renders e comparação visual registrados em reports/claude_g1_review.md. A ES-02 não os reexecutou.
+scripts/sculpt_v03/validate.py em Blender 4.0.2 sem pendência numérica, e reprovação confirmada com a V2 no lugar da V3; scripts/es03/validate_kit.py; tests/es03; scripts/check_agent_architecture.py.
 
 ## Evidências disponíveis
-reports/blockout_v02_validation.md, reports/claude_g1_review.md e inspection/blockout_v02/.
+reports/sculpt_v03_validation.md, reports/claude_g2_01_review.md e inspection/sculpt_v03/.
 
 ## Problemas pendentes
-Dentes ausentes, pernas e calçados ainda no nível V1, defeitos finos, sobreposições e compatibilidade Blender 4.3.2 sem verificação. O corretor sobrescreve V2 por padrão.
+Aprovação visual da V3. A mandíbula ainda é longa (F-005) e não há dentes, gengivas ou língua (F-001, F-002): tudo isso é da G2-03. Espessura para impressão e Blender 4.3.2 sem verificação. O corretor da V2 ainda grava sobre a V2 por padrão e não deve ser executado.
 
 ## Próxima tarefa recomendada
-Ler o handoff atualizado do GPT e a tarefa autorizada; G2 está pendente.
+Depois da aprovação visual da V3, G2-03: mandíbula, gengivas e dentes, a partir da V3.
