@@ -3716,10 +3716,10 @@
    "project_tolerance_status": "pending",
    "manufacturing_clearance_status": "pending",
    "source_object": "Cauda",
-   "source_geometry_blob": "5d8a9a002fe5b6bbb0613bd827ecc7d14ba979da",
+   "source_geometry_blob": "1bcc20fc5500d5f214e08e08e7dc806498226678",
    "approval_status": "pending_approval",
    "source_geometry_file": "blender/blockout/mascote_sculpt_v07_2.blend",
-   "source_geometry_commit": "2f649cbe5e46cbdd908c3654bbdda2bf1400870e"
+   "source_geometry_commit": "f9a2b985b4215862e732a4c31fa9fadc35ae475c"
   }
  ]
 }
