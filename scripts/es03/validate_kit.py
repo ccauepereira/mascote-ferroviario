@@ -22,7 +22,7 @@ import derive_proportions  # noqa: E402
 E = 'engineering/'
 SCHEMAS = ['master_spec', 'anatomy_regions', 'reference_priority', 'face_details']
 JSONS = ['master_spec', 'anatomy_regions', 'reference_priority', 'region_dependencies',
-         'modeling_constraints', 'backlog_g2', 'face_details', 'schema_version']
+         'modeling_constraints', 'backlog_g2', 'backlog_g3_g4', 'face_details', 'schema_version']
 HEADERS = {
     'measurements/landmarks.csv': 'landmark_id,region_id,coordinate_system,x,y,z,unit,source_type,source_ref,source_commit,method,confidence,evidence',
     'measurements/landmarks_2d.csv': 'landmark_id,region_id,ref_id,view,x_px,y_px,image_width,image_height,source_type,method,confidence,description',
@@ -126,6 +126,7 @@ def validate(root):
     spec = docs['master_spec']
     regions = docs['anatomy_regions']['regions']
     tasks = docs['backlog_g2']['tasks']
+    g3_g4_tasks = docs['backlog_g3_g4']['tasks']
 
     def unique(values, what):
         seen = set()
@@ -142,6 +143,10 @@ def validate(root):
     finding_ids = unique([f['finding_id'] for f in tables['v02_findings']], 'finding_id')
     conflict_ids = unique([c['conflict_id'] for c in tables['unresolved_conflicts']], 'conflict_id')
     task_ids = unique([t['task_id'] for t in tasks], 'task_id')
+    g3_g4_ids = unique([t['task_id'] for t in g3_g4_tasks], 'G3/G4 task_id')
+    if task_ids.intersection(g3_g4_ids):
+        fail('E_DUP_ID', 'task_id duplicado entre backlogs G2 e G3/G4')
+    all_task_ids = task_ids | g3_g4_ids
     ref_ids = unique([r['id'] for r in spec['references']], 'ref_id')
 
     def regions_exist(values, where):
@@ -164,12 +169,35 @@ def validate(root):
             if dep not in task_ids:
                 fail('E_BACKLOG', f'{t["task_id"]}: dependência inexistente {dep}')
 
+    for t in g3_g4_tasks:
+        if not (t['task_id'].startswith('G3-') or t['task_id'].startswith('G4-')):
+            fail('E_BACKLOG', f"task_id inválido em G3/G4: {t['task_id']}")
+        regions_exist(t['editable_regions'] + t['protected_regions'], t['task_id'])
+        if set(t['editable_regions']) & set(t['protected_regions']):
+            fail('E_BACKLOG', f"região editável/protegida conflitante em {t['task_id']}")
+        for dep in t['dependencies']:
+            if dep not in all_task_ids:
+                fail('E_BACKLOG', f"dependência G3/G4 inexistente {t['task_id']} -> {dep}")
+        if t['can_start_now'] and t['dependencies']:
+            fail('E_BACKLOG', f"tarefa pronta possui dependências {t['task_id']}")
+    for t in tasks:
+        if t.get('absorbed_by') and t['absorbed_by'] not in task_ids:
+            fail('E_BACKLOG', f"absorção para tarefa inexistente {t['task_id']}")
+    for tid in ('G3-01', 'G3-02', 'G3-03', 'G3-06a'):
+        t = next((x for x in g3_g4_tasks if x['task_id'] == tid), None)
+        if not t or not t['can_start_now']:
+            fail('E_BACKLOG', f"{tid} não pronta no ROADMAP")
+    for tid in ('G2-13', 'G2-14', 'G2-15', 'G2-16'):
+        if tid not in task_ids:
+            fail('E_BACKLOG', f"{tid} ausente do backlog G2")
+
     catalog = ''.join(p.read_text(encoding='utf-8') for p in sorted((root/'docs/requirements').glob('*.md')))
     srs = set(re.findall(r'^\| ((?:RNF|RF|RA|RM|RG)-\d{3}) \|', catalog, re.M))
     if len(srs) < 70:
         fail('E_REQUIREMENT', f'catálogo de requisitos incompleto: {len(srs)} IDs')
     used = [(r['id'], q) for r in regions for q in r['requirements']]
     used += [(t['task_id'], q) for t in tasks for q in t['requirements']]
+    used += [(t['task_id'], q) for t in g3_g4_tasks for q in t['requirements']]
     used += [(f['finding_id'], q) for f in tables['v02_findings'] for q in f['requirement_ids'].split(';')]
     for where, req in used:
         if req not in srs:
@@ -181,7 +209,7 @@ def validate(root):
     edges = {}
     for d in docs['region_dependencies']['dependencies']:
         edges.setdefault(d['region_id'], []).append(d['depends_on'])
-    for graph, what in ((edges, 'regiões'), ({t['task_id']: t['dependencies'] for t in tasks}, 'tarefas')):
+    for graph, what in ((edges, 'regiões'), ({t['task_id']: t['dependencies'] for t in tasks + g3_g4_tasks}, 'tarefas')):
         hit = cycle(graph)
         if hit:
             fail('E_CYCLE', f'dependência circular entre {what} envolvendo {hit}')
