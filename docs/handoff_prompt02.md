@@ -1,3 +1,5 @@
+> **Substituído — documento histórico.** O ponto de partida atual é [HANDOFF_G2.md](reverse_engineering/HANDOFF_G2.md). O texto abaixo foi mantido como estava e não deve ser seguido como instrução.
+
 # Handoff para o Prompt 02
 
 **Situação.** O planejamento geométrico do Prompt 01/08 está concluído. A próxima etapa proposta é o blockout, com aprovação de proporções antes da escultura de detalhes.

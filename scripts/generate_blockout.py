@@ -1,13 +1,25 @@
-"""Blender 4.3.2: blender -b -P scripts/generate_blockout.py (from repository root)."""
+"""Gerador histórico do blockout V1. O destino é obrigatório e nunca a V1 ou a V2.
+
+V01_OUT=/caminho/copia.blend blender -b --python-exit-code 1 -P scripts/generate_blockout.py
+
+V01_VIEWS muda a pasta dos renders; o padrão é uma pasta ao lado do BLEND gerado.
+"""
 import math
+import os
+import sys
 from pathlib import Path
 
 import bpy
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
-BLEND = ROOT / "blender/blockout/mascote_blockout_v01.blend"
-VIEWS = ROOT / "inspection/blockout_v01"
+sys.path.insert(0, str(ROOT / "scripts"))
+from protected_blend import safe_output
+
+BLEND = safe_output(os.environ.get("V01_OUT"))
+VIEWS = Path(os.environ.get("V01_VIEWS") or BLEND.parent / (BLEND.stem + "_renders")).resolve()
+if VIEWS == ROOT / "inspection/blockout_v01":
+    raise SystemExit("Recusado: inspection/blockout_v01 guarda os renders aprovados da V1.")
 BLEND.parent.mkdir(parents=True, exist_ok=True)
 VIEWS.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)

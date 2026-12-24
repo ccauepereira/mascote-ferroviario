@@ -1,3 +1,5 @@
+# SUBSTITUÍDO (histórico, só para a V1). Atual: scripts/validate_blockout_v02.py para a V2 e
+# scripts/es03/validate_kit.py para o kit. Ver docs/reverse_engineering/HANDOFF_G2.md.
 """Run on the saved BLEND with blender -b <file> -P scripts/validate_blockout.py."""
 import math
 from pathlib import Path

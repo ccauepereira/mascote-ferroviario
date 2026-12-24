@@ -259,10 +259,15 @@ def validate(root):
             fail('E_PATH', f'arquivo citado inexistente: {path}')
 
     private = {r['sha256'] for r in spec['references'] if r['sha256'] and not r['published']}
+    # Pasta privada, aceita só enquanto o .gitignore a mantiver fora do repositório.
+    ignore = root/'.gitignore'
+    private_ok = ignore.is_file() and '/references/private/' in ignore.read_text(encoding='utf-8').splitlines()
     for path in root.rglob('*'):
         if path.suffix.lower() not in IMAGES or '.git' in path.parts or not path.is_file():
             continue
         relative = path.relative_to(root).as_posix()
+        if private_ok and relative.startswith('references/private/'):
+            continue
         allowed_kit = relative.startswith('inspection/reverse_engineering/v02_analysis/') and relative.endswith('_marcos.png')
         kit_area = relative.startswith((E, 'docs/reverse_engineering/', 'inspection/reverse_engineering/'))
         if hashlib.sha256(path.read_bytes()).hexdigest() in private or (kit_area and not allowed_kit):

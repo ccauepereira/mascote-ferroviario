@@ -9,14 +9,14 @@ Projeto de uma miniatura colecionável do mascote do Ferroviário Atlético Club
 | Impressoras | Creality Ender-3 V3, Creality SPARKX i7 e Flashforge AD5X. As duas últimas têm configuração multicolorida disponível. |
 | Montagem | Multipartes, conectores parametrizados após aprovação da escultura e possibilidade de colagem definitiva |
 | Entregáveis finais previstos | BLEND, STL, 3MF e documentação de impressão e montagem |
-| Fluxo | ChatGPT Work, com Blender e GitHub |
+| Fluxo | GPT Work e Claude Code, com Blender e GitHub ([SKILL.md](SKILL.md)) |
 
-**Estágio atual — Prompt 02/08.** Blockout anatômico V1 construído e medido em Blender. Gate G1 em revisão por fidelidade da cabeça e das transições musculares.
+**Estágio atual.** Gate G1 aprovado com a V2, kit de engenharia reversa (ES-03) concluído e tarefa G2-01 (cabeça, focinho, nadadeira e pescoço) em andamento. Os gates G2, G3 e G4 estão pendentes.
 
-- [Abrir a malha do blockout](blender/blockout/mascote_blockout_v01.blend)
-- [Comparar os cinco renders e consultar a decisão de G1](reports/anatomy_issues.md)
-- [Ver a validação geométrica](reports/blockout_validation.md)
-- [Retomar o projeto ou reproduzir a geração](docs/handoff_prompt03.md)
+- [Retomar o projeto: handoff do G2](docs/reverse_engineering/HANDOFF_G2.md)
+- [Kit de engenharia reversa](docs/reverse_engineering/README.md): atlas por região, conflitos e backlog
+- [Malha V2, base aprovada do G1](blender/blockout/mascote_blockout_v02.blend)
+- [Parecer e ressalvas do G1](reports/claude_g1_review.md) e [validação geométrica da V2](reports/blockout_v02_validation.md)
 
 ## Documentação
 
@@ -25,5 +25,6 @@ Projeto de uma miniatura colecionável do mascote do Ferroviário Atlético Club
 - [modeling_strategy.md](docs/modeling_strategy.md) — fluxo de escultura e limites da automação.
 - [multipart_plan.md](docs/multipart_plan.md) — cortes candidatos, cores, orientação e montagem.
 - [risk_matrix.md](docs/risk_matrix.md) — riscos, prevenção e verificação.
-- [handoff_prompt02.md](docs/handoff_prompt02.md) — ponto de partida da próxima etapa.
+- [SRS](docs/requirements/SRS.md) — requisitos e critérios de aceitação.
+- Histórico, já substituído: handoffs [02](docs/handoff_prompt02.md), [03](docs/handoff_prompt03.md) e [04](docs/handoff_prompt04.md).
 - [Índice da referência original](references/README.md) — identificação e recuperação da prancha.

@@ -1,3 +1,5 @@
+> **Substituído — documento histórico.** O ponto de partida atual é [HANDOFF_G2.md](reverse_engineering/HANDOFF_G2.md). O texto abaixo foi mantido como estava e não deve ser seguido como instrução.
+
 # Handoff após a correção do G1
 
 **Estado: Gate G1 aprovado pelo usuário em 24/12/2026, com a V2 da branch `fix/claude-g1-anatomy`.** O Prompt 04 está liberado e ainda não foi iniciado. O veredito técnico e as ressalvas estão em [claude_g1_review.md](../reports/claude_g1_review.md), as medidas em [blockout_v02_validation.md](../reports/blockout_v02_validation.md).

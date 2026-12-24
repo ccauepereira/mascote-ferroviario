@@ -2,6 +2,7 @@
 
 python3 -m unittest discover -s tests/es03 -v
 """
+import hashlib
 import importlib.util
 import json
 import shutil
@@ -91,6 +92,18 @@ class KitTest(unittest.TestCase):
     def test_private_image_in_kit(self):
         source = self.copy/'inspection/blockout_v02/01_frontal.png'
         shutil.copy(source, self.copy/'docs/reverse_engineering/referencia.png')
+        self.assertIn('E_RESTRICTED_IMAGE', self.codes())
+
+    def test_private_folder_needs_gitignore(self):
+        folder = self.copy/'references/private'
+        folder.mkdir(parents=True, exist_ok=True)
+        image = folder/'ref.jpg'
+        image.write_bytes(b'referencia de teste')
+        digest = hashlib.sha256(image.read_bytes()).hexdigest()
+        self.edit_json('engineering/specifications/master_spec.json',
+                       lambda d: d['references'][0].update(sha256=digest))
+        self.assertNotIn('E_RESTRICTED_IMAGE', self.codes())
+        self.edit('.gitignore', '/references/private/', '# removido')
         self.assertIn('E_RESTRICTED_IMAGE', self.codes())
 
     def test_stale_generated_document(self):

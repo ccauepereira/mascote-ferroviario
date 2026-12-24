@@ -1,3 +1,5 @@
+> **Substituído — documento histórico.** O ponto de partida atual é [HANDOFF_G2.md](reverse_engineering/HANDOFF_G2.md) e `scripts/generate_blockout.py` agora exige `V01_OUT`. O texto abaixo foi mantido como estava e não deve ser seguido como instrução.
+
 # Handoff após o Prompt 02
 
 **G1 em revisão.** A V1 experimental mede 200 mm incluindo a base. A prioridade da retomada é corrigir a anatomia primária da mesma versão e repetir o gate antes da escultura detalhada.
