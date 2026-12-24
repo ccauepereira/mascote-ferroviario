@@ -4,7 +4,7 @@
 
 ## ARM-SHOULDER — Ombros e deltoides
 
-Prioridade P2 · estado na V2: `refined_v02` · tarefa G2-04 · requisitos RA-008 · referências REF-002, REF-003
+Prioridade P2 · estado na V2: `refined_v02` · tarefa G2-13 · requisitos RA-008 · referências REF-002, REF-003
 
 Objetos Blender: Camisa • caixa torácica, Braço D, Braço E
 
@@ -42,7 +42,7 @@ Divergências da V2:
 
 ## ARM-UPPER — Bíceps, braquial, tríceps e cotovelo
 
-Prioridade P2 · estado na V2: `refined_v02` · tarefa G2-04 · requisitos RA-008 · referências REF-002, REF-003
+Prioridade P2 · estado na V2: `refined_v02` · tarefa G2-13 · requisitos RA-008 · referências REF-002, REF-003
 
 Objetos Blender: Braço D, Braço E
 
@@ -85,7 +85,7 @@ Divergências da V2:
 
 ## ARM-FOREARM — Antebraços e punhos
 
-Prioridade P2 · estado na V2: `refined_v02` · tarefa G2-05 · requisitos RA-009 · referências REF-002, REF-003
+Prioridade P2 · estado na V2: `refined_v02` · tarefa G2-13 · requisitos RA-009 · referências REF-002, REF-003
 
 Objetos Blender: Braço D, Braço E
 
@@ -127,7 +127,7 @@ Divergências da V2:
 
 ## HAND — Mãos fechadas
 
-Prioridade P2 · estado na V2: `refined_v02` · tarefa G2-05 · requisitos RA-010 · referências REF-002, REF-003
+Prioridade P2 · estado na V2: `refined_v02` · tarefa G2-13 · requisitos RA-010 · referências REF-002, REF-003
 
 Objetos Blender: Punho fechado D, Punho fechado E
 
