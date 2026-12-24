@@ -1403,10 +1403,10 @@
         "RNF-013"
       ],
       "input_files": [
-        "última malha G2 aprovada, nunca V2 como base corrente",
-        "engineering/specifications/body_details.json",
+        "blender/blockout/mascote_sculpt_v06.blend",
         "engineering/specifications/face_details.json",
-        "docs/roadmap/ROADMAP.md"
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md"
       ],
       "editable_files": [
         "blender/blockout/mascote_sculpt_v03.blend",
@@ -1474,7 +1474,7 @@
         "alteração em arquivo protegido"
       ],
       "handoff_target": "GPT Work",
-      "objective": "Unificar transições, comparar as vistas e preparar a aprovação do G2.",
+      "objective": "Unificar transições, comparar as vistas e preparar a aprovação do G2. O arquivo body_details.json será criado durante G2-14 e consumido pela integração apenas quando existir; usar a última malha G2 aprovada no momento da execução, não sobrescrever V6.",
       "completion_criteria": [
         "coerência global da escultura e aprovação estética humana para G2"
       ],
