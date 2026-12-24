@@ -11,7 +11,12 @@ Projeto de uma miniatura colecionável do mascote do Ferroviário Atlético Club
 | Entregáveis finais previstos | BLEND, STL, 3MF e documentação de impressão e montagem |
 | Fluxo | ChatGPT Work, com Blender e GitHub |
 
-**Estágio atual — Prompt 01/08 concluído.** Análise da prancha, especificação geométrica estimada, fluxo de escultura, proposta preliminar de multipartes e matriz de verificação. A modelagem começa em etapa própria.
+**Estágio atual — Prompt 02/08.** Blockout anatômico V1 construído e medido em Blender. Gate G1 em revisão por fidelidade da cabeça e das transições musculares.
+
+- [Abrir a malha do blockout](blender/blockout/mascote_blockout_v01.blend)
+- [Comparar os cinco renders e consultar a decisão de G1](reports/anatomy_issues.md)
+- [Ver a validação geométrica](reports/blockout_validation.md)
+- [Retomar o projeto ou reproduzir a geração](docs/handoff_prompt03.md)
 
 ## Documentação
 
