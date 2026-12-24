@@ -7,7 +7,7 @@ Claude Code.
 G2-12: expressão e detalhes do rosto e do pescoço (V5 → V6). O pedido do usuário a chama de G2-11; no kit esse ID já era da revisão integrada. **Aprovada pelo usuário em 24/12/2026.** Antes dela, a V5 foi aprovada como base e integrada na main (1f52585).
 
 ## Branch e commit de entrega
-feat/g2-11-face-details, criada da main em 1f52585. Três commits de geometria, um por fase (A, B e C); a entrega é d71c654, seguida deste registro da aprovação. Sem merge na main.
+feat/g2-11-face-details, criada da main em 1f52585. Três commits de geometria, um por fase (A, B e C); a entrega é d71c654, seguida do registro da aprovação (d34a2f8). Integrada na main com este registro, por autorização do usuário.
 
 ## Versão da malha
 blender/blockout/mascote_sculpt_v06.blend, derivada de blender/blockout/mascote_sculpt_v05.blend.
@@ -31,7 +31,7 @@ scripts/sculpt_v06/validate.py em Blender 4.0.2 sem pendência, com reprovação
 reports/sculpt_v06_validation.md, reports/claude_g2_12_review.md e inspection/sculpt_v06/ (pranchas V5 × V6 por fase).
 
 ## Problemas pendentes
-Merge na main, que depende de autorização do usuário. F-001, F-002, F-005, F-007 e F-008 foram resolvidos com a aprovação. Sulcos perto do mínimo de 0,5 mm dependem do cupom do G3/G4. C-MOUTH-001 e a cor da zona branca (P1) para o G3. Malhas da boca e olhos sem união com a cabeça. Blender 4.3.2 sem verificação.
+F-001, F-002, F-005, F-007 e F-008 foram resolvidos com a aprovação. Sulcos perto do mínimo de 0,5 mm dependem do cupom do G3/G4. C-MOUTH-001 e a cor da zona branca (P1) para o G3. Malhas da boca e olhos sem união com a cabeça. Blender 4.3.2 sem verificação.
 
 ## Próxima tarefa recomendada
 G2-04 e G2-05 (braços e mãos), a partir da V6. Ajustes de intensidade do rosto se fazem em engineering/specifications/face_details.json e geram uma versão nova.
