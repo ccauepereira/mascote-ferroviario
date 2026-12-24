@@ -1,1077 +1,1490 @@
 {
- "schema_version": "1.0.0",
- "status": "planejado; nenhuma tarefa iniciada",
- "tasks": [
-  {
-   "task_id": "G2-01",
-   "title": "Cabeça, focinho, nadadeira e pescoço",
-   "agent": "Claude Code",
-   "source_branch": "feat/es03-reverse-engineering-kit",
-   "source_commit": null,
-   "requirements": [
-    "RA-001",
-    "RA-002",
-    "RA-007"
-   ],
-   "input_files": [
-    "blender/blockout/mascote_blockout_v02.blend",
-    "engineering/specifications/anatomy_regions.json",
-    "engineering/quality/v02_findings.csv"
-   ],
-   "editable_files": [
-    "blender/blockout/mascote_sculpt_v03.blend",
-    "scripts/sculpt_v03/"
-   ],
-   "protected_files": [
-    "blender/blockout/mascote_blockout_v01.blend",
-    "blender/blockout/mascote_blockout_v02.blend"
-   ],
-   "editable_regions": [
-    "HEAD-CRANIUM",
-    "HEAD-SNOUT",
-    "HEAD-FIN",
-    "NECK"
-   ],
-   "protected_regions": [
-    "HEAD-EYE",
-    "HEAD-BROW",
-    "HEAD-JAW",
-    "HEAD-MOUTH",
-    "HEAD-TEETH",
-    "TORSO-CHEST",
-    "ARM-SHOULDER",
-    "ARM-UPPER",
-    "ARM-FOREARM",
-    "HAND",
-    "LEG-THIGH",
-    "LEG-KNEE",
-    "LEG-CALF",
-    "CLOTH-SHIRT",
-    "CLOTH-SHORTS",
-    "CLOTH-SOCKS",
-    "CLEAT",
-    "TAIL",
-    "EMBLEM",
-    "BASE"
-   ],
-   "dependencies": [],
-   "expected_outputs": [
-    "nova versão do BLEND",
-    "renders antes e depois",
-    "relatório de regressão"
-   ],
-   "required_tests": [
-    "validação dimensional",
-    "regressão das regiões protegidas",
-    "topologia: malhas fechadas, sem túneis"
-   ],
-   "required_evidence": [
-    "renders com material neutro nas mesmas câmeras",
-    "validação dimensional",
-    "lista de vértices ou objetos alterados"
-   ],
-   "quality_gate": "G2",
-   "stop_conditions": [
-    "conflito sem decisão que afete a região",
-    "dimensão fora de modeling_constraints.json",
-    "alteração em arquivo protegido"
-   ],
-   "handoff_target": "GPT Work",
-   "objective": "Perfil cônico de tubarão, nadadeira dorsal grande, narinas em fenda e dobras branquiais, dentro do envelope da cabeça.",
-   "completion_criteria": [
-    "F-003, F-004, F-006 e F-009 resolvidos",
-    "topo em Z=200 e focinho em Y 35,8–36,8"
-   ],
-   "references": [
-    "REF-001",
-    "REF-002",
-    "REF-003",
-    "REF-004"
-   ]
-  },
-  {
-   "task_id": "G2-02",
-   "title": "Olhos e supercílios",
-   "agent": "Claude Code",
-   "source_branch": "feat/es03-reverse-engineering-kit",
-   "source_commit": null,
-   "requirements": [
-    "RA-003"
-   ],
-   "input_files": [
-    "blender/blockout/mascote_blockout_v02.blend",
-    "engineering/specifications/anatomy_regions.json",
-    "engineering/quality/v02_findings.csv"
-   ],
-   "editable_files": [
-    "blender/blockout/mascote_sculpt_v03.blend",
-    "scripts/sculpt_v03/"
-   ],
-   "protected_files": [
-    "blender/blockout/mascote_blockout_v01.blend",
-    "blender/blockout/mascote_blockout_v02.blend"
-   ],
-   "editable_regions": [
-    "HEAD-EYE",
-    "HEAD-BROW"
-   ],
-   "protected_regions": [
-    "HEAD-CRANIUM",
-    "HEAD-SNOUT",
-    "HEAD-JAW",
-    "HEAD-MOUTH",
-    "HEAD-TEETH",
-    "HEAD-FIN",
-    "NECK",
-    "TORSO-CHEST",
-    "ARM-SHOULDER",
-    "ARM-UPPER",
-    "ARM-FOREARM",
-    "HAND",
-    "LEG-THIGH",
-    "LEG-KNEE",
-    "LEG-CALF",
-    "CLOTH-SHIRT",
-    "CLOTH-SHORTS",
-    "CLOTH-SOCKS",
-    "CLEAT",
-    "TAIL",
-    "EMBLEM",
-    "BASE"
-   ],
-   "dependencies": [
-    "G2-01"
-   ],
-   "expected_outputs": [
-    "nova versão do BLEND",
-    "renders antes e depois",
-    "relatório de regressão"
-   ],
-   "required_tests": [
-    "validação dimensional",
-    "regressão das regiões protegidas",
-    "topologia: malhas fechadas, sem túneis"
-   ],
-   "required_evidence": [
-    "renders com material neutro nas mesmas câmeras",
-    "validação dimensional",
-    "lista de vértices ou objetos alterados"
-   ],
-   "quality_gate": "G2",
-   "stop_conditions": [
-    "conflito sem decisão que afete a região",
-    "dimensão fora de modeling_constraints.json",
-    "alteração em arquivo protegido"
-   ],
-   "handoff_target": "GPT Work",
-   "objective": "Absorvida pela G2-11 (revisão integrada da cabeça). Objetivo original: ampliar a abertura dos olhos com aro de pálpebras e facetar os supercílios em V.",
-   "completion_criteria": [
-    "F-007 e F-008 resolvidos"
-   ],
-   "references": [
-    "REF-002",
-    "REF-003",
-    "REF-004"
-   ],
-   "absorbed_by": "G2-11"
-  },
-  {
-   "task_id": "G2-03",
-   "title": "Mandíbula, gengivas e dentes",
-   "agent": "Claude Code",
-   "source_branch": "main",
-   "source_commit": "42f7007e1811e64c0de5052c61b3c6ff564f3eff",
-   "requirements": [
-    "RA-004",
-    "RA-005",
-    "RA-006"
-   ],
-   "input_files": [
-    "blender/blockout/mascote_sculpt_v03.blend",
-    "engineering/specifications/anatomy_regions.json",
-    "engineering/quality/v02_findings.csv"
-   ],
-   "editable_files": [
-    "blender/blockout/mascote_sculpt_v04.blend",
-    "scripts/sculpt_v04/"
-   ],
-   "protected_files": [
-    "blender/blockout/mascote_blockout_v01.blend",
-    "blender/blockout/mascote_blockout_v02.blend",
-    "blender/blockout/mascote_sculpt_v03.blend"
-   ],
-   "editable_regions": [
-    "HEAD-JAW",
-    "HEAD-MOUTH",
-    "HEAD-TEETH"
-   ],
-   "protected_regions": [
-    "HEAD-CRANIUM",
-    "HEAD-SNOUT",
-    "HEAD-EYE",
-    "HEAD-BROW",
-    "HEAD-FIN",
-    "NECK",
-    "TORSO-CHEST",
-    "ARM-SHOULDER",
-    "ARM-UPPER",
-    "ARM-FOREARM",
-    "HAND",
-    "LEG-THIGH",
-    "LEG-KNEE",
-    "LEG-CALF",
-    "CLOTH-SHIRT",
-    "CLOTH-SHORTS",
-    "CLOTH-SOCKS",
-    "CLEAT",
-    "TAIL",
-    "EMBLEM",
-    "BASE"
-   ],
-   "dependencies": [
-    "G2-01"
-   ],
-   "expected_outputs": [
-    "nova versão do BLEND",
-    "renders antes e depois",
-    "relatório de regressão"
-   ],
-   "required_tests": [
-    "validação dimensional",
-    "regressão das regiões protegidas",
-    "topologia: malhas fechadas, sem túneis",
-    "largura mínima dos dentes medida"
-   ],
-   "required_evidence": [
-    "renders com material neutro nas mesmas câmeras",
-    "validação dimensional",
-    "lista de vértices ou objetos alterados"
-   ],
-   "quality_gate": "G2",
-   "stop_conditions": [
-    "conflito sem decisão que afete a região",
-    "dimensão fora de modeling_constraints.json",
-    "alteração em arquivo protegido"
-   ],
-   "handoff_target": "usuário, para aprovação visual",
-   "objective": "Mandíbula curta e espessa com dobras, gengivas, língua e duas arcadas ancoradas, nos objetos Gengiva superior, Gengiva inferior, Língua, Dentes superiores e Dentes inferiores.",
-   "completion_criteria": [
-    "F-001, F-002 e F-005 resolvidos"
-   ],
-   "references": [
-    "REF-002",
-    "REF-003",
-    "REF-004"
-   ]
-  },
-  {
-   "task_id": "G2-04",
-   "title": "Ombros, bíceps e tríceps",
-   "agent": "Claude Code",
-   "source_branch": "feat/es03-reverse-engineering-kit",
-   "source_commit": null,
-   "requirements": [
-    "RA-008"
-   ],
-   "input_files": [
-    "blender/blockout/mascote_blockout_v02.blend",
-    "engineering/specifications/anatomy_regions.json",
-    "engineering/quality/v02_findings.csv"
-   ],
-   "editable_files": [
-    "blender/blockout/mascote_sculpt_v03.blend",
-    "scripts/sculpt_v03/"
-   ],
-   "protected_files": [
-    "blender/blockout/mascote_blockout_v01.blend",
-    "blender/blockout/mascote_blockout_v02.blend"
-   ],
-   "editable_regions": [
-    "ARM-SHOULDER",
-    "ARM-UPPER",
-    "TORSO-CHEST"
-   ],
-   "protected_regions": [
-    "HEAD-CRANIUM",
-    "HEAD-SNOUT",
-    "HEAD-EYE",
-    "HEAD-BROW",
-    "HEAD-JAW",
-    "HEAD-MOUTH",
-    "HEAD-TEETH",
-    "HEAD-FIN",
-    "NECK",
-    "ARM-FOREARM",
-    "HAND",
-    "LEG-THIGH",
-    "LEG-KNEE",
-    "LEG-CALF",
-    "CLOTH-SHIRT",
-    "CLOTH-SHORTS",
-    "CLOTH-SOCKS",
-    "CLEAT",
-    "TAIL",
-    "EMBLEM",
-    "BASE"
-   ],
-   "dependencies": [],
-   "expected_outputs": [
-    "nova versão do BLEND",
-    "renders antes e depois",
-    "relatório de regressão"
-   ],
-   "required_tests": [
-    "validação dimensional",
-    "regressão das regiões protegidas",
-    "topologia: malhas fechadas, sem túneis"
-   ],
-   "required_evidence": [
-    "renders com material neutro nas mesmas câmeras",
-    "validação dimensional",
-    "lista de vértices ou objetos alterados"
-   ],
-   "quality_gate": "G2",
-   "stop_conditions": [
-    "conflito sem decisão que afete a região",
-    "dimensão fora de modeling_constraints.json",
-    "alteração em arquivo protegido"
-   ],
-   "handoff_target": "GPT Work",
-   "objective": "Separar bíceps, braquial e tríceps preservando comprimento do braço e envelope.",
-   "completion_criteria": [
-    "F-010 e F-011 resolvidos"
-   ],
-   "references": [
-    "REF-002",
-    "REF-003",
-    "REF-004"
-   ]
-  },
-  {
-   "task_id": "G2-05",
-   "title": "Antebraços e mãos",
-   "agent": "Claude Code",
-   "source_branch": "feat/es03-reverse-engineering-kit",
-   "source_commit": null,
-   "requirements": [
-    "RA-009",
-    "RA-010"
-   ],
-   "input_files": [
-    "blender/blockout/mascote_blockout_v02.blend",
-    "engineering/specifications/anatomy_regions.json",
-    "engineering/quality/v02_findings.csv"
-   ],
-   "editable_files": [
-    "blender/blockout/mascote_sculpt_v03.blend",
-    "scripts/sculpt_v03/"
-   ],
-   "protected_files": [
-    "blender/blockout/mascote_blockout_v01.blend",
-    "blender/blockout/mascote_blockout_v02.blend"
-   ],
-   "editable_regions": [
-    "ARM-FOREARM",
-    "HAND"
-   ],
-   "protected_regions": [
-    "HEAD-CRANIUM",
-    "HEAD-SNOUT",
-    "HEAD-EYE",
-    "HEAD-BROW",
-    "HEAD-JAW",
-    "HEAD-MOUTH",
-    "HEAD-TEETH",
-    "HEAD-FIN",
-    "NECK",
-    "TORSO-CHEST",
-    "ARM-SHOULDER",
-    "ARM-UPPER",
-    "LEG-THIGH",
-    "LEG-KNEE",
-    "LEG-CALF",
-    "CLOTH-SHIRT",
-    "CLOTH-SHORTS",
-    "CLOTH-SOCKS",
-    "CLEAT",
-    "TAIL",
-    "EMBLEM",
-    "BASE"
-   ],
-   "dependencies": [
-    "G2-04"
-   ],
-   "expected_outputs": [
-    "nova versão do BLEND",
-    "renders antes e depois",
-    "relatório de regressão"
-   ],
-   "required_tests": [
-    "validação dimensional",
-    "regressão das regiões protegidas",
-    "topologia: malhas fechadas, sem túneis"
-   ],
-   "required_evidence": [
-    "renders com material neutro nas mesmas câmeras",
-    "validação dimensional",
-    "lista de vértices ou objetos alterados"
-   ],
-   "quality_gate": "G2",
-   "stop_conditions": [
-    "conflito sem decisão que afete a região",
-    "dimensão fora de modeling_constraints.json",
-    "alteração em arquivo protegido"
-   ],
-   "handoff_target": "GPT Work",
-   "objective": "Três grupos no antebraço, falanges e punho contínuo.",
-   "completion_criteria": [
-    "F-012 e F-013 resolvidos"
-   ],
-   "references": [
-    "REF-002",
-    "REF-003",
-    "REF-004"
-   ]
-  },
-  {
-   "task_id": "G2-06",
-   "title": "Coxas, joelhos e panturrilhas",
-   "agent": "Claude Code",
-   "source_branch": "feat/es03-reverse-engineering-kit",
-   "source_commit": null,
-   "requirements": [
-    "RA-011",
-    "RA-012"
-   ],
-   "input_files": [
-    "blender/blockout/mascote_blockout_v02.blend",
-    "engineering/specifications/anatomy_regions.json",
-    "engineering/quality/v02_findings.csv"
-   ],
-   "editable_files": [
-    "blender/blockout/mascote_sculpt_v03.blend",
-    "scripts/sculpt_v03/"
-   ],
-   "protected_files": [
-    "blender/blockout/mascote_blockout_v01.blend",
-    "blender/blockout/mascote_blockout_v02.blend"
-   ],
-   "editable_regions": [
-    "LEG-THIGH",
-    "LEG-KNEE",
-    "LEG-CALF"
-   ],
-   "protected_regions": [
-    "HEAD-CRANIUM",
-    "HEAD-SNOUT",
-    "HEAD-EYE",
-    "HEAD-BROW",
-    "HEAD-JAW",
-    "HEAD-MOUTH",
-    "HEAD-TEETH",
-    "HEAD-FIN",
-    "NECK",
-    "TORSO-CHEST",
-    "ARM-SHOULDER",
-    "ARM-UPPER",
-    "ARM-FOREARM",
-    "HAND",
-    "CLOTH-SHIRT",
-    "CLOTH-SHORTS",
-    "CLOTH-SOCKS",
-    "CLEAT",
-    "TAIL",
-    "EMBLEM",
-    "BASE"
-   ],
-   "dependencies": [],
-   "expected_outputs": [
-    "nova versão do BLEND",
-    "renders antes e depois",
-    "relatório de regressão"
-   ],
-   "required_tests": [
-    "validação dimensional",
-    "regressão das regiões protegidas",
-    "topologia: malhas fechadas, sem túneis",
-    "solas coplanares em Z=12"
-   ],
-   "required_evidence": [
-    "renders com material neutro nas mesmas câmeras",
-    "validação dimensional",
-    "lista de vértices ou objetos alterados"
-   ],
-   "quality_gate": "G2",
-   "stop_conditions": [
-    "conflito sem decisão que afete a região",
-    "dimensão fora de modeling_constraints.json",
-    "alteração em arquivo protegido"
-   ],
-   "handoff_target": "GPT Work",
-   "objective": "Quadríceps, patela e gastrocnêmio sem mover apoios.",
-   "completion_criteria": [
-    "F-014, F-015 e F-016 resolvidos"
-   ],
-   "references": [
-    "REF-002",
-    "REF-003",
-    "REF-004"
-   ]
-  },
-  {
-   "task_id": "G2-07",
-   "title": "Camisa, short e emblemas",
-   "agent": "Claude Code",
-   "source_branch": "feat/es03-reverse-engineering-kit",
-   "source_commit": null,
-   "requirements": [
-    "RA-013",
-    "RA-014"
-   ],
-   "input_files": [
-    "blender/blockout/mascote_blockout_v02.blend",
-    "engineering/specifications/anatomy_regions.json",
-    "engineering/quality/v02_findings.csv"
-   ],
-   "editable_files": [
-    "blender/blockout/mascote_sculpt_v03.blend",
-    "scripts/sculpt_v03/"
-   ],
-   "protected_files": [
-    "blender/blockout/mascote_blockout_v01.blend",
-    "blender/blockout/mascote_blockout_v02.blend"
-   ],
-   "editable_regions": [
-    "CLOTH-SHIRT",
-    "CLOTH-SHORTS",
-    "EMBLEM"
-   ],
-   "protected_regions": [
-    "HEAD-CRANIUM",
-    "HEAD-SNOUT",
-    "HEAD-EYE",
-    "HEAD-BROW",
-    "HEAD-JAW",
-    "HEAD-MOUTH",
-    "HEAD-TEETH",
-    "HEAD-FIN",
-    "NECK",
-    "TORSO-CHEST",
-    "ARM-SHOULDER",
-    "ARM-UPPER",
-    "ARM-FOREARM",
-    "HAND",
-    "LEG-THIGH",
-    "LEG-KNEE",
-    "LEG-CALF",
-    "CLOTH-SOCKS",
-    "CLEAT",
-    "TAIL",
-    "BASE"
-   ],
-   "dependencies": [
-    "G2-04",
-    "G2-06"
-   ],
-   "expected_outputs": [
-    "nova versão do BLEND",
-    "renders antes e depois",
-    "relatório de regressão"
-   ],
-   "required_tests": [
-    "validação dimensional",
-    "regressão das regiões protegidas",
-    "topologia: malhas fechadas, sem túneis"
-   ],
-   "required_evidence": [
-    "renders com material neutro nas mesmas câmeras",
-    "validação dimensional",
-    "lista de vértices ou objetos alterados"
-   ],
-   "quality_gate": "G2",
-   "stop_conditions": [
-    "conflito sem decisão que afete a região",
-    "dimensão fora de modeling_constraints.json",
-    "alteração em arquivo protegido"
-   ],
-   "handoff_target": "GPT Work",
-   "objective": "Gola, barras, dobras, cós e relevo do escudo.",
-   "completion_criteria": [
-    "F-017, F-018 e F-022 resolvidos"
-   ],
-   "references": [
-    "REF-001",
-    "REF-002",
-    "REF-003",
-    "REF-004"
-   ]
-  },
-  {
-   "task_id": "G2-08",
-   "title": "Meiões e chuteiras",
-   "agent": "Claude Code",
-   "source_branch": "feat/es03-reverse-engineering-kit",
-   "source_commit": null,
-   "requirements": [
-    "RA-015",
-    "RA-016"
-   ],
-   "input_files": [
-    "blender/blockout/mascote_blockout_v02.blend",
-    "engineering/specifications/anatomy_regions.json",
-    "engineering/quality/v02_findings.csv"
-   ],
-   "editable_files": [
-    "blender/blockout/mascote_sculpt_v03.blend",
-    "scripts/sculpt_v03/"
-   ],
-   "protected_files": [
-    "blender/blockout/mascote_blockout_v01.blend",
-    "blender/blockout/mascote_blockout_v02.blend"
-   ],
-   "editable_regions": [
-    "CLOTH-SOCKS",
-    "CLEAT"
-   ],
-   "protected_regions": [
-    "HEAD-CRANIUM",
-    "HEAD-SNOUT",
-    "HEAD-EYE",
-    "HEAD-BROW",
-    "HEAD-JAW",
-    "HEAD-MOUTH",
-    "HEAD-TEETH",
-    "HEAD-FIN",
-    "NECK",
-    "TORSO-CHEST",
-    "ARM-SHOULDER",
-    "ARM-UPPER",
-    "ARM-FOREARM",
-    "HAND",
-    "LEG-THIGH",
-    "LEG-KNEE",
-    "LEG-CALF",
-    "CLOTH-SHIRT",
-    "CLOTH-SHORTS",
-    "TAIL",
-    "EMBLEM",
-    "BASE"
-   ],
-   "dependencies": [
-    "G2-06"
-   ],
-   "expected_outputs": [
-    "nova versão do BLEND",
-    "renders antes e depois",
-    "relatório de regressão"
-   ],
-   "required_tests": [
-    "validação dimensional",
-    "regressão das regiões protegidas",
-    "topologia: malhas fechadas, sem túneis",
-    "apoio estável"
-   ],
-   "required_evidence": [
-    "renders com material neutro nas mesmas câmeras",
-    "validação dimensional",
-    "lista de vértices ou objetos alterados"
-   ],
-   "quality_gate": "G2",
-   "stop_conditions": [
-    "conflito sem decisão que afete a região",
-    "dimensão fora de modeling_constraints.json",
-    "alteração em arquivo protegido",
-    "C-CLEAT-001 sem decisão sobre travas"
-   ],
-   "handoff_target": "GPT Work",
-   "objective": "Subir a borda do meião e modelar a chuteira completa.",
-   "completion_criteria": [
-    "F-019 e F-020 resolvidos"
-   ],
-   "references": [
-    "REF-002",
-    "REF-003",
-    "REF-004"
-   ]
-  },
-  {
-   "task_id": "G2-09",
-   "title": "Cauda",
-   "agent": "Claude Code",
-   "source_branch": "feat/es03-reverse-engineering-kit",
-   "source_commit": null,
-   "requirements": [
-    "RA-017"
-   ],
-   "input_files": [
-    "blender/blockout/mascote_blockout_v02.blend",
-    "engineering/specifications/anatomy_regions.json",
-    "engineering/quality/v02_findings.csv"
-   ],
-   "editable_files": [
-    "blender/blockout/mascote_sculpt_v03.blend",
-    "scripts/sculpt_v03/"
-   ],
-   "protected_files": [
-    "blender/blockout/mascote_blockout_v01.blend",
-    "blender/blockout/mascote_blockout_v02.blend"
-   ],
-   "editable_regions": [
-    "TAIL",
-    "CLOTH-SHORTS"
-   ],
-   "protected_regions": [
-    "HEAD-CRANIUM",
-    "HEAD-SNOUT",
-    "HEAD-EYE",
-    "HEAD-BROW",
-    "HEAD-JAW",
-    "HEAD-MOUTH",
-    "HEAD-TEETH",
-    "HEAD-FIN",
-    "NECK",
-    "TORSO-CHEST",
-    "ARM-SHOULDER",
-    "ARM-UPPER",
-    "ARM-FOREARM",
-    "HAND",
-    "LEG-THIGH",
-    "LEG-KNEE",
-    "LEG-CALF",
-    "CLOTH-SHIRT",
-    "CLOTH-SOCKS",
-    "CLEAT",
-    "EMBLEM",
-    "BASE"
-   ],
-   "dependencies": [
-    "G2-07"
-   ],
-   "expected_outputs": [
-    "nova versão do BLEND",
-    "renders antes e depois",
-    "relatório de regressão"
-   ],
-   "required_tests": [
-    "validação dimensional",
-    "regressão das regiões protegidas",
-    "topologia: malhas fechadas, sem túneis",
-    "folga cauda–perna ≥ 5 mm",
-    "revisar no validador as faixas de Z da cauda para os alvos da REF-003"
-   ],
-   "required_evidence": [
-    "renders com material neutro nas mesmas câmeras",
-    "validação dimensional",
-    "lista de vértices ou objetos alterados"
-   ],
-   "quality_gate": "G2",
-   "stop_conditions": [
-    "conflito sem decisão que afete a região",
-    "dimensão fora de modeling_constraints.json",
-    "alteração em arquivo protegido"
-   ],
-   "handoff_target": "GPT Work",
-   "objective": "Refazer a cauda central com gancho para trás (REF-003) e ajustar a abertura do short.",
-   "completion_criteria": [
-    "F-021 resolvido"
-   ],
-   "references": [
-    "REF-001",
-    "REF-002",
-    "REF-003",
-    "REF-004"
-   ]
-  },
-  {
-   "task_id": "G2-11",
-   "title": "Revisão integrada da cabeça (absorve a G2-02)",
-   "agent": "Claude Code",
-   "source_branch": "main",
-   "source_commit": "226a76eed950422dfe28b6a920c4273066170237",
-   "requirements": [
-    "RA-001",
-    "RA-002",
-    "RA-003",
-    "RA-004",
-    "RA-005",
-    "RA-006",
-    "RA-007"
-   ],
-   "input_files": [
-    "blender/blockout/mascote_sculpt_v04.blend",
-    "engineering/specifications/anatomy_regions.json",
-    "engineering/quality/v02_findings.csv"
-   ],
-   "editable_files": [
-    "blender/blockout/mascote_sculpt_v05.blend",
-    "scripts/sculpt_v05/"
-   ],
-   "protected_files": [
-    "blender/blockout/mascote_blockout_v01.blend",
-    "blender/blockout/mascote_blockout_v02.blend",
-    "blender/blockout/mascote_sculpt_v03.blend",
-    "blender/blockout/mascote_sculpt_v04.blend"
-   ],
-   "editable_regions": [
-    "HEAD-CRANIUM",
-    "HEAD-SNOUT",
-    "HEAD-EYE",
-    "HEAD-BROW",
-    "HEAD-JAW",
-    "HEAD-MOUTH",
-    "HEAD-TEETH",
-    "NECK"
-   ],
-   "protected_regions": [
-    "HEAD-FIN",
-    "TORSO-CHEST",
-    "ARM-SHOULDER",
-    "ARM-UPPER",
-    "ARM-FOREARM",
-    "HAND",
-    "LEG-THIGH",
-    "LEG-KNEE",
-    "LEG-CALF",
-    "CLOTH-SHIRT",
-    "CLOTH-SHORTS",
-    "CLOTH-SOCKS",
-    "CLEAT",
-    "TAIL",
-    "EMBLEM",
-    "BASE"
-   ],
-   "dependencies": [
-    "G2-01",
-    "G2-03"
-   ],
-   "expected_outputs": [
-    "nova versão do BLEND",
-    "renders antes e depois",
-    "relatório de regressão"
-   ],
-   "required_tests": [
-    "validação dimensional com os limites de PC-002 e PC-003",
-    "corpo idêntico ao da V4",
-    "topologia: malhas fechadas, sem túneis",
-    "medidas dos dentes"
-   ],
-   "required_evidence": [
-    "renders com material neutro nas mesmas câmeras",
-    "validação dimensional",
-    "lista de vértices ou objetos alterados"
-   ],
-   "quality_gate": "G2",
-   "stop_conditions": [
-    "conflito sem decisão que afete a região",
-    "dimensão fora de modeling_constraints.json",
-    "alteração em arquivo protegido"
-   ],
-   "handoff_target": "usuário, para aprovação visual",
-   "objective": "Silhueta frontal em ovo com bochechas mais largas que os supercílios, supercílios dentro do contorno, olhos maiores, focinho em bulbo, queixo redondo sem anel, dentes maiores, brânquias sutis e canto da boca sem degrau.",
-   "completion_criteria": [
-    "itens 1 a 8 do pedido aprovados visualmente pelo usuário",
-    "F-005, F-007 e F-008 resolvidos"
-   ],
-   "references": [
-    "REF-002",
-    "REF-003",
-    "REF-004"
-   ]
-  },
-  {
-   "task_id": "G2-12",
-   "title": "Expressão e detalhes do rosto e do pescoço (o pedido do usuário a chama de G2-11)",
-   "agent": "Claude Code",
-   "source_branch": "main",
-   "source_commit": "1f52585",
-   "requirements": [
-    "RA-001",
-    "RA-002",
-    "RA-003",
-    "RA-004",
-    "RA-005",
-    "RA-006",
-    "RA-007"
-   ],
-   "input_files": [
-    "blender/blockout/mascote_sculpt_v05.blend",
-    "engineering/specifications/face_details.json",
-    "engineering/measurements/expression_measures.csv"
-   ],
-   "editable_files": [
-    "blender/blockout/mascote_sculpt_v06.blend",
-    "scripts/sculpt_v06/"
-   ],
-   "protected_files": [
-    "blender/blockout/mascote_blockout_v01.blend",
-    "blender/blockout/mascote_blockout_v02.blend",
-    "blender/blockout/mascote_sculpt_v03.blend",
-    "blender/blockout/mascote_sculpt_v04.blend",
-    "blender/blockout/mascote_sculpt_v05.blend"
-   ],
-   "editable_regions": [
-    "HEAD-CRANIUM",
-    "HEAD-SNOUT",
-    "HEAD-EYE",
-    "HEAD-BROW",
-    "HEAD-JAW",
-    "HEAD-MOUTH",
-    "HEAD-TEETH",
-    "HEAD-FIN",
-    "NECK"
-   ],
-   "protected_regions": [
-    "TORSO-CHEST",
-    "ARM-SHOULDER",
-    "ARM-UPPER",
-    "ARM-FOREARM",
-    "HAND",
-    "LEG-THIGH",
-    "LEG-KNEE",
-    "LEG-CALF",
-    "CLOTH-SHIRT",
-    "CLOTH-SHORTS",
-    "CLOTH-SOCKS",
-    "CLEAT",
-    "TAIL",
-    "EMBLEM",
-    "BASE"
-   ],
-   "dependencies": [
-    "G2-11"
-   ],
-   "expected_outputs": [
-    "nova versão do BLEND",
-    "renders antes e depois",
-    "relatório de regressão"
-   ],
-   "required_tests": [
-    "corpo idêntico ao da V5",
-    "topologia: malhas fechadas, sem túneis",
-    "medidas de expressão dentro da tolerância",
-    "relevo e largura mínimos de cada detalhe",
-    "contorno contra a V5 inclinada"
-   ],
-   "required_evidence": [
-    "renders com material neutro nas mesmas câmeras",
-    "validação dimensional",
-    "lista de vértices ou objetos alterados"
-   ],
-   "quality_gate": "G2",
-   "stop_conditions": [
-    "inclinação de 8° fora dos limites",
-    "detalhe que só lê bem abaixo do mínimo de impressão",
-    "soma dos detalhes poluindo o rosto",
-    "alteração em arquivo protegido"
-   ],
-   "handoff_target": "usuário, para aprovação visual",
-   "objective": "Dar expressão à V5: olhar fundo sob a marquise dos supercílios, sorriso com dobras, curva sob o queixo, pescoço visível, cabeça 8° para baixo e as 30 propostas aprovadas, por camadas lidas de face_details.json.",
-   "completion_criteria": [
-    "usuário aprova a expressão e os detalhes",
-    "F-007 e F-008 resolvidos"
-   ],
-   "references": [
-    "REF-002",
-    "REF-003",
-    "REF-004"
-   ]
-  },
-  {
-   "task_id": "G2-10",
-   "title": "Integração anatômica",
-   "agent": "Claude Code",
-   "source_branch": "feat/es03-reverse-engineering-kit",
-   "source_commit": null,
-   "requirements": [
-    "RNF-001",
-    "RNF-013"
-   ],
-   "input_files": [
-    "blender/blockout/mascote_blockout_v02.blend",
-    "engineering/specifications/anatomy_regions.json",
-    "engineering/quality/v02_findings.csv"
-   ],
-   "editable_files": [
-    "blender/blockout/mascote_sculpt_v03.blend",
-    "scripts/sculpt_v03/"
-   ],
-   "protected_files": [
-    "blender/blockout/mascote_blockout_v01.blend",
-    "blender/blockout/mascote_blockout_v02.blend"
-   ],
-   "editable_regions": [
-    "HEAD-CRANIUM",
-    "HEAD-SNOUT",
-    "HEAD-EYE",
-    "HEAD-BROW",
-    "HEAD-JAW",
-    "HEAD-MOUTH",
-    "HEAD-TEETH",
-    "HEAD-FIN",
-    "NECK",
-    "TORSO-CHEST",
-    "ARM-SHOULDER",
-    "ARM-UPPER",
-    "ARM-FOREARM",
-    "HAND",
-    "LEG-THIGH",
-    "LEG-KNEE",
-    "LEG-CALF",
-    "CLOTH-SHIRT",
-    "CLOTH-SHORTS",
-    "CLOTH-SOCKS",
-    "CLEAT",
-    "TAIL",
-    "EMBLEM"
-   ],
-   "protected_regions": [
-    "BASE"
-   ],
-   "dependencies": [
-    "G2-01",
-    "G2-03",
-    "G2-11",
-    "G2-12",
-    "G2-04",
-    "G2-05",
-    "G2-06",
-    "G2-07",
-    "G2-08",
-    "G2-09"
-   ],
-   "expected_outputs": [
-    "nova versão do BLEND",
-    "renders antes e depois",
-    "relatório de regressão"
-   ],
-   "required_tests": [
-    "validação dimensional",
-    "regressão das regiões protegidas",
-    "topologia: malhas fechadas, sem túneis",
-    "comparação de vistas e closes"
-   ],
-   "required_evidence": [
-    "renders com material neutro nas mesmas câmeras",
-    "validação dimensional",
-    "lista de vértices ou objetos alterados"
-   ],
-   "quality_gate": "G2",
-   "stop_conditions": [
-    "conflito sem decisão que afete a região",
-    "dimensão fora de modeling_constraints.json",
-    "alteração em arquivo protegido"
-   ],
-   "handoff_target": "GPT Work",
-   "objective": "Unificar transições, comparar as vistas e preparar a aprovação do G2.",
-   "completion_criteria": [
-    "usuário aprova aparência e identidade"
-   ],
-   "references": [
-    "REF-001",
-    "REF-002",
-    "REF-003",
-    "REF-004"
-   ]
-  }
- ]
+  "schema_version": "1.0.0",
+  "status": "Cabeça V6 aprovada; G2-13 a G2-16 e G2-10 pendentes; G2-02 e G2-04..09 absorvidas.",
+  "tasks": [
+    {
+      "task_id": "G2-01",
+      "title": "Cabeça, focinho, nadadeira e pescoço",
+      "agent": "Claude Code",
+      "source_branch": "feat/es03-reverse-engineering-kit",
+      "source_commit": null,
+      "requirements": [
+        "RA-001",
+        "RA-002",
+        "RA-007"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_blockout_v02.blend",
+        "engineering/specifications/anatomy_regions.json",
+        "engineering/quality/v02_findings.csv"
+      ],
+      "editable_files": [
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "scripts/sculpt_v03/"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend"
+      ],
+      "editable_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "protected_regions": [
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "ARM-FOREARM",
+        "HAND",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF",
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "TAIL",
+        "EMBLEM",
+        "BASE"
+      ],
+      "dependencies": [],
+      "expected_outputs": [
+        "nova versão do BLEND",
+        "renders antes e depois",
+        "relatório de regressão"
+      ],
+      "required_tests": [
+        "validação dimensional",
+        "regressão das regiões protegidas",
+        "topologia: malhas fechadas, sem túneis"
+      ],
+      "required_evidence": [
+        "renders com material neutro nas mesmas câmeras",
+        "validação dimensional",
+        "lista de vértices ou objetos alterados"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "conflito sem decisão que afete a região",
+        "dimensão fora de modeling_constraints.json",
+        "alteração em arquivo protegido"
+      ],
+      "handoff_target": "GPT Work",
+      "objective": "Perfil cônico de tubarão, nadadeira dorsal grande, narinas em fenda e dobras branquiais, dentro do envelope da cabeça.",
+      "completion_criteria": [
+        "F-003, F-004, F-006 e F-009 resolvidos",
+        "topo em Z=200 e focinho em Y 35,8–36,8"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003",
+        "REF-004"
+      ],
+      "status": "approved_with_reservations"
+    },
+    {
+      "task_id": "G2-02",
+      "title": "Olhos e supercílios",
+      "agent": "Claude Code",
+      "source_branch": "feat/es03-reverse-engineering-kit",
+      "source_commit": null,
+      "requirements": [
+        "RA-003"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_blockout_v02.blend",
+        "engineering/specifications/anatomy_regions.json",
+        "engineering/quality/v02_findings.csv"
+      ],
+      "editable_files": [
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "scripts/sculpt_v03/"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend"
+      ],
+      "editable_regions": [
+        "HEAD-EYE",
+        "HEAD-BROW"
+      ],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK",
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "ARM-FOREARM",
+        "HAND",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF",
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "TAIL",
+        "EMBLEM",
+        "BASE"
+      ],
+      "dependencies": [
+        "G2-01"
+      ],
+      "expected_outputs": [
+        "nova versão do BLEND",
+        "renders antes e depois",
+        "relatório de regressão"
+      ],
+      "required_tests": [
+        "validação dimensional",
+        "regressão das regiões protegidas",
+        "topologia: malhas fechadas, sem túneis"
+      ],
+      "required_evidence": [
+        "renders com material neutro nas mesmas câmeras",
+        "validação dimensional",
+        "lista de vértices ou objetos alterados"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "conflito sem decisão que afete a região",
+        "dimensão fora de modeling_constraints.json",
+        "alteração em arquivo protegido"
+      ],
+      "handoff_target": "GPT Work",
+      "objective": "Absorvida pela G2-11 (revisão integrada da cabeça). Objetivo original: ampliar a abertura dos olhos com aro de pálpebras e facetar os supercílios em V.",
+      "completion_criteria": [
+        "F-007 e F-008 resolvidos"
+      ],
+      "references": [
+        "REF-002",
+        "REF-003",
+        "REF-004"
+      ],
+      "absorbed_by": "G2-11",
+      "status": "absorbed"
+    },
+    {
+      "task_id": "G2-03",
+      "title": "Mandíbula, gengivas e dentes",
+      "agent": "Claude Code",
+      "source_branch": "main",
+      "source_commit": "42f7007e1811e64c0de5052c61b3c6ff564f3eff",
+      "requirements": [
+        "RA-004",
+        "RA-005",
+        "RA-006"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "engineering/specifications/anatomy_regions.json",
+        "engineering/quality/v02_findings.csv"
+      ],
+      "editable_files": [
+        "blender/blockout/mascote_sculpt_v04.blend",
+        "scripts/sculpt_v04/"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend",
+        "blender/blockout/mascote_sculpt_v03.blend"
+      ],
+      "editable_regions": [
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH"
+      ],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-FIN",
+        "NECK",
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "ARM-FOREARM",
+        "HAND",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF",
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "TAIL",
+        "EMBLEM",
+        "BASE"
+      ],
+      "dependencies": [
+        "G2-01"
+      ],
+      "expected_outputs": [
+        "nova versão do BLEND",
+        "renders antes e depois",
+        "relatório de regressão"
+      ],
+      "required_tests": [
+        "validação dimensional",
+        "regressão das regiões protegidas",
+        "topologia: malhas fechadas, sem túneis",
+        "largura mínima dos dentes medida"
+      ],
+      "required_evidence": [
+        "renders com material neutro nas mesmas câmeras",
+        "validação dimensional",
+        "lista de vértices ou objetos alterados"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "conflito sem decisão que afete a região",
+        "dimensão fora de modeling_constraints.json",
+        "alteração em arquivo protegido"
+      ],
+      "handoff_target": "usuário, para aprovação visual",
+      "objective": "Mandíbula curta e espessa com dobras, gengivas, língua e duas arcadas ancoradas, nos objetos Gengiva superior, Gengiva inferior, Língua, Dentes superiores e Dentes inferiores.",
+      "completion_criteria": [
+        "F-001, F-002 e F-005 resolvidos"
+      ],
+      "references": [
+        "REF-002",
+        "REF-003",
+        "REF-004"
+      ],
+      "status": "approved_intermediate"
+    },
+    {
+      "task_id": "G2-04",
+      "title": "Ombros, bíceps e tríceps",
+      "agent": "Claude Code",
+      "source_branch": "feat/es03-reverse-engineering-kit",
+      "source_commit": null,
+      "requirements": [
+        "RA-008"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_blockout_v02.blend",
+        "engineering/specifications/anatomy_regions.json",
+        "engineering/quality/v02_findings.csv"
+      ],
+      "editable_files": [
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "scripts/sculpt_v03/"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend"
+      ],
+      "editable_regions": [
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "TORSO-CHEST"
+      ],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK",
+        "ARM-FOREARM",
+        "HAND",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF",
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "TAIL",
+        "EMBLEM",
+        "BASE"
+      ],
+      "dependencies": [],
+      "expected_outputs": [
+        "nova versão do BLEND",
+        "renders antes e depois",
+        "relatório de regressão"
+      ],
+      "required_tests": [
+        "validação dimensional",
+        "regressão das regiões protegidas",
+        "topologia: malhas fechadas, sem túneis"
+      ],
+      "required_evidence": [
+        "renders com material neutro nas mesmas câmeras",
+        "validação dimensional",
+        "lista de vértices ou objetos alterados"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "conflito sem decisão que afete a região",
+        "dimensão fora de modeling_constraints.json",
+        "alteração em arquivo protegido"
+      ],
+      "handoff_target": "GPT Work",
+      "objective": "Separar bíceps, braquial e tríceps preservando comprimento do braço e envelope.",
+      "completion_criteria": [
+        "F-010 e F-011 resolvidos"
+      ],
+      "references": [
+        "REF-002",
+        "REF-003",
+        "REF-004"
+      ],
+      "absorbed_by": "G2-14",
+      "status": "absorbed"
+    },
+    {
+      "task_id": "G2-05",
+      "title": "Antebraços e mãos",
+      "agent": "Claude Code",
+      "source_branch": "feat/es03-reverse-engineering-kit",
+      "source_commit": null,
+      "requirements": [
+        "RA-009",
+        "RA-010"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_blockout_v02.blend",
+        "engineering/specifications/anatomy_regions.json",
+        "engineering/quality/v02_findings.csv"
+      ],
+      "editable_files": [
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "scripts/sculpt_v03/"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend"
+      ],
+      "editable_regions": [
+        "ARM-FOREARM",
+        "HAND"
+      ],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK",
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF",
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "TAIL",
+        "EMBLEM",
+        "BASE"
+      ],
+      "dependencies": [
+        "G2-04"
+      ],
+      "expected_outputs": [
+        "nova versão do BLEND",
+        "renders antes e depois",
+        "relatório de regressão"
+      ],
+      "required_tests": [
+        "validação dimensional",
+        "regressão das regiões protegidas",
+        "topologia: malhas fechadas, sem túneis"
+      ],
+      "required_evidence": [
+        "renders com material neutro nas mesmas câmeras",
+        "validação dimensional",
+        "lista de vértices ou objetos alterados"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "conflito sem decisão que afete a região",
+        "dimensão fora de modeling_constraints.json",
+        "alteração em arquivo protegido"
+      ],
+      "handoff_target": "GPT Work",
+      "objective": "Três grupos no antebraço, falanges e punho contínuo.",
+      "completion_criteria": [
+        "F-012 e F-013 resolvidos"
+      ],
+      "references": [
+        "REF-002",
+        "REF-003",
+        "REF-004"
+      ],
+      "absorbed_by": "G2-14",
+      "status": "absorbed"
+    },
+    {
+      "task_id": "G2-06",
+      "title": "Coxas, joelhos e panturrilhas",
+      "agent": "Claude Code",
+      "source_branch": "feat/es03-reverse-engineering-kit",
+      "source_commit": null,
+      "requirements": [
+        "RA-011",
+        "RA-012"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_blockout_v02.blend",
+        "engineering/specifications/anatomy_regions.json",
+        "engineering/quality/v02_findings.csv"
+      ],
+      "editable_files": [
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "scripts/sculpt_v03/"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend"
+      ],
+      "editable_regions": [
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF"
+      ],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK",
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "ARM-FOREARM",
+        "HAND",
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "TAIL",
+        "EMBLEM",
+        "BASE"
+      ],
+      "dependencies": [],
+      "expected_outputs": [
+        "nova versão do BLEND",
+        "renders antes e depois",
+        "relatório de regressão"
+      ],
+      "required_tests": [
+        "validação dimensional",
+        "regressão das regiões protegidas",
+        "topologia: malhas fechadas, sem túneis",
+        "solas coplanares em Z=12"
+      ],
+      "required_evidence": [
+        "renders com material neutro nas mesmas câmeras",
+        "validação dimensional",
+        "lista de vértices ou objetos alterados"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "conflito sem decisão que afete a região",
+        "dimensão fora de modeling_constraints.json",
+        "alteração em arquivo protegido"
+      ],
+      "handoff_target": "GPT Work",
+      "objective": "Quadríceps, patela e gastrocnêmio sem mover apoios.",
+      "completion_criteria": [
+        "F-014, F-015 e F-016 resolvidos"
+      ],
+      "references": [
+        "REF-002",
+        "REF-003",
+        "REF-004"
+      ],
+      "absorbed_by": "G2-14",
+      "status": "absorbed"
+    },
+    {
+      "task_id": "G2-07",
+      "title": "Camisa, short e emblemas",
+      "agent": "Claude Code",
+      "source_branch": "feat/es03-reverse-engineering-kit",
+      "source_commit": null,
+      "requirements": [
+        "RA-013",
+        "RA-014"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_blockout_v02.blend",
+        "engineering/specifications/anatomy_regions.json",
+        "engineering/quality/v02_findings.csv"
+      ],
+      "editable_files": [
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "scripts/sculpt_v03/"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend"
+      ],
+      "editable_regions": [
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS",
+        "EMBLEM"
+      ],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK",
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "ARM-FOREARM",
+        "HAND",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "TAIL",
+        "BASE"
+      ],
+      "dependencies": [
+        "G2-04",
+        "G2-06"
+      ],
+      "expected_outputs": [
+        "nova versão do BLEND",
+        "renders antes e depois",
+        "relatório de regressão"
+      ],
+      "required_tests": [
+        "validação dimensional",
+        "regressão das regiões protegidas",
+        "topologia: malhas fechadas, sem túneis"
+      ],
+      "required_evidence": [
+        "renders com material neutro nas mesmas câmeras",
+        "validação dimensional",
+        "lista de vértices ou objetos alterados"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "conflito sem decisão que afete a região",
+        "dimensão fora de modeling_constraints.json",
+        "alteração em arquivo protegido"
+      ],
+      "handoff_target": "GPT Work",
+      "objective": "Gola, barras, dobras, cós e relevo do escudo.",
+      "completion_criteria": [
+        "F-017, F-018 e F-022 resolvidos"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003",
+        "REF-004"
+      ],
+      "absorbed_by": "G2-15",
+      "status": "absorbed"
+    },
+    {
+      "task_id": "G2-08",
+      "title": "Meiões e chuteiras",
+      "agent": "Claude Code",
+      "source_branch": "feat/es03-reverse-engineering-kit",
+      "source_commit": null,
+      "requirements": [
+        "RA-015",
+        "RA-016"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_blockout_v02.blend",
+        "engineering/specifications/anatomy_regions.json",
+        "engineering/quality/v02_findings.csv"
+      ],
+      "editable_files": [
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "scripts/sculpt_v03/"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend"
+      ],
+      "editable_regions": [
+        "CLOTH-SOCKS",
+        "CLEAT"
+      ],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK",
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "ARM-FOREARM",
+        "HAND",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF",
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS",
+        "TAIL",
+        "EMBLEM",
+        "BASE"
+      ],
+      "dependencies": [
+        "G2-06"
+      ],
+      "expected_outputs": [
+        "nova versão do BLEND",
+        "renders antes e depois",
+        "relatório de regressão"
+      ],
+      "required_tests": [
+        "validação dimensional",
+        "regressão das regiões protegidas",
+        "topologia: malhas fechadas, sem túneis",
+        "apoio estável"
+      ],
+      "required_evidence": [
+        "renders com material neutro nas mesmas câmeras",
+        "validação dimensional",
+        "lista de vértices ou objetos alterados"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "conflito sem decisão que afete a região",
+        "dimensão fora de modeling_constraints.json",
+        "alteração em arquivo protegido"
+      ],
+      "handoff_target": "GPT Work",
+      "objective": "Meiões e chuteiras com sola lisa (UD-008), absorvida pela G2-15.",
+      "completion_criteria": [
+        "F-019 e F-020 resolvidos"
+      ],
+      "references": [
+        "REF-002",
+        "REF-003",
+        "REF-004"
+      ],
+      "absorbed_by": "G2-15",
+      "status": "absorbed"
+    },
+    {
+      "task_id": "G2-09",
+      "title": "Cauda",
+      "agent": "Claude Code",
+      "source_branch": "feat/es03-reverse-engineering-kit",
+      "source_commit": null,
+      "requirements": [
+        "RA-017"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_blockout_v02.blend",
+        "engineering/specifications/anatomy_regions.json",
+        "engineering/quality/v02_findings.csv"
+      ],
+      "editable_files": [
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "scripts/sculpt_v03/"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend"
+      ],
+      "editable_regions": [
+        "TAIL",
+        "CLOTH-SHORTS"
+      ],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK",
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "ARM-FOREARM",
+        "HAND",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF",
+        "CLOTH-SHIRT",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "EMBLEM",
+        "BASE"
+      ],
+      "dependencies": [
+        "G2-07"
+      ],
+      "expected_outputs": [
+        "nova versão do BLEND",
+        "renders antes e depois",
+        "relatório de regressão"
+      ],
+      "required_tests": [
+        "validação dimensional",
+        "regressão das regiões protegidas",
+        "topologia: malhas fechadas, sem túneis",
+        "folga cauda–perna ≥ 5 mm",
+        "revisar no validador as faixas de Z da cauda para os alvos da REF-003"
+      ],
+      "required_evidence": [
+        "renders com material neutro nas mesmas câmeras",
+        "validação dimensional",
+        "lista de vértices ou objetos alterados"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "conflito sem decisão que afete a região",
+        "dimensão fora de modeling_constraints.json",
+        "alteração em arquivo protegido"
+      ],
+      "handoff_target": "GPT Work",
+      "objective": "Refazer a cauda central com gancho para trás (REF-003) e ajustar a abertura do short.",
+      "completion_criteria": [
+        "F-021 resolvido"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003",
+        "REF-004"
+      ],
+      "absorbed_by": "G2-16",
+      "status": "absorbed"
+    },
+    {
+      "task_id": "G2-11",
+      "title": "Revisão integrada da cabeça (absorve a G2-02)",
+      "agent": "Claude Code",
+      "source_branch": "main",
+      "source_commit": "226a76eed950422dfe28b6a920c4273066170237",
+      "requirements": [
+        "RA-001",
+        "RA-002",
+        "RA-003",
+        "RA-004",
+        "RA-005",
+        "RA-006",
+        "RA-007"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_sculpt_v04.blend",
+        "engineering/specifications/anatomy_regions.json",
+        "engineering/quality/v02_findings.csv"
+      ],
+      "editable_files": [
+        "blender/blockout/mascote_sculpt_v05.blend",
+        "scripts/sculpt_v05/"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend",
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "blender/blockout/mascote_sculpt_v04.blend"
+      ],
+      "editable_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "NECK"
+      ],
+      "protected_regions": [
+        "HEAD-FIN",
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "ARM-FOREARM",
+        "HAND",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF",
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "TAIL",
+        "EMBLEM",
+        "BASE"
+      ],
+      "dependencies": [
+        "G2-01",
+        "G2-03"
+      ],
+      "expected_outputs": [
+        "nova versão do BLEND",
+        "renders antes e depois",
+        "relatório de regressão"
+      ],
+      "required_tests": [
+        "validação dimensional com os limites de PC-002 e PC-003",
+        "corpo idêntico ao da V4",
+        "topologia: malhas fechadas, sem túneis",
+        "medidas dos dentes"
+      ],
+      "required_evidence": [
+        "renders com material neutro nas mesmas câmeras",
+        "validação dimensional",
+        "lista de vértices ou objetos alterados"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "conflito sem decisão que afete a região",
+        "dimensão fora de modeling_constraints.json",
+        "alteração em arquivo protegido"
+      ],
+      "handoff_target": "usuário, para aprovação visual",
+      "objective": "Silhueta frontal em ovo com bochechas mais largas que os supercílios, supercílios dentro do contorno, olhos maiores, focinho em bulbo, queixo redondo sem anel, dentes maiores, brânquias sutis e canto da boca sem degrau.",
+      "completion_criteria": [
+        "itens 1 a 8 do pedido aprovados visualmente pelo usuário",
+        "F-005, F-007 e F-008 resolvidos"
+      ],
+      "references": [
+        "REF-002",
+        "REF-003",
+        "REF-004"
+      ],
+      "status": "approved_as_base"
+    },
+    {
+      "task_id": "G2-12",
+      "title": "Expressão e detalhes do rosto e do pescoço (o pedido do usuário a chama de G2-11)",
+      "agent": "Claude Code",
+      "source_branch": "main",
+      "source_commit": "1f52585",
+      "requirements": [
+        "RA-001",
+        "RA-002",
+        "RA-003",
+        "RA-004",
+        "RA-005",
+        "RA-006",
+        "RA-007"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_sculpt_v05.blend",
+        "engineering/specifications/face_details.json",
+        "engineering/measurements/expression_measures.csv"
+      ],
+      "editable_files": [
+        "blender/blockout/mascote_sculpt_v06.blend",
+        "scripts/sculpt_v06/"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend",
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "blender/blockout/mascote_sculpt_v04.blend",
+        "blender/blockout/mascote_sculpt_v05.blend"
+      ],
+      "editable_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "protected_regions": [
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "ARM-FOREARM",
+        "HAND",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF",
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "TAIL",
+        "EMBLEM",
+        "BASE"
+      ],
+      "dependencies": [
+        "G2-11"
+      ],
+      "expected_outputs": [
+        "nova versão do BLEND",
+        "renders antes e depois",
+        "relatório de regressão"
+      ],
+      "required_tests": [
+        "corpo idêntico ao da V5",
+        "topologia: malhas fechadas, sem túneis",
+        "medidas de expressão dentro da tolerância",
+        "relevo e largura mínimos de cada detalhe",
+        "contorno contra a V5 inclinada"
+      ],
+      "required_evidence": [
+        "renders com material neutro nas mesmas câmeras",
+        "validação dimensional",
+        "lista de vértices ou objetos alterados"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "inclinação de 8° fora dos limites",
+        "detalhe que só lê bem abaixo do mínimo de impressão",
+        "soma dos detalhes poluindo o rosto",
+        "alteração em arquivo protegido"
+      ],
+      "handoff_target": "usuário, para aprovação visual",
+      "objective": "Dar expressão à V5: olhar fundo sob a marquise dos supercílios, sorriso com dobras, curva sob o queixo, pescoço visível, cabeça 8° para baixo e as 30 propostas aprovadas, por camadas lidas de face_details.json.",
+      "completion_criteria": [
+        "usuário aprova a expressão e os detalhes",
+        "F-007 e F-008 resolvidos"
+      ],
+      "references": [
+        "REF-002",
+        "REF-003",
+        "REF-004"
+      ],
+      "status": "approved"
+    },
+    {
+      "task_id": "G2-13",
+      "title": "Contorno do corpo (V6 → V7)",
+      "agent": "Claude Code",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RA-008",
+        "RA-009",
+        "RA-010",
+        "RA-011",
+        "RA-012",
+        "RA-013",
+        "RA-014",
+        "RA-015",
+        "RA-016",
+        "RA-017"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_sculpt_v06.blend",
+        "engineering/specifications/anatomy_regions.json",
+        "engineering/specifications/face_details.json",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/decisions/briefing_body_details.md"
+      ],
+      "editable_files": [
+        "nova versão BLEND, sem sobrescrever V1–V6",
+        "scripts/sculpt_v07/ ou versão sucessora"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend",
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "blender/blockout/mascote_sculpt_v04.blend",
+        "blender/blockout/mascote_sculpt_v05.blend",
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "ARM-FOREARM",
+        "HAND",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF",
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "TAIL"
+      ],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-FIN",
+        "NECK",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "EMBLEM",
+        "BASE"
+      ],
+      "dependencies": [
+        "G2-12"
+      ],
+      "expected_outputs": [
+        "nova versão BLEND protegendo V6",
+        "catálogo JSON de detalhes R/P quando aplicável",
+        "renders comparativos",
+        "relatório de validação"
+      ],
+      "required_tests": [
+        "contorno frente/costas/perfis sobre REF-002/003",
+        "regressão dos objetos protegidos",
+        "dimensões e forma além de envelopes",
+        "topologia e marcos",
+        "regiões de interface G2→G3"
+      ],
+      "required_evidence": [
+        "renders da malha real mesmas câmeras",
+        "resultado de comparação de silhueta",
+        "lista de objetos e alterações",
+        "hashes protegidos"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "alteração da cabeça V6 aprovada",
+        "conflito de decisão do usuário",
+        "região protegida modificada",
+        "falha geométrica crítica"
+      ],
+      "handoff_target": "usuário e GPT Work",
+      "objective": "Silhueta do tronco, braços, pernas e cauda contra REF-002/003; encaixe cabeça–pescoço–gola. Não esculpir detalhes antes de acertar o contorno.",
+      "completion_criteria": [
+        "vistas frontal, traseira e perfis alinhadas; cabeça V6 intacta"
+      ],
+      "references": [
+        "REF-002",
+        "REF-003"
+      ],
+      "status": "planned"
+    },
+    {
+      "task_id": "G2-14",
+      "title": "Musculatura",
+      "agent": "Claude Code",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RA-008",
+        "RA-009",
+        "RA-010",
+        "RA-011",
+        "RA-012"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_sculpt_v06.blend",
+        "engineering/specifications/anatomy_regions.json",
+        "engineering/specifications/face_details.json",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/decisions/briefing_body_details.md"
+      ],
+      "editable_files": [
+        "nova versão BLEND, sem sobrescrever V1–V6",
+        "scripts/sculpt_v07/ ou versão sucessora"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend",
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "blender/blockout/mascote_sculpt_v04.blend",
+        "blender/blockout/mascote_sculpt_v05.blend",
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "ARM-FOREARM",
+        "HAND",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF"
+      ],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-FIN",
+        "NECK",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "TAIL",
+        "EMBLEM",
+        "BASE"
+      ],
+      "dependencies": [
+        "G2-13"
+      ],
+      "expected_outputs": [
+        "nova versão BLEND protegendo V6",
+        "catálogo JSON de detalhes R/P quando aplicável",
+        "renders comparativos",
+        "relatório de validação"
+      ],
+      "required_tests": [
+        "contorno frente/costas/perfis sobre REF-002/003",
+        "regressão dos objetos protegidos",
+        "dimensões e forma além de envelopes",
+        "topologia e marcos",
+        "regiões de interface G2→G3"
+      ],
+      "required_evidence": [
+        "renders da malha real mesmas câmeras",
+        "resultado de comparação de silhueta",
+        "lista de objetos e alterações",
+        "hashes protegidos"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "alteração da cabeça V6 aprovada",
+        "conflito de decisão do usuário",
+        "região protegida modificada",
+        "falha geométrica crítica"
+      ],
+      "handoff_target": "usuário e GPT Work",
+      "objective": "Braços, mãos, tronco e pernas com anatomia volumétrica e detalhe máximo imprimível; script lê body_details.json com R/P, enabled e intensity.",
+      "completion_criteria": [
+        "substituir G2-04/05/06; volumes primários e secundários legíveis"
+      ],
+      "references": [
+        "REF-002",
+        "REF-003"
+      ],
+      "status": "planned"
+    },
+    {
+      "task_id": "G2-15",
+      "title": "Roupa e chuteiras",
+      "agent": "Claude Code",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RA-013",
+        "RA-014",
+        "RA-015",
+        "RA-016"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_sculpt_v06.blend",
+        "engineering/specifications/anatomy_regions.json",
+        "engineering/specifications/face_details.json",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/decisions/briefing_body_details.md"
+      ],
+      "editable_files": [
+        "nova versão BLEND, sem sobrescrever V1–V6",
+        "scripts/sculpt_v07/ ou versão sucessora"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend",
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "blender/blockout/mascote_sculpt_v04.blend",
+        "blender/blockout/mascote_sculpt_v05.blend",
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "EMBLEM"
+      ],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-FIN",
+        "NECK",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "ARM-FOREARM",
+        "HAND",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF",
+        "TAIL",
+        "BASE"
+      ],
+      "dependencies": [
+        "G2-14"
+      ],
+      "expected_outputs": [
+        "nova versão BLEND protegendo V6",
+        "catálogo JSON de detalhes R/P quando aplicável",
+        "renders comparativos",
+        "relatório de validação"
+      ],
+      "required_tests": [
+        "contorno frente/costas/perfis sobre REF-002/003",
+        "regressão dos objetos protegidos",
+        "dimensões e forma além de envelopes",
+        "topologia e marcos",
+        "regiões de interface G2→G3"
+      ],
+      "required_evidence": [
+        "renders da malha real mesmas câmeras",
+        "resultado de comparação de silhueta",
+        "lista de objetos e alterações",
+        "hashes protegidos"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "alteração da cabeça V6 aprovada",
+        "conflito de decisão do usuário",
+        "região protegida modificada",
+        "falha geométrica crítica"
+      ],
+      "handoff_target": "usuário e GPT Work",
+      "objective": "Camisa, short, meiões e chuteiras de sola lisa; rebaixos de escudos; sem nome ou número nas costas; interfaces de cor/corte preservadas.",
+      "completion_criteria": [
+        "UD-008, UD-009, UD-015 e UD-018 respeitadas; substitui G2-07/08"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "status": "planned"
+    },
+    {
+      "task_id": "G2-16",
+      "title": "Cauda",
+      "agent": "Claude Code",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RA-017"
+      ],
+      "input_files": [
+        "blender/blockout/mascote_sculpt_v06.blend",
+        "engineering/specifications/anatomy_regions.json",
+        "engineering/specifications/face_details.json",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/decisions/briefing_body_details.md"
+      ],
+      "editable_files": [
+        "nova versão BLEND, sem sobrescrever V1–V6",
+        "scripts/sculpt_v07/ ou versão sucessora"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend",
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "blender/blockout/mascote_sculpt_v04.blend",
+        "blender/blockout/mascote_sculpt_v05.blend",
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [
+        "TAIL",
+        "CLOTH-SHORTS"
+      ],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-FIN",
+        "NECK",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "ARM-FOREARM",
+        "HAND",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF",
+        "CLOTH-SHIRT",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "EMBLEM",
+        "BASE"
+      ],
+      "dependencies": [
+        "G2-15"
+      ],
+      "expected_outputs": [
+        "nova versão BLEND protegendo V6",
+        "catálogo JSON de detalhes R/P quando aplicável",
+        "renders comparativos",
+        "relatório de validação"
+      ],
+      "required_tests": [
+        "contorno frente/costas/perfis sobre REF-002/003",
+        "regressão dos objetos protegidos",
+        "dimensões e forma além de envelopes",
+        "topologia e marcos",
+        "regiões de interface G2→G3"
+      ],
+      "required_evidence": [
+        "renders da malha real mesmas câmeras",
+        "resultado de comparação de silhueta",
+        "lista de objetos e alterações",
+        "hashes protegidos"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "alteração da cabeça V6 aprovada",
+        "conflito de decisão do usuário",
+        "região protegida modificada",
+        "falha geométrica crítica"
+      ],
+      "handoff_target": "usuário e GPT Work",
+      "objective": "Raiz no short, descida central na vista traseira e gancho para trás e cima no perfil; sem alterar cabeça V6.",
+      "completion_criteria": [
+        "cauda aprovada em frente/trás/perfis, folgas revalidadas; substitui G2-09"
+      ],
+      "references": [
+        "REF-003"
+      ],
+      "status": "planned"
+    },
+    {
+      "task_id": "G2-10",
+      "title": "Integração anatômica",
+      "agent": "Claude Code",
+      "source_branch": "feat/es03-reverse-engineering-kit",
+      "source_commit": null,
+      "requirements": [
+        "RNF-001",
+        "RNF-013"
+      ],
+      "input_files": [
+        "última malha G2 aprovada, nunca V2 como base corrente",
+        "engineering/specifications/body_details.json",
+        "engineering/specifications/face_details.json",
+        "docs/roadmap/ROADMAP.md"
+      ],
+      "editable_files": [
+        "blender/blockout/mascote_sculpt_v03.blend",
+        "scripts/sculpt_v03/"
+      ],
+      "protected_files": [
+        "blender/blockout/mascote_blockout_v01.blend",
+        "blender/blockout/mascote_blockout_v02.blend"
+      ],
+      "editable_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK",
+        "TORSO-CHEST",
+        "ARM-SHOULDER",
+        "ARM-UPPER",
+        "ARM-FOREARM",
+        "HAND",
+        "LEG-THIGH",
+        "LEG-KNEE",
+        "LEG-CALF",
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS",
+        "CLOTH-SOCKS",
+        "CLEAT",
+        "TAIL",
+        "EMBLEM"
+      ],
+      "protected_regions": [
+        "BASE"
+      ],
+      "dependencies": [
+        "G2-12",
+        "G2-13",
+        "G2-14",
+        "G2-15",
+        "G2-16"
+      ],
+      "expected_outputs": [
+        "nova versão do BLEND",
+        "renders antes e depois",
+        "relatório de regressão"
+      ],
+      "required_tests": [
+        "validação dimensional",
+        "regressão das regiões protegidas",
+        "topologia: malhas fechadas, sem túneis",
+        "comparação de vistas e closes"
+      ],
+      "required_evidence": [
+        "renders com material neutro nas mesmas câmeras",
+        "validação dimensional",
+        "lista de vértices ou objetos alterados"
+      ],
+      "quality_gate": "G2",
+      "stop_conditions": [
+        "conflito sem decisão que afete a região",
+        "dimensão fora de modeling_constraints.json",
+        "alteração em arquivo protegido"
+      ],
+      "handoff_target": "GPT Work",
+      "objective": "Unificar transições, comparar as vistas e preparar a aprovação do G2.",
+      "completion_criteria": [
+        "coerência global da escultura e aprovação estética humana para G2"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003",
+        "REF-004"
+      ],
+      "status": "planned"
+    }
+  ]
 }
