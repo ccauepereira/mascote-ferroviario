@@ -1,0 +1,31 @@
+metric_id,region_id,value,unit,source_type,method,source_commit,blend_blob,tool_version
+M-HEAD-HEIGHT,HEAD-CRANIUM,51.09,mm,blender_measurement,topo da crista menos queixo (y>12),812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-HEAD-WIDTH,HEAD-CRANIUM,39.84,mm,blender_measurement,extensão X da cabeça acima de Z=163,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-FIN-ABOVE-SKULL,HEAD-FIN,7.44,mm,blender_measurement,topo da crista menos topo do crânio no plano médio (0<y<10),812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-EYE-SPACING,HEAD-EYE,19.80,mm,blender_measurement,centros das caixas envolventes dos olhos,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-EYE-HEIGHT,HEAD-EYE,165.90,mm,blender_measurement,centro do olho até o plano das solas,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-SNOUT-HEIGHT,HEAD-SNOUT,159.27,mm,blender_measurement,vértice de Y máximo até as solas,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-CHIN-HEIGHT,HEAD-JAW,136.91,mm,blender_measurement,queixo (y>12) até as solas,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-MOUTH-WIDTH,HEAD-JAW,31.60,mm,design_target,parâmetro das curvas LIP_UPPER/LIP_LOWER em scripts/v02_anatomy.py,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-HEAD-DEPTH,HEAD-CRANIUM,60.84,mm,blender_measurement,Y do focinho menos Y da nuca em Z=167,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-SHOULDER-WIDTH,ARM-SHOULDER,93.13,mm,blender_measurement,extensão X da camisa,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-ARM-WIDTH,ARM-FOREARM,106.99,mm,blender_measurement,extensão X de braços e punhos,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-WAIST-WIDTH,CLOTH-SHIRT,52.38,mm,blender_measurement,"extensão X da camisa em Z=99±0,8",812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-WAIST-HEIGHT,CLOTH-SHORTS,87.02,mm,blender_measurement,topo do short até as solas,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-SHORTS-HEM-WIDTH,CLOTH-SHORTS,59.67,mm,blender_measurement,"extensão X do short abaixo de Z=72, excluída a raiz da cauda",812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-SHORTS-HEM-HEIGHT,CLOTH-SHORTS,51.02,mm,blender_measurement,ponto baixo do short até as solas,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-SOCKTOP-HEIGHT,CLOTH-SOCKS,35.98,mm,blender_measurement,topo do meião até as solas,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-SOCKS-WIDTH,CLOTH-SOCKS,69.10,mm,blender_measurement,extensão X dos dois meiões,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-FIST-BOTTOM,HAND,62.46,mm,blender_measurement,base do punho até as solas,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-FIST-WIDTH,HAND,18.71,mm,blender_measurement,extensão X do punho D,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-FIST-HEIGHT,HAND,26.34,mm,blender_measurement,"extensão Z do punho D, inclui o trecho de punho sob o antebraço",812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-SHOE-OUTER,CLEAT,81.74,mm,blender_measurement,extensão X das duas chuteiras,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-SHOE-SPACING,CLEAT,55.95,mm,blender_measurement,distância entre centros das chuteiras,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-SHOE-WIDTH,CLEAT,25.80,mm,blender_measurement,extensão X de uma chuteira,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-SHOE-LENGTH,CLEAT,48.04,mm,blender_measurement,extensão Y de uma chuteira,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-CHEST-DEPTH,TORSO-CHEST,44.72,mm,blender_measurement,extensão Y da camisa,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-SNOUT-BEYOND-CHEST,HEAD-SNOUT,15.62,mm,blender_measurement,Y do focinho menos Y máximo da camisa,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-TAIL-LATERAL,TAIL,52.56,mm,blender_measurement,X máximo da cauda a partir do plano sagital,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-TAIL-TIP-HEIGHT,TAIL,59.96,mm,blender_measurement,ponta do gancho até as solas,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-TAIL-LOW-HEIGHT,TAIL,16.94,mm,blender_measurement,ponto inferior da cauda até as solas,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-TAIL-REACH,TAIL,93.64,mm,blender_measurement,focinho até o extremo posterior da cauda em Y,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2

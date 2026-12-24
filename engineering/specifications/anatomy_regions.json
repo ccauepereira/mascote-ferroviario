@@ -1,0 +1,1318 @@
+{
+ "schema_version": "1.0.0",
+ "geometry_commit": "812f71ffd2e275344a384452138a84ad244769be",
+ "regions": [
+  {
+   "id": "HEAD-CRANIUM",
+   "name": "Crânio",
+   "group": "head",
+   "blender_objects": [
+    "Cabeça • focinho e mandíbula"
+   ],
+   "requirements": [
+    "RA-001"
+   ],
+   "references": [
+    "REF-003",
+    "REF-002",
+    "REF-001"
+   ],
+   "modeling_state": "refined_v02",
+   "priority": "P1",
+   "observed": [
+    "Cúpula larga na altura das bochechas, com sulco mediano da testa até a ponta do focinho",
+    "Nuca alta e contínua com o pescoço espesso"
+   ],
+   "expected_anatomy": "Volume craniano ovalado, mais largo nas bochechas que na testa, com quilha mediana rasa e nuca que desce sem degrau até a gola.",
+   "primary_volumes": [
+    "calota",
+    "bochechas/masseter"
+   ],
+   "secondary_volumes": [
+    "quilha mediana",
+    "têmporas"
+   ],
+   "transitions": "Sem degrau para pescoço e base da nadadeira.",
+   "surface": "Lisa nos planos grandes; sulcos apenas onde há dobra anatômica.",
+   "proportion_metrics": [
+    "M-HEAD-HEIGHT",
+    "M-HEAD-WIDTH",
+    "M-HEAD-DEPTH"
+   ],
+   "geometric_constraints": [
+    "cabeça com crista 48–53 mm de altura",
+    "largura 36–43 mm",
+    "profundidade 52–66 mm"
+   ],
+   "v02_state": "Crânio e crista numa malha única; topo liso, sem quilha mediana.",
+   "acceptance": [
+    "silhueta frontal e lateral reconhecível como tubarão"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": []
+  },
+  {
+   "id": "HEAD-SNOUT",
+   "name": "Focinho e narinas",
+   "group": "head",
+   "blender_objects": [
+    "Cabeça • focinho e mandíbula"
+   ],
+   "requirements": [
+    "RA-002"
+   ],
+   "references": [
+    "REF-003",
+    "REF-002"
+   ],
+   "modeling_state": "refined_v02",
+   "priority": "P1",
+   "observed": [
+    "Perfil cônico, ponta arredondada alta que recua por baixo até a arcada superior",
+    "Ponta larga de frente, com duas narinas pequenas em fenda",
+    "Ponte nasal contínua entre os supercílios"
+   ],
+   "expected_anatomy": "Cone de base larga: plano superior quase reto e descendente, ponta rombuda, face inferior recuando em diagonal para a maxila. Narinas pequenas, inclinadas, na face ântero-superior.",
+   "primary_volumes": [
+    "corpo do focinho",
+    "maxila"
+   ],
+   "secondary_volumes": [
+    "lóbulo da ponta",
+    "recesso das narinas"
+   ],
+   "transitions": "Funde-se às órbitas pela ponte nasal e à maxila sem vinco.",
+   "surface": "Lisa; narinas com recesso mínimo imprimível.",
+   "proportion_metrics": [
+    "M-SNOUT-HEIGHT",
+    "M-SNOUT-BEYOND-CHEST",
+    "M-HEAD-DEPTH"
+   ],
+   "geometric_constraints": [
+    "ponta anterior em Y 35,8–36,8 mm"
+   ],
+   "v02_state": "Ponta rombuda que cai para baixo, narinas redondas e grandes; o conjunto lê como réptil.",
+   "acceptance": [
+    "perfil cônico de tubarão nas duas laterais",
+    "narinas em fenda"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": []
+  },
+  {
+   "id": "HEAD-EYE",
+   "name": "Olhos e órbitas",
+   "group": "head",
+   "blender_objects": [
+    "Cabeça • focinho e mandíbula",
+    "Olho D",
+    "Olho E"
+   ],
+   "requirements": [
+    "RA-003"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "refined_v02",
+   "priority": "P2",
+   "observed": [
+    "Olho amendoado com esclera ampla, íris e pálpebra inferior marcada em anel",
+    "Órbita funda sob o supercílio"
+   ],
+   "expected_anatomy": "Globo dentro de cavidade profunda, pálpebras formando aro, olhar voltado para a frente e levemente para baixo.",
+   "primary_volumes": [
+    "globo",
+    "cavidade orbital"
+   ],
+   "secondary_volumes": [
+    "pálpebra superior e inferior",
+    "íris em relevo"
+   ],
+   "transitions": "Aro contínuo com bochecha e supercílio.",
+   "surface": "Lisa; íris definida por relevo ou cor.",
+   "proportion_metrics": [
+    "M-EYE-SPACING",
+    "M-EYE-HEIGHT"
+   ],
+   "geometric_constraints": [
+    "simetria bilateral"
+   ],
+   "v02_state": "Globo recuado com pálpebra inferior discreta e área visível pequena.",
+   "acceptance": [
+    "olhar intenso sem depender de cor",
+    "área visível comparável à REF-002"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": []
+  },
+  {
+   "id": "HEAD-BROW",
+   "name": "Supercílios",
+   "group": "head",
+   "blender_objects": [
+    "Cabeça • focinho e mandíbula"
+   ],
+   "requirements": [
+    "RA-003"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "refined_v02",
+   "priority": "P2",
+   "observed": [
+    "Placas espessas em V, descendo para o centro",
+    "Extremidade externa angulosa, com vinco superior",
+    "Vale profundo entre os arcos"
+   ],
+   "expected_anatomy": "Saliência óssea larga e facetada que cobre a metade superior do olho e se prolonga para a têmpora.",
+   "primary_volumes": [
+    "arco superciliar"
+   ],
+   "secondary_volumes": [
+    "vinco superior",
+    "vale central"
+   ],
+   "transitions": "Contínuo com testa e ponte nasal.",
+   "surface": "Planos suaves com um vinco legível.",
+   "proportion_metrics": [
+    "M-EYE-SPACING"
+   ],
+   "geometric_constraints": [
+    "não elevar a crista nem alargar a cabeça além dos limites"
+   ],
+   "v02_state": "Arcos arredondados em forma de rolo, ponta externa bulbosa.",
+   "acceptance": [
+    "inclinação em V e pontas angulosas visíveis de frente e três quartos"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": []
+  },
+  {
+   "id": "HEAD-JAW",
+   "name": "Maxila, mandíbula e comissuras",
+   "group": "head",
+   "blender_objects": [
+    "Cabeça • focinho e mandíbula"
+   ],
+   "requirements": [
+    "RA-004"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "refined_v02",
+   "priority": "P1",
+   "observed": [
+    "Boca aberta em U largo com comissuras altas junto aos olhos",
+    "Mandíbula inferior curta e espessa, com lábio grosso",
+    "Dobras de sorriso concêntricas na bochecha"
+   ],
+   "expected_anatomy": "Maxila sob o focinho e mandíbula robusta em U, com lábio de seção arredondada e duas a três dobras atrás de cada comissura.",
+   "primary_volumes": [
+    "maxila",
+    "corpo mandibular",
+    "ramo"
+   ],
+   "secondary_volumes": [
+    "lábios",
+    "dobras de comissura",
+    "queixo"
+   ],
+   "transitions": "Ramo funde-se ao masseter e ao pescoço.",
+   "surface": "Dobras largas, imprimíveis; sem microvincos.",
+   "proportion_metrics": [
+    "M-MOUTH-WIDTH",
+    "M-CHIN-HEIGHT"
+   ],
+   "geometric_constraints": [
+    "queixo em Z≈149 mm"
+   ],
+   "v02_state": "Sorriso em V com comissuras altas; mandíbula longa e fina de perfil; sem dobras.",
+   "acceptance": [
+    "mandíbula espessa de perfil",
+    "comissuras com dobras",
+    "boca compatível com duas arcadas"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": []
+  },
+  {
+   "id": "HEAD-MOUTH",
+   "name": "Cavidade oral, gengivas e língua",
+   "group": "head",
+   "blender_objects": [
+    "Cabeça • focinho e mandíbula"
+   ],
+   "requirements": [
+    "RA-005"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "not_modeled",
+   "priority": "P1",
+   "observed": [
+    "Cavidade escura e funda",
+    "Gengiva contínua nas duas arcadas",
+    "Língua baixa visível no perfil"
+   ],
+   "expected_anatomy": "Recesso tridimensional com cordão gengival superior e inferior que sustenta os dentes e língua apoiada na mandíbula.",
+   "primary_volumes": [
+    "cavidade"
+   ],
+   "secondary_volumes": [
+    "gengiva superior",
+    "gengiva inferior",
+    "língua"
+   ],
+   "transitions": "Gengivas acompanham o contorno interno dos lábios.",
+   "surface": "Superfície simples; cor separa gengiva e interior.",
+   "proportion_metrics": [
+    "M-MOUTH-WIDTH"
+   ],
+   "geometric_constraints": [
+    "manter parede mínima entre cavidade e exterior, a calibrar no G3"
+   ],
+   "v02_state": "Recesso existe; sem gengivas e sem língua.",
+   "acceptance": [
+    "gengivas com largura suficiente para ancorar a raiz dos dentes"
+   ],
+   "evidence_required": [
+    "close da boca frontal e três quartos",
+    "seção ou render interno"
+   ],
+   "structures": []
+  },
+  {
+   "id": "HEAD-TEETH",
+   "name": "Dentes",
+   "group": "head",
+   "blender_objects": [],
+   "requirements": [
+    "RA-006"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "not_modeled",
+   "priority": "P1",
+   "observed": [
+    "Frontal: cerca de 14–16 dentes visíveis por arcada",
+    "Perfil: cerca de 10 superiores e 9 inferiores por lado",
+    "Superiores triangulares, com um par maior próximo ao centro; inferiores menores e arredondados na ponta",
+    "Pontas superiores para baixo, inferiores para cima, levemente para fora"
+   ],
+   "expected_anatomy": "Duas arcadas seguindo o U das gengivas, tamanhos decrescentes até as comissuras, raiz contínua na gengiva, sem dentes isolados.",
+   "primary_volumes": [
+    "arcada superior",
+    "arcada inferior"
+   ],
+   "secondary_volumes": [
+    "par de dentes maiores"
+   ],
+   "transitions": "Base de cada dente fundida à gengiva e, se preciso, aos vizinhos.",
+   "surface": "Faces lisas, pontas arredondadas para FDM.",
+   "proportion_metrics": [
+    "M-MOUTH-WIDTH"
+   ],
+   "geometric_constraints": [
+    "proposta de modelagem: 16 superiores e 14 inferiores (não é contagem observada)",
+    "largura aparente estimada: central ≈2,0 mm, cantos ≈0,8 mm; o mínimo de trabalho do risco é 0,9–1,0 mm"
+   ],
+   "v02_state": "Ausentes.",
+   "acceptance": [
+    "duas arcadas visíveis de frente e nos perfis",
+    "nenhum dente abaixo da espessura calibrada"
+   ],
+   "evidence_required": [
+    "closes frontal e laterais",
+    "medição de largura mínima",
+    "cupom impresso no G3/G4"
+   ],
+   "structures": []
+  },
+  {
+   "id": "HEAD-FIN",
+   "name": "Nadadeira dorsal",
+   "group": "head",
+   "blender_objects": [
+    "Cabeça • focinho e mandíbula"
+   ],
+   "requirements": [
+    "RA-001"
+   ],
+   "references": [
+    "REF-003",
+    "REF-002",
+    "REF-001"
+   ],
+   "modeling_state": "refined_v02",
+   "priority": "P1",
+   "observed": [
+    "Lâmina grande e triangular, bordo de ataque longo desde o alto da testa",
+    "Ponta varrida para trás e bordo de fuga côncavo"
+   ],
+   "expected_anatomy": "Nadadeira de base larga começando no alto do crânio e descendo até a nuca, espessura decrescente até o bordo.",
+   "primary_volumes": [
+    "lâmina"
+   ],
+   "secondary_volumes": [
+    "bordo de fuga côncavo",
+    "filete de base"
+   ],
+   "transitions": "Filete largo na união com o crânio.",
+   "surface": "Lisa, bordos arredondados.",
+   "proportion_metrics": [
+    "M-FIN-ABOVE-SKULL"
+   ],
+   "geometric_constraints": [
+    "topo em Z=200 mm, altura total inalterada"
+   ],
+   "v02_state": "Lâmina estreita e pequena na parte de trás do crânio.",
+   "acceptance": [
+    "silhueta lateral com a nadadeira grande da REF-003",
+    "espessura mínima calibrável"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": []
+  },
+  {
+   "id": "NECK",
+   "name": "Pescoço e nuca",
+   "group": "head",
+   "blender_objects": [
+    "Cabeça • focinho e mandíbula",
+    "Camisa • caixa torácica"
+   ],
+   "requirements": [
+    "RA-007"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "refined_v02",
+   "priority": "P2",
+   "observed": [
+    "Pescoço quase tão largo quanto a cabeça",
+    "Três dobras curvas paralelas na lateral, evocando brânquias",
+    "Entra por baixo da gola"
+   ],
+   "expected_anatomy": "Coluna grossa e cônica com dobras curvas atrás da mandíbula.",
+   "primary_volumes": [
+    "coluna cervical"
+   ],
+   "secondary_volumes": [
+    "três dobras branquiais"
+   ],
+   "transitions": "Sem colar solto; gola assenta sobre o pescoço.",
+   "surface": "Sulcos largos e rasos.",
+   "proportion_metrics": [
+    "M-HEAD-DEPTH"
+   ],
+   "geometric_constraints": [
+    "não alterar a largura da gola sem revisar a camisa"
+   ],
+   "v02_state": "Volume liso, sem dobras.",
+   "acceptance": [
+    "dobras legíveis nas laterais e três quartos"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": []
+  },
+  {
+   "id": "TORSO-CHEST",
+   "name": "Peitoral e dorsais",
+   "group": "torso",
+   "blender_objects": [
+    "Camisa • caixa torácica"
+   ],
+   "requirements": [
+    "RA-013"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "refined_v02",
+   "priority": "P3",
+   "observed": [
+    "Peito alto e projetado, cintura estreita",
+    "Dorsais em V nas costas"
+   ],
+   "expected_anatomy": "Caixa torácica ampla com peitorais planos e dorsais que afunilam até o cós.",
+   "primary_volumes": [
+    "caixa",
+    "peitorais",
+    "dorsais"
+   ],
+   "secondary_volumes": [
+    "sulco esternal"
+   ],
+   "transitions": "Contínuo com deltoides e trapézio.",
+   "surface": "Superfície de tecido; detalhes em CLOTH-SHIRT.",
+   "proportion_metrics": [
+    "M-CHEST-DEPTH",
+    "M-WAIST-WIDTH",
+    "M-SHOULDER-WIDTH"
+   ],
+   "geometric_constraints": [
+    "ombros 86–94 mm"
+   ],
+   "v02_state": "Peitoral e dorsais presentes; cintura mais larga que a referência.",
+   "acceptance": [
+    "silhueta em V comparável"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": []
+  },
+  {
+   "id": "ARM-SHOULDER",
+   "name": "Ombros e deltoides",
+   "group": "arms",
+   "blender_objects": [
+    "Camisa • caixa torácica",
+    "Braço D",
+    "Braço E"
+   ],
+   "requirements": [
+    "RA-008"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "refined_v02",
+   "priority": "P2",
+   "observed": [
+    "Deltoide arredondado sob a manga, trapézio alto"
+   ],
+   "expected_anatomy": "Calota deltoide contínua com trapézio e peitoral, coberta pela manga.",
+   "primary_volumes": [
+    "deltoide",
+    "trapézio"
+   ],
+   "secondary_volumes": [],
+   "transitions": "A manga acompanha o volume sem esfera destacada.",
+   "surface": "Tecido.",
+   "proportion_metrics": [
+    "M-SHOULDER-WIDTH"
+   ],
+   "geometric_constraints": [
+    "ombros 86–94 mm"
+   ],
+   "v02_state": "Integrados na camisa; contorno ~5,6 mm mais largo que a estimativa da REF-002.",
+   "acceptance": [
+    "deltoide legível sob a manga"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": [
+    {
+     "name": "Deltoide",
+     "location": "topo do braço",
+     "volume": "calota grande",
+     "direction": "de clavícula ao úmero",
+     "relation": "peitoral e trapézio",
+     "transition": "sob a barra da manga",
+     "visibility": "contorno e dobra de tecido",
+     "v02_difference": "contorno um pouco mais largo"
+    }
+   ]
+  },
+  {
+   "id": "ARM-UPPER",
+   "name": "Bíceps, braquial, tríceps e cotovelo",
+   "group": "arms",
+   "blender_objects": [
+    "Braço D",
+    "Braço E"
+   ],
+   "requirements": [
+    "RA-008"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "refined_v02",
+   "priority": "P2",
+   "observed": [
+    "Bíceps esférico alto logo abaixo da manga",
+    "Braquial separado por sulco profundo",
+    "Tríceps volumoso no perfil e nas costas"
+   ],
+   "expected_anatomy": "Três massas distintas com sulcos reais entre elas, preservando comprimento e envelope de largura.",
+   "primary_volumes": [
+    "bíceps",
+    "tríceps"
+   ],
+   "secondary_volumes": [
+    "braquial",
+    "olécrano"
+   ],
+   "transitions": "Cotovelo contínuo, sem estrangulamento.",
+   "surface": "Relevo geométrico; textura de pele não é modelada.",
+   "proportion_metrics": [
+    "M-ARM-WIDTH"
+   ],
+   "geometric_constraints": [
+    "largura máxima dos braços 104–108 mm"
+   ],
+   "v02_state": "Massas presentes, porém suaves e menos separadas.",
+   "acceptance": [
+    "massas distinguíveis em frente, costas e perfil com luz neutra"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": [
+    {
+     "name": "Bíceps",
+     "location": "face anterior, abaixo da manga",
+     "volume": "esfera alongada alta",
+     "direction": "ombro→cotovelo",
+     "relation": "braquial e deltoide",
+     "transition": "sulco inferior nítido",
+     "visibility": "alta na REF-002",
+     "v02_difference": "menos volumoso"
+    },
+    {
+     "name": "Braquial",
+     "location": "lateral, entre bíceps e tríceps",
+     "volume": "cunha média",
+     "direction": "oblíquo",
+     "relation": "braquiorradial",
+     "transition": "encaixa no cotovelo",
+     "visibility": "média",
+     "v02_difference": "pouco distinto"
+    },
+    {
+     "name": "Tríceps",
+     "location": "face posterior",
+     "volume": "ferradura de duas cabeças",
+     "direction": "ombro→olécrano",
+     "relation": "deltoide posterior",
+     "transition": "tendão plano",
+     "visibility": "alta na REF-003",
+     "v02_difference": "cabeças pouco separadas"
+    },
+    {
+     "name": "Cotovelo",
+     "location": "meio do braço",
+     "volume": "estreitamento curto",
+     "direction": "—",
+     "relation": "braço e antebraço",
+     "transition": "olécrano saliente atrás",
+     "visibility": "média",
+     "v02_difference": "olécrano discreto"
+    }
+   ]
+  },
+  {
+   "id": "ARM-FOREARM",
+   "name": "Antebraços e punhos",
+   "group": "arms",
+   "blender_objects": [
+    "Braço D",
+    "Braço E"
+   ],
+   "requirements": [
+    "RA-009"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "refined_v02",
+   "priority": "P2",
+   "observed": [
+    "Antebraço mais largo que o braço, com ventres alongados e sulcos entre eles",
+    "Afunila forte no punho"
+   ],
+   "expected_anatomy": "Braquiorradial alto e proeminente, flexores mediais e extensores laterais como volumes separados.",
+   "primary_volumes": [
+    "braquiorradial",
+    "grupo flexor",
+    "grupo extensor"
+   ],
+   "secondary_volumes": [
+    "punho"
+   ],
+   "transitions": "Cruzam o cotovelo e convergem no punho.",
+   "surface": "Sulcos largos; veias finas opcionais e não imprimíveis nesta escala.",
+   "proportion_metrics": [
+    "M-ARM-WIDTH"
+   ],
+   "geometric_constraints": [
+    "não exceder 108 mm"
+   ],
+   "v02_state": "Ventres presentes e lisos; leve ondulação atrás.",
+   "acceptance": [
+    "três grupos legíveis e afunilamento até o punho"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": [
+    {
+     "name": "Braquiorradial",
+     "location": "borda lateral proximal",
+     "volume": "ventre grande em gota",
+     "direction": "cotovelo→polegar",
+     "relation": "braquial",
+     "transition": "começa acima do cotovelo",
+     "visibility": "alta",
+     "v02_difference": "menos proeminente"
+    },
+    {
+     "name": "Flexores",
+     "location": "face medial/anterior",
+     "volume": "ventre fusiforme",
+     "direction": "epicôndilo→palma",
+     "relation": "braquiorradial",
+     "transition": "tendões ao punho",
+     "visibility": "média",
+     "v02_difference": "pouco separado"
+    },
+    {
+     "name": "Extensores",
+     "location": "face lateral/posterior",
+     "volume": "dois feixes",
+     "direction": "epicôndilo→dorso",
+     "relation": "tríceps",
+     "transition": "tendões no dorso",
+     "visibility": "média na REF-003",
+     "v02_difference": "pouco separado"
+    },
+    {
+     "name": "Punho",
+     "location": "transição para a mão",
+     "volume": "seção elíptica menor",
+     "direction": "—",
+     "relation": "antebraço e palma",
+     "transition": "sem emenda",
+     "visibility": "alta",
+     "v02_difference": "emenda visível entre malhas"
+    }
+   ]
+  },
+  {
+   "id": "HAND",
+   "name": "Mãos fechadas",
+   "group": "arms",
+   "blender_objects": [
+    "Punho fechado D",
+    "Punho fechado E"
+   ],
+   "requirements": [
+    "RA-010"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "refined_v02",
+   "priority": "P2",
+   "observed": [
+    "Punho grande com nós dos dedos voltados à frente",
+    "Polegar dobrado sobre os dedos, na face anterior"
+   ],
+   "expected_anatomy": "Bloco de palma com quatro dedos dobrados, falanges marcadas, nós salientes e polegar por cima.",
+   "primary_volumes": [
+    "palma",
+    "dorso"
+   ],
+   "secondary_volumes": [
+    "quatro dedos",
+    "nós",
+    "polegar"
+   ],
+   "transitions": "Dorso contínuo com o antebraço.",
+   "surface": "Sulcos entre dedos largos o suficiente para FDM.",
+   "proportion_metrics": [
+    "M-FIST-WIDTH",
+    "M-FIST-BOTTOM",
+    "M-FIST-HEIGHT"
+   ],
+   "geometric_constraints": [
+    "folga mãos–shorts ≥ 0,8 mm"
+   ],
+   "v02_state": "Dedos e polegar reconhecíveis; nós e falanges suaves; emenda no punho.",
+   "acceptance": [
+    "quatro dedos e polegar legíveis",
+    "sem emenda no punho"
+   ],
+   "evidence_required": [
+    "close frontal e três quartos"
+   ],
+   "structures": []
+  },
+  {
+   "id": "LEG-THIGH",
+   "name": "Coxas",
+   "group": "legs",
+   "blender_objects": [
+    "Shorts • pelve e coxas",
+    "Perna D",
+    "Perna E"
+   ],
+   "requirements": [
+    "RA-011"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "blockout_v1",
+   "priority": "P1",
+   "observed": [
+    "Coxa exposta acima do joelho com vasto medial em gota"
+   ],
+   "expected_anatomy": "Quadríceps visível sob a bainha, com separação entre vastos.",
+   "primary_volumes": [
+    "quadríceps"
+   ],
+   "secondary_volumes": [
+    "vasto medial",
+    "vasto lateral"
+   ],
+   "transitions": "Desce até a patela.",
+   "surface": "Relevo geométrico.",
+   "proportion_metrics": [
+    "M-SHORTS-HEM-HEIGHT"
+   ],
+   "geometric_constraints": [
+    "preservar apoios e plano das solas"
+   ],
+   "v02_state": "Cilindro liso herdado da V1.",
+   "acceptance": [
+    "quadríceps visível de frente e perfil"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": [
+    {
+     "name": "Quadríceps",
+     "location": "face anterior",
+     "volume": "três ventres",
+     "direction": "quadril→patela",
+     "relation": "short",
+     "transition": "afina no joelho",
+     "visibility": "alta na REF-002",
+     "v02_difference": "ausente"
+    }
+   ]
+  },
+  {
+   "id": "LEG-KNEE",
+   "name": "Joelhos",
+   "group": "legs",
+   "blender_objects": [
+    "Perna D",
+    "Perna E"
+   ],
+   "requirements": [
+    "RA-011"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "blockout_v1",
+   "priority": "P1",
+   "observed": [
+    "Patela marcada entre coxa e meião"
+   ],
+   "expected_anatomy": "Patela em relevo com depressões laterais e tendão patelar.",
+   "primary_volumes": [
+    "patela"
+   ],
+   "secondary_volumes": [
+    "tendão patelar",
+    "fossa poplítea"
+   ],
+   "transitions": "Liga quadríceps à tíbia.",
+   "surface": "Planos legíveis.",
+   "proportion_metrics": [
+    "M-SOCKTOP-HEIGHT"
+   ],
+   "geometric_constraints": [
+    "não deslocar o eixo das pernas"
+   ],
+   "v02_state": "Sem patela.",
+   "acceptance": [
+    "patela legível em frente e perfil"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": [
+    {
+     "name": "Patela",
+     "location": "frente, acima do meião",
+     "volume": "losango arredondado",
+     "direction": "vertical",
+     "relation": "vastos",
+     "transition": "tendão até a tíbia",
+     "visibility": "alta",
+     "v02_difference": "ausente"
+    }
+   ]
+  },
+  {
+   "id": "LEG-CALF",
+   "name": "Panturrilhas e tornozelos",
+   "group": "legs",
+   "blender_objects": [
+    "Perna D",
+    "Perna E",
+    "Meião D",
+    "Meião E"
+   ],
+   "requirements": [
+    "RA-012"
+   ],
+   "references": [
+    "REF-003",
+    "REF-002"
+   ],
+   "modeling_state": "blockout_v1",
+   "priority": "P2",
+   "observed": [
+    "Panturrilha alta e volumosa sob o meião, tornozelo fino"
+   ],
+   "expected_anatomy": "Gastrocnêmio posterior saliente e afunilamento até o tornozelo.",
+   "primary_volumes": [
+    "gastrocnêmio"
+   ],
+   "secondary_volumes": [
+    "maléolos sutis"
+   ],
+   "transitions": "Contínua com a fossa poplítea.",
+   "surface": "Sob tecido.",
+   "proportion_metrics": [
+    "M-SOCKS-WIDTH"
+   ],
+   "geometric_constraints": [
+    "folga cauda–perna ≥ 5 mm"
+   ],
+   "v02_state": "Volume genérico da V1.",
+   "acceptance": [
+    "panturrilha legível no perfil e nas costas"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": [
+    {
+     "name": "Gastrocnêmio",
+     "location": "face posterior proximal",
+     "volume": "duas cabeças",
+     "direction": "joelho→tornozelo",
+     "relation": "meião",
+     "transition": "afina no tendão",
+     "visibility": "alta na REF-003",
+     "v02_difference": "fraco"
+    }
+   ]
+  },
+  {
+   "id": "CLOTH-SHIRT",
+   "name": "Camisa, mangas e gola",
+   "group": "clothing",
+   "blender_objects": [
+    "Camisa • caixa torácica"
+   ],
+   "requirements": [
+    "RA-013"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003",
+    "REF-001"
+   ],
+   "modeling_state": "refined_v02",
+   "priority": "P2",
+   "observed": [
+    "Gola redonda em cordão",
+    "Mangas raglã com barra de três listras",
+    "Faixas vermelha e preta no peito e costas",
+    "Dobras acima do cós"
+   ],
+   "expected_anatomy": "Camisa ajustada: gola e barras em relevo, dobras de compressão no abdômen.",
+   "primary_volumes": [
+    "corpo da camisa",
+    "mangas"
+   ],
+   "secondary_volumes": [
+    "gola",
+    "barras",
+    "dobras"
+   ],
+   "transitions": "Gola assenta no pescoço; mangas sobre deltoides.",
+   "surface": "Faixas por cor; gola e barras em geometria.",
+   "proportion_metrics": [
+    "M-SHOULDER-WIDTH",
+    "M-WAIST-WIDTH"
+   ],
+   "geometric_constraints": [
+    "ombros 86–94 mm"
+   ],
+   "v02_state": "Sem gola em cordão, sem dobras, barra da manga simples.",
+   "acceptance": [
+    "gola, barras e dobras legíveis"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": []
+  },
+  {
+   "id": "CLOTH-SHORTS",
+   "name": "Short",
+   "group": "clothing",
+   "blender_objects": [
+    "Shorts • pelve e coxas"
+   ],
+   "requirements": [
+    "RA-014"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "blockout_v1",
+   "priority": "P2",
+   "observed": [
+    "Cós elástico",
+    "Gancho com dobras diagonais",
+    "Bainhas com costura",
+    "Cauda sai por abertura atrás"
+   ],
+   "expected_anatomy": "Cós em relevo, volume central, pernas separadas, dobras diagonais a partir do gancho e abertura para a cauda.",
+   "primary_volumes": [
+    "pernas do short",
+    "bacia"
+   ],
+   "secondary_volumes": [
+    "cós",
+    "bainhas",
+    "dobras diagonais"
+   ],
+   "transitions": "Envolve a raiz da cauda sem lâmina fina.",
+   "surface": "Relevo de 0,5–0,8 mm como ponto de partida.",
+   "proportion_metrics": [
+    "M-WAIST-HEIGHT",
+    "M-SHORTS-HEM-HEIGHT",
+    "M-SHORTS-HEM-WIDTH"
+   ],
+   "geometric_constraints": [
+    "cós abaixo de Z=99 mm"
+   ],
+   "v02_state": "Malha da V1 com volume novo só atrás; sem cós nem dobras.",
+   "acceptance": [
+    "cós, gancho, dobras e bainhas legíveis"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": []
+  },
+  {
+   "id": "CLOTH-SOCKS",
+   "name": "Meiões",
+   "group": "clothing",
+   "blender_objects": [
+    "Meião D",
+    "Meião E"
+   ],
+   "requirements": [
+    "RA-015"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "blockout_v1",
+   "priority": "P2",
+   "observed": [
+    "Borda superior logo abaixo do joelho, duas faixas",
+    "Ajuste no tornozelo"
+   ],
+   "expected_anatomy": "Tecido ajustado à panturrilha com borda em relevo.",
+   "primary_volumes": [
+    "tubo"
+   ],
+   "secondary_volumes": [
+    "borda",
+    "faixas"
+   ],
+   "transitions": "Entra na chuteira sem degrau.",
+   "surface": "Faixas por cor.",
+   "proportion_metrics": [
+    "M-SOCKTOP-HEIGHT",
+    "M-SOCKS-WIDTH"
+   ],
+   "geometric_constraints": [
+    "folga cauda–perna ≥ 5 mm"
+   ],
+   "v02_state": "Mais baixo que a referência; sem panturrilha definida.",
+   "acceptance": [
+    "altura da borda comparável e panturrilha legível"
+   ],
+   "evidence_required": [
+    "render frontal, perfil e três quartos com material neutro",
+    "relatório de validação dimensional",
+    "comparação com REF-002/003 aprovada pelo usuário"
+   ],
+   "structures": []
+  },
+  {
+   "id": "CLEAT",
+   "name": "Chuteiras",
+   "group": "cleats",
+   "blender_objects": [
+    "Chuteira D",
+    "Chuteira E"
+   ],
+   "requirements": [
+    "RA-016"
+   ],
+   "references": [
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "blockout_v1",
+   "priority": "P1",
+   "observed": [
+    "Biqueira arredondada baixa",
+    "Lingueta e cadarços cruzados",
+    "Solado com travas cilíndricas",
+    "Pontas abertas para fora"
+   ],
+   "expected_anatomy": "Cabedal com biqueira, lingueta, cadarços em relevo, sola e travas.",
+   "primary_volumes": [
+    "cabedal",
+    "sola"
+   ],
+   "secondary_volumes": [
+    "lingueta",
+    "cadarços",
+    "travas",
+    "costuras"
+   ],
+   "transitions": "Sola plana de apoio na base.",
+   "surface": "Cadarços por relevo largo; costuras finas opcionais.",
+   "proportion_metrics": [
+    "M-SHOE-OUTER",
+    "M-SHOE-SPACING",
+    "M-SHOE-WIDTH",
+    "M-SHOE-LENGTH"
+   ],
+   "geometric_constraints": [
+    "solas coplanares em Z=12 mm",
+    "travas não podem eliminar a área de apoio nem o espaço do conector"
+   ],
+   "v02_state": "Forma lisa da V1, sem detalhes nem travas.",
+   "acceptance": [
+    "elementos reconhecíveis e apoio estável"
+   ],
+   "evidence_required": [
+    "frente, perfil e vista inferior"
+   ],
+   "structures": []
+  },
+  {
+   "id": "TAIL",
+   "name": "Cauda",
+   "group": "tail",
+   "blender_objects": [
+    "Cauda",
+    "Shorts • pelve e coxas"
+   ],
+   "requirements": [
+    "RA-017"
+   ],
+   "references": [
+    "REF-001",
+    "REF-002",
+    "REF-003"
+   ],
+   "modeling_state": "refined_v02",
+   "priority": "P1",
+   "observed": [
+    "REF-001/002: gancho lateral à esquerda anatômica",
+    "REF-003: cauda central descendente vista de trás e gancho voltado para trás no perfil",
+    "Seção cheia e redonda, afunilando em ponta"
+   ],
+   "expected_anatomy": "Raiz sacral espessa, barriga inferior arredondada e ponta elevada. A direção do gancho depende de decisão (C-TAIL-001).",
+   "primary_volumes": [
+    "raiz",
+    "barriga",
+    "ponta"
+   ],
+   "secondary_volumes": [
+    "sulco ventral visível na REF-003"
+   ],
+   "transitions": "Sai do sacro através do short.",
+   "surface": "Lisa; sulco ventral opcional.",
+   "proportion_metrics": [
+    "M-TAIL-LATERAL",
+    "M-TAIL-TIP-HEIGHT",
+    "M-TAIL-LOW-HEIGHT",
+    "M-TAIL-REACH"
+   ],
+   "geometric_constraints": [
+    "folga cauda–membro inferior ≥ 5 mm",
+    "não alterar antes da decisão do usuário"
+   ],
+   "v02_state": "Gancho lateral, coerente com REF-001/002.",
+   "acceptance": [
+    "configuração escolhida pelo usuário e reproduzida nas vistas"
+   ],
+   "evidence_required": [
+    "frente, costas e duas laterais"
+   ],
+   "structures": []
+  },
+  {
+   "id": "EMBLEM",
+   "name": "Escudo FAC e estrelas",
+   "group": "clothing",
+   "blender_objects": [],
+   "requirements": [
+    "RA-013"
+   ],
+   "references": [
+    "REF-001",
+    "REF-002"
+   ],
+   "modeling_state": "not_modeled",
+   "priority": "P3",
+   "observed": [
+    "Escudo no peito com FAC, triângulos e estrela acima",
+    "Escudo pequeno com estrela na perna esquerda do short"
+   ],
+   "expected_anatomy": "Relevo sobre a curvatura do peito e do short.",
+   "primary_volumes": [
+    "escudo peitoral",
+    "estrela"
+   ],
+   "secondary_volumes": [
+    "escudo do short"
+   ],
+   "transitions": "Acompanha a curvatura do tecido.",
+   "surface": "Relevo 0,5–1,0 mm; cores separadas.",
+   "proportion_metrics": [],
+   "geometric_constraints": [
+    "letras devem sobreviver ao bico de 0,4 mm"
+   ],
+   "v02_state": "Ausente.",
+   "acceptance": [
+    "letras e estrela legíveis em tamanho real"
+   ],
+   "evidence_required": [
+    "close do peito"
+   ],
+   "structures": []
+  },
+  {
+   "id": "BASE",
+   "name": "Base em escudo",
+   "group": "base",
+   "blender_objects": [
+    "Escudo"
+   ],
+   "requirements": [
+    "RM-011"
+   ],
+   "references": [
+    "REF-001"
+   ],
+   "modeling_state": "blockout_v1",
+   "priority": "P3",
+   "observed": [
+    "Escudo FAC no topo, borda branca, lateral preta, sem estrela"
+   ],
+   "expected_anatomy": "Base de 12 mm com emblema em relevo e alojamentos sob os pés (G3).",
+   "primary_volumes": [
+    "prisma"
+   ],
+   "secondary_volumes": [
+    "emblema"
+   ],
+   "transitions": "—",
+   "surface": "Cores por peça.",
+   "proportion_metrics": [],
+   "geometric_constraints": [
+    "base 11,9–12,1 mm"
+   ],
+   "v02_state": "Prisma sem emblema.",
+   "acceptance": [
+    "dimensões preservadas"
+   ],
+   "evidence_required": [
+    "medição e render superior"
+   ],
+   "structures": []
+  }
+ ]
+}

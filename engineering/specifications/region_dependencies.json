@@ -1,0 +1,137 @@
+{
+ "schema_version": "1.0.0",
+ "dependencies": [
+  {
+   "region_id": "HEAD-SNOUT",
+   "depends_on": "HEAD-CRANIUM",
+   "type": "same_mesh",
+   "evidence": "malha única da cabeça"
+  },
+  {
+   "region_id": "HEAD-EYE",
+   "depends_on": "HEAD-CRANIUM",
+   "type": "attachment",
+   "evidence": "órbitas escavadas no crânio"
+  },
+  {
+   "region_id": "HEAD-BROW",
+   "depends_on": "HEAD-EYE",
+   "type": "visual",
+   "evidence": "o arco cobre o olho"
+  },
+  {
+   "region_id": "HEAD-JAW",
+   "depends_on": "HEAD-SNOUT",
+   "type": "same_mesh",
+   "evidence": "maxila continua o focinho"
+  },
+  {
+   "region_id": "HEAD-MOUTH",
+   "depends_on": "HEAD-JAW",
+   "type": "attachment",
+   "evidence": "gengivas acompanham os lábios"
+  },
+  {
+   "region_id": "HEAD-TEETH",
+   "depends_on": "HEAD-MOUTH",
+   "type": "attachment",
+   "evidence": "dentes ancorados nas gengivas"
+  },
+  {
+   "region_id": "HEAD-FIN",
+   "depends_on": "HEAD-CRANIUM",
+   "type": "same_mesh",
+   "evidence": "crista na malha da cabeça"
+  },
+  {
+   "region_id": "NECK",
+   "depends_on": "HEAD-CRANIUM",
+   "type": "same_mesh",
+   "evidence": "pescoço na malha da cabeça"
+  },
+  {
+   "region_id": "NECK",
+   "depends_on": "CLOTH-SHIRT",
+   "type": "overlap",
+   "evidence": "gola sobrepõe o pescoço"
+  },
+  {
+   "region_id": "TORSO-CHEST",
+   "depends_on": "CLOTH-SHIRT",
+   "type": "same_mesh",
+   "evidence": "camisa contém o tórax"
+  },
+  {
+   "region_id": "ARM-SHOULDER",
+   "depends_on": "TORSO-CHEST",
+   "type": "same_mesh",
+   "evidence": "deltoide está na malha da camisa"
+  },
+  {
+   "region_id": "ARM-UPPER",
+   "depends_on": "ARM-SHOULDER",
+   "type": "overlap",
+   "evidence": "braço entra na manga"
+  },
+  {
+   "region_id": "ARM-FOREARM",
+   "depends_on": "ARM-UPPER",
+   "type": "same_mesh",
+   "evidence": "malha de braço"
+  },
+  {
+   "region_id": "HAND",
+   "depends_on": "ARM-FOREARM",
+   "type": "overlap",
+   "evidence": "punho sobrepõe o antebraço"
+  },
+  {
+   "region_id": "CLOTH-SHORTS",
+   "depends_on": "TAIL",
+   "type": "generator",
+   "evidence": "shorts() em correct_blockout_v02.py usa o eixo da cauda"
+  },
+  {
+   "region_id": "CLOTH-SHORTS",
+   "depends_on": "LEG-THIGH",
+   "type": "overlap",
+   "evidence": "coxas entram nas bainhas"
+  },
+  {
+   "region_id": "LEG-KNEE",
+   "depends_on": "LEG-THIGH",
+   "type": "same_mesh",
+   "evidence": "malha de perna"
+  },
+  {
+   "region_id": "LEG-CALF",
+   "depends_on": "LEG-KNEE",
+   "type": "same_mesh",
+   "evidence": "malha de perna"
+  },
+  {
+   "region_id": "CLOTH-SOCKS",
+   "depends_on": "LEG-CALF",
+   "type": "overlap",
+   "evidence": "meião envolve a panturrilha"
+  },
+  {
+   "region_id": "CLEAT",
+   "depends_on": "BASE",
+   "type": "attachment",
+   "evidence": "solas apoiadas em Z=12"
+  },
+  {
+   "region_id": "CLEAT",
+   "depends_on": "CLOTH-SOCKS",
+   "type": "overlap",
+   "evidence": "meião entra na chuteira"
+  },
+  {
+   "region_id": "EMBLEM",
+   "depends_on": "CLOTH-SHIRT",
+   "type": "attachment",
+   "evidence": "relevo sobre o tecido"
+  }
+ ]
+}

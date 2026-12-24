@@ -1,0 +1,246 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "geometry_commit",
+  "regions"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "geometry_commit": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{40}$"
+  },
+  "regions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "group",
+     "blender_objects",
+     "requirements",
+     "references",
+     "modeling_state",
+     "priority",
+     "observed",
+     "expected_anatomy",
+     "primary_volumes",
+     "secondary_volumes",
+     "transitions",
+     "surface",
+     "proportion_metrics",
+     "geometric_constraints",
+     "v02_state",
+     "acceptance",
+     "evidence_required",
+     "structures"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Z]+(-[A-Z]+)*$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "group": {
+      "enum": [
+       "head",
+       "torso",
+       "arms",
+       "legs",
+       "clothing",
+       "cleats",
+       "tail",
+       "base"
+      ]
+     },
+     "blender_objects": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+     },
+     "requirements": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^(RF|RNF|RM|RG|RA)-\\d{3}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+     },
+     "references": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^REF-00\\d$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+     },
+     "modeling_state": {
+      "enum": [
+       "not_modeled",
+       "blockout_v1",
+       "refined_v02"
+      ]
+     },
+     "priority": {
+      "enum": [
+       "P1",
+       "P2",
+       "P3"
+      ]
+     },
+     "observed": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+     },
+     "expected_anatomy": {
+      "type": "string",
+      "minLength": 1
+     },
+     "primary_volumes": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+     },
+     "secondary_volumes": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 0,
+      "uniqueItems": true
+     },
+     "transitions": {
+      "type": "string",
+      "minLength": 1
+     },
+     "surface": {
+      "type": "string",
+      "minLength": 1
+     },
+     "proportion_metrics": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^M-[A-Z-]+$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+     },
+     "geometric_constraints": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+     },
+     "v02_state": {
+      "type": "string",
+      "minLength": 1
+     },
+     "acceptance": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+     },
+     "evidence_required": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+     },
+     "structures": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "name",
+        "location",
+        "volume",
+        "direction",
+        "relation",
+        "transition",
+        "visibility",
+        "v02_difference"
+       ],
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "location": {
+         "type": "string",
+         "minLength": 1
+        },
+        "volume": {
+         "type": "string",
+         "minLength": 1
+        },
+        "direction": {
+         "type": "string",
+         "minLength": 1
+        },
+        "relation": {
+         "type": "string",
+         "minLength": 1
+        },
+        "transition": {
+         "type": "string",
+         "minLength": 1
+        },
+        "visibility": {
+         "type": "string",
+         "minLength": 1
+        },
+        "v02_difference": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      },
+      "minItems": 0,
+      "uniqueItems": true
+     }
+    }
+   },
+   "minItems": 1,
+   "uniqueItems": true
+  }
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "schema_version": "1.0.0",
+ "unit": "mm",
+ "canonical_source": "scripts/validate_blockout_v02.py (dicionário RANGE); escala e eixos em docs/geometry_spec.md",
+ "validation_state": "medido na V2 em reports/blockout_v02_validation.md; 99 significa sem limite superior",
+ "limits": [
+  {
+   "metric": "Altura total",
+   "min": 199.5,
+   "max": 200.5
+  },
+  {
+   "metric": "Base",
+   "min": 11.9,
+   "max": 12.1
+  },
+  {
+   "metric": "Personagem",
+   "min": 187.5,
+   "max": 188.5
+  },
+  {
+   "metric": "Cabeça, altura queixo–crista",
+   "min": 48,
+   "max": 53
+  },
+  {
+   "metric": "Cabeça, largura acima de Z 163",
+   "min": 36,
+   "max": 43
+  },
+  {
+   "metric": "Cabeça, profundidade acima de Z 163",
+   "min": 52,
+   "max": 66
+  },
+  {
+   "metric": "Ombros com mangas",
+   "min": 86,
+   "max": 94
+  },
+  {
+   "metric": "Braços com punhos",
+   "min": 104,
+   "max": 108
+  },
+  {
+   "metric": "Focinho, Y máximo",
+   "min": 35.8,
+   "max": 36.8
+  },
+  {
+   "metric": "Cauda, Z da ponta",
+   "min": 66,
+   "max": 73
+  },
+  {
+   "metric": "Cauda, Z do arco inferior",
+   "min": 28,
+   "max": 39
+  },
+  {
+   "metric": "Folga cauda–membro inferior",
+   "min": 5,
+   "max": 99
+  },
+  {
+   "metric": "Folga mãos–shorts",
+   "min": 0.8,
+   "max": 99
+  }
+ ],
+ "design_targets": [
+  {
+   "name": "altura total",
+   "value": 200
+  },
+  {
+   "name": "base nominal",
+   "value": 12
+  },
+  {
+   "name": "personagem",
+   "value": 188
+  },
+  {
+   "name": "variante futura",
+   "value": 180
+  }
+ ],
+ "protected_files": [
+  {
+   "path": "blender/blockout/mascote_blockout_v01.blend",
+   "git_blob": "cb8b4f7614946f1b70da502a946e3345ad67bed8"
+  },
+  {
+   "path": "blender/blockout/mascote_blockout_v02.blend",
+   "git_blob": "00e240195bf7156beabd30dd2178f560f8752c4b"
+  }
+ ],
+ "regression_rules": [
+  "Cada tarefa edita só as regiões do backlog; as demais são protegidas.",
+  "Salvar geometria nova em blender/blockout/mascote_sculpt_v03.blend ou posterior; nunca sobre V1 ou V2.",
+  "Não executar scripts/correct_blockout_v02.py sem V02_OUT apontando para outro arquivo.",
+  "Rodar a validação dimensional e comparar renders das regiões adjacentes.",
+  "Tail: não alterar trajetória antes de C-TAIL-001 ser decidido."
+ ]
+}

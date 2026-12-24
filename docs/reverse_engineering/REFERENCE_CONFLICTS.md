@@ -1,0 +1,77 @@
+<!-- Gerado por scripts/es03/build_docs.py. Edite as fontes em engineering/ e gere novamente. -->
+
+# Conflitos entre referências
+
+Soluções provisórias são reversíveis e não são configuração final.
+
+## C-TAIL-001 — TAIL
+
+| Campo | Conteúdo |
+|---|---|
+| Referências | REF-001;REF-002;REF-003 |
+| Diferença | REF-001/002 mostram gancho lateral à esquerda anatômica; REF-003 mostra cauda central atrás e gancho voltado para trás no perfil |
+| Impacto geométrico | Define trajetória, silhueta frontal, folga das pernas, recorte do short e futuro conector |
+| Alternativas | A) manter a V2 (lateral); B) REF-003 (central, gancho para trás); C) raiz central com barriga para trás e ponta girada ~45° para a esquerda, visível de frente e no perfil |
+| Solução provisória | Manter a V2 sem alteração |
+| Precisa de decisão humana | sim |
+| Estado | aberto |
+
+## C-TAIL-002 — TAIL
+
+| Campo | Conteúdo |
+|---|---|
+| Referências | REF-002;REF-003 |
+| Diferença | Ponto inferior da cauda ≈24 mm acima das solas na REF-002 e ≈42 mm na REF-003 |
+| Impacto geométrico | Muda o comprimento do arco e a folga para a panturrilha |
+| Alternativas | Seguir a vista da configuração escolhida em C-TAIL-001 |
+| Solução provisória | Manter a V2 (≈17 mm) |
+| Precisa de decisão humana | sim |
+| Estado | aberto |
+
+## C-FIN-001 — HEAD-FIN
+
+| Campo | Conteúdo |
+|---|---|
+| Referências | REF-001;REF-003 |
+| Diferença | A nadadeira da REF-003 é bem maior que a leitura da prancha pequena |
+| Impacto geométrico | Silhueta lateral, fragilidade e corte de impressão |
+| Alternativas | A) REF-003; B) intermediária |
+| Solução provisória | Seguir REF-003/002 para anatomia, reversível |
+| Precisa de decisão humana | não |
+| Estado | aberto |
+
+## C-CLEAT-001 — CLEAT
+
+| Campo | Conteúdo |
+|---|---|
+| Referências | REF-001;REF-003 |
+| Diferença | REF-003 tem travas; a proposta de base da REF-001 pressupõe sola com pino |
+| Impacto geométrico | Área de apoio, estabilidade e conector sob o pé |
+| Alternativas | A) travas decorativas embutidas na base; B) sola plana com travas só na borda |
+| Solução provisória | Sola plana mantida até o G3 |
+| Precisa de decisão humana | sim |
+| Estado | aberto |
+
+## C-SCALE-001 — BASE
+
+| Campo | Conteúdo |
+|---|---|
+| Referências | REF-001 |
+| Diferença | A prancha cita 23–24 cm; o projeto é de 200 mm |
+| Impacto geométrico | Nenhum após a decisão da SRS |
+| Alternativas | — |
+| Solução provisória | 200 mm conforme SRS |
+| Precisa de decisão humana | não |
+| Estado | resolvido |
+
+## C-FILE-001 — BASE
+
+| Campo | Conteúdo |
+|---|---|
+| Referências | REF-001 |
+| Diferença | O arquivo local da prancha é JPEG 546×832 e o registro cita WebP com outro SHA-256 |
+| Impacto geométrico | Proveniência; mesma resolução e conteúdo visual |
+| Alternativas | Usar o original WebP se for recuperado |
+| Solução provisória | Usar o JPEG local |
+| Precisa de decisão humana | não |
+| Estado | aberto |

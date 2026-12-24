@@ -1,0 +1,76 @@
+landmark_id,region_id,ref_id,view,x_px,y_px,image_width,image_height,source_type,method,confidence,description
+HEAD-FIN-001,HEAD-FIN,REF-002,front,535,12,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Topo da nadadeira dorsal
+HEAD-CRANIUM-001,HEAD-CRANIUM,REF-002,front,512,89,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Topo do crânio
+HEAD-BROW-001,HEAD-BROW,REF-002,front,396,145,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Extremo externo do supercílio direito anatômico
+HEAD-BROW-002,HEAD-BROW,REF-002,front,625,145,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Extremo externo do supercílio esquerdo anatômico
+HEAD-EYE-001,HEAD-EYE,REF-002,front,430,189,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Centro do olho direito anatômico
+HEAD-EYE-002,HEAD-EYE,REF-002,front,592,190,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Centro do olho esquerdo anatômico
+HEAD-SNOUT-002,HEAD-SNOUT,REF-002,front,510,232,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Centro da ponta do focinho
+HEAD-CHEEK-001,HEAD-CRANIUM,REF-002,front,360,225,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,"Largura máxima da cabeça, lado direito anatômico"
+HEAD-CHEEK-002,HEAD-CRANIUM,REF-002,front,657,225,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,"Largura máxima da cabeça, lado esquerdo anatômico"
+HEAD-MOUTH-001,HEAD-JAW,REF-002,front,395,245,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Comissura direita anatômica
+HEAD-MOUTH-002,HEAD-JAW,REF-002,front,630,245,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Comissura esquerda anatômica
+HEAD-CHIN-001,HEAD-JAW,REF-002,front,510,427,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Ponto inferior do queixo
+ARM-SHOULDER-001,ARM-SHOULDER,REF-002,front,155,470,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Contorno externo do ombro direito anatômico
+ARM-SHOULDER-002,ARM-SHOULDER,REF-002,front,858,470,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Contorno externo do ombro esquerdo anatômico
+ARM-OUTER-001,ARM-FOREARM,REF-002,front,76,740,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Extremo lateral do braço direito anatômico
+ARM-OUTER-002,ARM-FOREARM,REF-002,front,937,745,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Extremo lateral do braço esquerdo anatômico
+CLOTH-WAIST-001,CLOTH-SHIRT,REF-002,front,325,800,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,"Barra da camisa, lado direito anatômico"
+CLOTH-WAIST-002,CLOTH-SHIRT,REF-002,front,692,800,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,"Barra da camisa, lado esquerdo anatômico"
+CLOTH-WAISTBAND-001,CLOTH-SHORTS,REF-002,front,505,812,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Topo do cós do short
+HAND-FIST-001,HAND,REF-002,front,92,900,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Borda externa do punho direito anatômico
+HAND-FIST-002,HAND,REF-002,front,246,900,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Borda interna do punho direito anatômico
+HAND-FIST-003,HAND,REF-002,front,169,825,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,low,Topo do punho direito anatômico
+HAND-FIST-004,HAND,REF-002,front,169,990,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Base do punho direito anatômico
+CLOTH-HEM-001,CLOTH-SHORTS,REF-002,front,252,1062,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,"Bainha do short, extremo direito anatômico"
+CLOTH-HEM-002,CLOTH-SHORTS,REF-002,front,757,1062,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,"Bainha do short, extremo esquerdo anatômico"
+CLOTH-HEM-003,CLOTH-SHORTS,REF-002,front,330,1085,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Ponto baixo da bainha do short
+LEG-SOCK-001,CLOTH-SOCKS,REF-002,front,330,1180,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Borda superior do meião
+LEG-SOCK-002,CLOTH-SOCKS,REF-002,front,241,1215,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Extremo externo do meião direito anatômico
+LEG-SOCK-003,CLOTH-SOCKS,REF-002,front,769,1215,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Extremo externo do meião esquerdo anatômico
+TAIL-TIP-001,TAIL,REF-002,front,880,1018,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Ponta visível da cauda
+TAIL-SIDE-001,TAIL,REF-002,front,920,1150,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Extremo lateral visível da cauda
+TAIL-LOW-001,TAIL,REF-002,front,800,1330,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Ponto inferior visível da cauda
+BODY-AXIS-001,BASE,REF-002,front,505,970,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Gancho do short sobre o eixo sagital
+CLEAT-OUT-001,CLEAT,REF-002,front,163,1480,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Borda externa da chuteira direita anatômica
+CLEAT-IN-001,CLEAT,REF-002,front,370,1480,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Borda interna da chuteira direita anatômica
+CLEAT-IN-002,CLEAT,REF-002,front,640,1480,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Borda interna da chuteira esquerda anatômica
+CLEAT-OUT-002,CLEAT,REF-002,front,843,1480,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Borda externa da chuteira esquerda anatômica
+BODY-SOLE-001,BASE,REF-002,front,267,1522,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Plano inferior das travas
+HEAD-FIN-101,HEAD-FIN,REF-003,side_left,873,18,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Topo posterior da nadadeira dorsal
+HEAD-FIN-102,HEAD-FIN,REF-003,side_left,757,57,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Base anterior da nadadeira
+HEAD-FIN-103,HEAD-FIN,REF-003,side_left,849,117,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Base posterior da nadadeira
+HEAD-SNOUT-101,HEAD-SNOUT,REF-003,side_left,612,132,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Ponta anterior do focinho
+HEAD-EYE-101,HEAD-EYE,REF-003,side_left,700,106,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Centro do olho
+HEAD-MOUTH-101,HEAD-JAW,REF-003,side_left,741,128,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Comissura
+HEAD-CHIN-101,HEAD-JAW,REF-003,side_left,697,225,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Ponto inferior da mandíbula
+NECK-BACK-101,NECK,REF-003,side_left,873,167,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Nuca na borda da gola
+TORSO-CHEST-101,TORSO-CHEST,REF-003,side_left,688,300,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Ponto anterior do peito
+TORSO-BACK-101,TORSO-CHEST,REF-003,side_left,900,265,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Ponto posterior das costas
+CLEAT-FRONT-101,CLEAT,REF-003,side_left,682,755,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Ponta da chuteira
+CLEAT-HEEL-101,CLEAT,REF-003,side_left,838,755,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Calcanhar da chuteira
+TAIL-TIP-101,TAIL,REF-003,side_left,964,473,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Ponta elevada do gancho no perfil
+TAIL-BACK-101,TAIL,REF-003,side_left,983,532,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Extremo posterior da cauda
+TAIL-LOW-101,TAIL,REF-003,side_left,901,610,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Ponto inferior da cauda no perfil
+BODY-TOP-101,BASE,REF-003,side_left,873,18,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Topo da figura
+BODY-SOLE-101,BASE,REF-003,side_left,760,782,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Plano inferior das travas
+BODY-TOP-201,BASE,REF-003,back,318,18,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Topo da figura
+BODY-SOLE-201,BASE,REF-003,back,195,782,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Plano inferior das travas
+TAIL-SIDE-201,TAIL,REF-003,back,290,540,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Borda esquerda da imagem na cauda central
+TAIL-SIDE-202,TAIL,REF-003,back,358,540,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Borda direita da imagem na cauda central
+TAIL-ROOT-201,TAIL,REF-003,back,325,420,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Início visível da cauda sob o cós
+TAIL-LOW-201,TAIL,REF-003,back,325,620,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,high,Ponto inferior da cauda
+ARM-BICEPS-001,ARM-UPPER,REF-002,front,210,630,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Ventre do bíceps direito anatômico
+ARM-BRACHIORAD-001,ARM-FOREARM,REF-002,front,133,690,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Ventre do braquiorradial direito anatômico
+ARM-FLEXOR-001,ARM-FOREARM,REF-002,front,216,712,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,low,Grupo flexor direito anatômico
+ARM-WRIST-001,ARM-FOREARM,REF-002,front,138,820,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Punho direito anatômico
+HAND-THUMB-001,HAND,REF-002,front,197,897,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Polegar direito anatômico
+LEG-KNEE-001,LEG-KNEE,REF-002,front,328,1133,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Centro da patela direita anatômica
+LEG-KNEE-002,LEG-KNEE,REF-002,front,690,1133,1024,1536,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Centro da patela esquerda anatômica
+ARM-BICEPS-101,ARM-UPPER,REF-003,side_left,785,335,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Bíceps no perfil
+ARM-TRICEPS-101,ARM-UPPER,REF-003,side_left,845,320,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Tríceps no perfil
+ARM-ELBOW-101,ARM-UPPER,REF-003,side_left,848,362,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,low,Cotovelo no perfil
+LEG-KNEE-101,LEG-KNEE,REF-003,side_left,740,573,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Saliência do joelho no perfil
+LEG-CALF-101,LEG-CALF,REF-003,side_left,843,610,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Ponto posterior da panturrilha
+ARM-TRICEPS-201,ARM-UPPER,REF-003,back,152,343,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Tríceps no lado esquerdo da imagem
+LEG-CALF-201,LEG-CALF,REF-003,back,213,590,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Panturrilha no lado esquerdo da imagem

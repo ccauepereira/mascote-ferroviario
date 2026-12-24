@@ -1,0 +1,76 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "rule",
+  "regions"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "rule": {
+   "type": "string",
+   "minLength": 1
+  },
+  "regions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "region_id",
+     "primary",
+     "secondary",
+     "justification",
+     "conflicts",
+     "decision_state"
+    ],
+    "properties": {
+     "region_id": {
+      "type": "string",
+      "pattern": "^[A-Z]+(-[A-Z]+)*$"
+     },
+     "primary": {
+      "type": "string",
+      "pattern": "^REF-00\\d$"
+     },
+     "secondary": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^REF-00\\d$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+     },
+     "justification": {
+      "type": "string",
+      "minLength": 1
+     },
+     "conflicts": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^C-[A-Z]+-\\d{3}$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+     },
+     "decision_state": {
+      "enum": [
+       "provisional",
+       "awaiting_user",
+       "confirmed"
+      ]
+     }
+    }
+   },
+   "minItems": 1,
+   "uniqueItems": true
+  }
+ }
+}

@@ -1,0 +1,185 @@
+<!-- Gerado por scripts/es03/build_docs.py. Edite as fontes em engineering/ e gere novamente. -->
+
+# Backlog do refinamento (G2)
+
+Tarefas planejadas; nenhuma foi iniciada. Contrato completo de cada uma em [backlog_g2.json](../../engineering/specifications/backlog_g2.json). Na ordem sugerida:
+
+## G2-01 — Cabeça, focinho, nadadeira e pescoço
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | HEAD-CRANIUM, HEAD-SNOUT, HEAD-FIN, NECK |
+| Objetos Blender | Cabeça • focinho e mandíbula, Camisa • caixa torácica |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-001, RA-002, RA-007 |
+| Referências | REF-001, REF-002, REF-003, REF-004 |
+| Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
+| Dependências | nenhuma |
+| Objetivo geométrico | Perfil cônico de tubarão, nadadeira dorsal grande, narinas em fenda e dobras branquiais, dentro do envelope da cabeça. |
+| Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis |
+| Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
+| Concluída quando | F-003, F-004, F-006 e F-009 resolvidos; topo em Z=200 e focinho em Y 35,8–36,8 |
+| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido |
+
+## G2-02 — Olhos e supercílios
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | HEAD-EYE, HEAD-BROW |
+| Objetos Blender | Cabeça • focinho e mandíbula, Olho D, Olho E |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-003 |
+| Referências | REF-002, REF-003, REF-004 |
+| Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
+| Dependências | G2-01 |
+| Objetivo geométrico | Ampliar a abertura dos olhos com aro de pálpebras e facetar os supercílios em V. |
+| Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis |
+| Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
+| Concluída quando | F-007 e F-008 resolvidos |
+| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido |
+
+## G2-03 — Mandíbula, gengivas e dentes
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | HEAD-JAW, HEAD-MOUTH, HEAD-TEETH |
+| Objetos Blender | Cabeça • focinho e mandíbula |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-004, RA-005, RA-006 |
+| Referências | REF-002, REF-003, REF-004 |
+| Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
+| Dependências | G2-01 |
+| Objetivo geométrico | Mandíbula espessa com dobras, gengivas, língua e duas arcadas ancoradas. |
+| Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis; largura mínima dos dentes medida |
+| Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
+| Concluída quando | F-001, F-002 e F-005 resolvidos |
+| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido |
+
+## G2-04 — Ombros, bíceps e tríceps
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | ARM-SHOULDER, ARM-UPPER, TORSO-CHEST |
+| Objetos Blender | Braço D, Braço E, Camisa • caixa torácica |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-008 |
+| Referências | REF-002, REF-003, REF-004 |
+| Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
+| Dependências | nenhuma |
+| Objetivo geométrico | Separar bíceps, braquial e tríceps preservando comprimento do braço e envelope. |
+| Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis |
+| Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
+| Concluída quando | F-010 e F-011 resolvidos |
+| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido |
+
+## G2-05 — Antebraços e mãos
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | ARM-FOREARM, HAND |
+| Objetos Blender | Braço D, Braço E, Punho fechado D, Punho fechado E |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-009, RA-010 |
+| Referências | REF-002, REF-003, REF-004 |
+| Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
+| Dependências | G2-04 |
+| Objetivo geométrico | Três grupos no antebraço, falanges e punho contínuo. |
+| Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis |
+| Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
+| Concluída quando | F-012 e F-013 resolvidos |
+| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido |
+
+## G2-06 — Coxas, joelhos e panturrilhas
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | LEG-THIGH, LEG-KNEE, LEG-CALF |
+| Objetos Blender | Meião D, Meião E, Perna D, Perna E, Shorts • pelve e coxas |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-011, RA-012 |
+| Referências | REF-002, REF-003, REF-004 |
+| Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
+| Dependências | nenhuma |
+| Objetivo geométrico | Quadríceps, patela e gastrocnêmio sem mover apoios. |
+| Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis; solas coplanares em Z=12 |
+| Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
+| Concluída quando | F-014, F-015 e F-016 resolvidos |
+| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido |
+
+## G2-07 — Camisa, short e emblemas
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | CLOTH-SHIRT, CLOTH-SHORTS, EMBLEM |
+| Objetos Blender | Camisa • caixa torácica, Shorts • pelve e coxas |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-013, RA-014 |
+| Referências | REF-001, REF-002, REF-003, REF-004 |
+| Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
+| Dependências | G2-04, G2-06 |
+| Objetivo geométrico | Gola, barras, dobras, cós e relevo do escudo. |
+| Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis |
+| Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
+| Concluída quando | F-017, F-018 e F-022 resolvidos |
+| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido |
+
+## G2-08 — Meiões e chuteiras
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | CLOTH-SOCKS, CLEAT |
+| Objetos Blender | Chuteira D, Chuteira E, Meião D, Meião E |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-015, RA-016 |
+| Referências | REF-002, REF-003, REF-004 |
+| Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
+| Dependências | G2-06 |
+| Objetivo geométrico | Subir a borda do meião e modelar a chuteira completa. |
+| Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis; apoio estável |
+| Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
+| Concluída quando | F-019 e F-020 resolvidos |
+| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido; C-CLEAT-001 sem decisão sobre travas |
+
+## G2-09 — Cauda
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | TAIL, CLOTH-SHORTS |
+| Objetos Blender | Cauda, Shorts • pelve e coxas |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-017 |
+| Referências | REF-001, REF-002, REF-003, REF-004 |
+| Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
+| Dependências | G2-07 |
+| Objetivo geométrico | Aplicar a configuração escolhida pelo usuário. |
+| Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis; folga cauda–perna ≥ 5 mm |
+| Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
+| Concluída quando | F-021 resolvido |
+| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido; C-TAIL-001 ainda aberto |
+
+## G2-10 — Integração anatômica
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | HEAD-CRANIUM, HEAD-SNOUT, HEAD-EYE, HEAD-BROW, HEAD-JAW, HEAD-MOUTH, HEAD-TEETH, HEAD-FIN, NECK, TORSO-CHEST, ARM-SHOULDER, ARM-UPPER, ARM-FOREARM, HAND, LEG-THIGH, LEG-KNEE, LEG-CALF, CLOTH-SHIRT, CLOTH-SHORTS, CLOTH-SOCKS, CLEAT, TAIL, EMBLEM |
+| Objetos Blender | Braço D, Braço E, Cabeça • focinho e mandíbula, Camisa • caixa torácica, Cauda, Chuteira D, Chuteira E, Meião D, Meião E, Olho D, Olho E, Perna D, Perna E, Punho fechado D, Punho fechado E, Shorts • pelve e coxas |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RNF-001, RNF-013 |
+| Referências | REF-001, REF-002, REF-003, REF-004 |
+| Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
+| Dependências | G2-01, G2-02, G2-03, G2-04, G2-05, G2-06, G2-07, G2-08, G2-09 |
+| Objetivo geométrico | Unificar transições, comparar as vistas e preparar a aprovação do G2. |
+| Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis; comparação de vistas e closes |
+| Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
+| Concluída quando | usuário aprova aparência e identidade |
+| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido |

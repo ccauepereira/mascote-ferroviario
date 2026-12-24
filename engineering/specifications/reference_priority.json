@@ -1,0 +1,255 @@
+{
+ "schema_version": "1.0.0",
+ "rule": "Prioridade por característica; REF-004 (V2) descreve o estado implementado e nunca substitui referência artística.",
+ "regions": [
+  {
+   "region_id": "HEAD-CRANIUM",
+   "primary": "REF-003",
+   "secondary": [
+    "REF-002",
+    "REF-001"
+   ],
+   "justification": "Profundidade e perfil só são legíveis com confiança nas laterais limpas.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "HEAD-SNOUT",
+   "primary": "REF-003",
+   "secondary": [
+    "REF-002"
+   ],
+   "justification": "Profundidade e perfil só são legíveis com confiança nas laterais limpas.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "HEAD-EYE",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "HEAD-BROW",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "HEAD-JAW",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "HEAD-MOUTH",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "HEAD-TEETH",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "HEAD-FIN",
+   "primary": "REF-003",
+   "secondary": [
+    "REF-002",
+    "REF-001"
+   ],
+   "justification": "REF-003 mostra a lâmina inteira de perfil.",
+   "conflicts": [
+    "C-FIN-001"
+   ],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "NECK",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Profundidade e perfil só são legíveis com confiança nas laterais limpas.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "TORSO-CHEST",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "ARM-SHOULDER",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "ARM-UPPER",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "ARM-FOREARM",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "HAND",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "LEG-THIGH",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "LEG-KNEE",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "LEG-CALF",
+   "primary": "REF-003",
+   "secondary": [
+    "REF-002"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "CLOTH-SHIRT",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003",
+    "REF-001"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "CLOTH-SHORTS",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "CLOTH-SOCKS",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "CLEAT",
+   "primary": "REF-002",
+   "secondary": [
+    "REF-003"
+   ],
+   "justification": "Vista ampla e nítida para o detalhe desta região.",
+   "conflicts": [
+    "C-CLEAT-001"
+   ],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "TAIL",
+   "primary": "REF-001",
+   "secondary": [
+    "REF-002",
+    "REF-003"
+   ],
+   "justification": "Identidade (REF-001/002) e profundidade (REF-003) divergem.",
+   "conflicts": [
+    "C-TAIL-001",
+    "C-TAIL-002"
+   ],
+   "decision_state": "awaiting_user"
+  },
+  {
+   "region_id": "EMBLEM",
+   "primary": "REF-001",
+   "secondary": [
+    "REF-002"
+   ],
+   "justification": "Identidade do clube e base vêm da prancha (SRS).",
+   "conflicts": [],
+   "decision_state": "provisional"
+  },
+  {
+   "region_id": "BASE",
+   "primary": "REF-001",
+   "secondary": [],
+   "justification": "Identidade do clube e base vêm da prancha (SRS).",
+   "conflicts": [],
+   "decision_state": "provisional"
+  }
+ ]
+}

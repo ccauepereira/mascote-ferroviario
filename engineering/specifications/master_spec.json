@@ -1,0 +1,90 @@
+{
+ "schema_version": "1.0.0",
+ "task_id": "ES-03",
+ "project": "mascote-ferroviario",
+ "unit": "mm",
+ "geometry": {
+  "version": "V2",
+  "path": "blender/blockout/mascote_blockout_v02.blend",
+  "commit": "812f71ffd2e275344a384452138a84ad244769be",
+  "git_blob": "00e240195bf7156beabd30dd2178f560f8752c4b",
+  "created_with": "Blender 4.0.2",
+  "blender_4_3_2": "pending"
+ },
+ "source_commit": "b294e202d9f15db1ecf0a2d96d8a2f1a42cbcccb",
+ "references": [
+  {
+   "id": "REF-001",
+   "role": "identidade, escudo e base",
+   "width": 546,
+   "height": 832,
+   "sha256": "aa59bfbd0b43a2c371d023a0fa2cc5911baf8ca009af85e126c9417b110c2778",
+   "published": false,
+   "available": true,
+   "note": "JPEG local; o registro em references/README.md cita WebP"
+  },
+  {
+   "id": "REF-002",
+   "role": "frontal limpa: detalhe anatômico",
+   "width": 1024,
+   "height": 1536,
+   "sha256": "3b61dba01d9ad37e5cf54e9bf85fb047569667109e74d69e8fd626e0ec2acfc6",
+   "published": false,
+   "available": true,
+   "note": "anexada pelo usuário nesta execução; igualdade com o Library ID da SRS não verificável"
+  },
+  {
+   "id": "REF-003",
+   "role": "traseira e laterais: profundidade",
+   "width": 1600,
+   "height": 800,
+   "sha256": "b173af2c5a24c2e17a6a3126625407b60205239a09c96f498b2e07e3bb7573ea",
+   "published": false,
+   "available": true,
+   "note": "anexada pelo usuário nesta execução; igualdade com o Library ID da SRS não verificável"
+  },
+  {
+   "id": "REF-004",
+   "role": "estado implementado (renders da V2), nunca referência artística",
+   "width": null,
+   "height": null,
+   "sha256": null,
+   "published": true,
+   "available": true,
+   "note": "inspection/blockout_v02/"
+  }
+ ],
+ "coordinate_systems": [
+  {
+   "id": "blender_v02_mm",
+   "description": "X+ direita anatômica, Y+ frente, Z+ cima; origem no plano inferior da base; solas em Z=12"
+  },
+  {
+   "id": "image_px",
+   "description": "origem no canto superior esquerdo de cada imagem; x para a direita, y para baixo; sem calibração ortográfica"
+  }
+ ],
+ "contracts": [
+  "engineering/specifications/anatomy_regions.json",
+  "engineering/specifications/region_dependencies.json",
+  "engineering/specifications/reference_priority.json",
+  "engineering/specifications/modeling_constraints.json",
+  "engineering/specifications/backlog_g2.json",
+  "engineering/measurements/landmarks.csv",
+  "engineering/measurements/landmarks_2d.csv",
+  "engineering/measurements/reference_proportions.csv",
+  "engineering/measurements/v02_measurements.csv",
+  "engineering/measurements/region_boxes_2d.csv",
+  "engineering/measurements/v02_deviations.csv",
+  "engineering/quality/v02_findings.csv",
+  "engineering/quality/unresolved_conflicts.csv",
+  "engineering/quality/region_status.csv",
+  "engineering/quality/acceptance_mapping.csv"
+ ],
+ "gates": {
+  "G1": "aprovado com ressalvas",
+  "G2": "pendente",
+  "G3": "pendente",
+  "G4": "pendente"
+ }
+}
