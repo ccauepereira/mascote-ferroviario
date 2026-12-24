@@ -1,37 +1,37 @@
-# Handoff GPT Work
+# Handoff GPT Work — GPT-SYNC-01 (parcial, sem merge)
 
 ## Agente responsável
-Trilha GPT Work; a ES-03 foi concluída pelo Claude Code a pedido do usuário. Nenhum arquivo parcial da ES-03 estava publicado ou acessível no início.
+GPT Work.
 
 ## Tarefa concluída
-ES-03: kit de engenharia reversa 3D (especificações, medidas, atlas, conflitos, backlog, validador e testes).
+Auditoria de retorno e planejamento preliminar G3; integração DOC-01 não executada por falta do ZIP referido na tarefa.
 
 ## Branch e commit de entrega
-Branch feat/es03-reverse-engineering-kit. Commit de entrega é o HEAD que contém este handoff; origem b294e202d9f15db1ecf0a2d96d8a2f1a42cbcccb (docs/es02-agent-architecture). Integrado na main a pedido do usuário.
+`docs/gpt-sync-01` partindo de `main` em `5fbcfef07e0de97dbe6f6b9db9a25bcd0170c643`. SHA final: HEAD que contém este handoff; verificar no GitHub. Nenhum merge desta branch.
 
 ## Versão da malha
-V2 812f71f, medida em Blender 4.0.2. V1 e V2 sem alteração.
+V6 aprovada; `blender/blockout/mascote_sculpt_v06.blend` protegida. A branch `feat/g2-11-face-details` já estava integrada à `main` quando a auditoria começou; `compare_commits` retornou identical.
 
 ## Arquivos alterados
-Novos: engineering/, docs/reverse_engineering/, inspection/reverse_engineering/, scripts/es03/ e tests/es03/. Atualizados: agents/GPT/ (histórico, decisões, handoff) e uma linha em agents/CLAUDE/HISTORY.md.
+`reports/gpt_sync_01.md` e os três registros de `agents/GPT/`.
 
 ## Regiões modificadas
-Nenhuma região geométrica.
+Nenhuma.
 
 ## Regiões protegidas
-V1 e V2 completas; requisitos, exceto a redação da cauda (PC-001); scripts de modelagem.
+V1, V2, V3, V4, V5 e V6; código e artefatos de modelagem não foram alterados nesta tarefa.
 
 ## Requisitos envolvidos
-RG-001, RG-002, RG-003, RG-005, RG-009, RM-011 e RA-001 a RA-017.
+RG-001, RG-002, RG-005, RG-010; RM-003 a RM-014. Sem mudança de texto normativo.
 
 ## Testes executados
-scripts/es03/validate_kit.py (inclui JSON Schema 2020-12 em três contratos); 14 testes em tests/es03, 13 deles com falhas injetadas; scripts/check_agent_architecture.py; blobs dos dois BLENDs conferidos antes e depois. Não houve teste de impressão nem abertura em Blender 4.3.2.
+Comparação GitHub `main` vs. `feat/g2-11-face-details`: identical; consultas ao conteúdo de `README.md`, `SKILL.md`, `backlog_g2.json`, `face_details.json`, `multipart_plan.md`, `manufacturing.md`, `risk_matrix.md`, relatórios e handoffs. Nenhum teste automatizado de código foi executado porque o ZIP/árvore completa não estava disponível no ambiente executável.
 
 ## Evidências disponíveis
-docs/reverse_engineering/README.md como entrada; engineering/; inspection/reverse_engineering/v02_analysis/. Mapas e comparações com as referências são privados e foram entregues ao usuário fora do repositório.
+`reports/gpt_sync_01.md`; commit público `d34a2f8` de aprovação V6; comparação GitHub retornando igualdade das branches.
 
 ## Problemas pendentes
-Cauda decidida (REF-003) e RA-017 atualizado; falta refazer a geometria (G2-09). Decidir C-CLEAT-001; testar V2 em Blender 4.3.2; calibrar fabricação; conferir a proveniência da REF-001 (JPEG local, registro em WebP) e das REF-002/003 frente aos IDs de biblioteca da SRS. As medidas de referência são leituras em perspectiva sem calibração.
+ZIP contendo `ROADMAP.md`, `USER_DECISIONS.md` e dois briefings indisponível; DOC-01 não aplicada; backlogs G2/G3/G4 e atualização do README/SKILL/multipart_plan pendentes. C-MOUTH-001, zona branca de garganta/barriga, preços e perfis continuam em aberto. Compatibilidade Blender 4.3.2, cupons, cor/fatiamento, G2 global, G3 e G4 não verificados.
 
 ## Próxima tarefa recomendada
-G2-01 (cabeça, focinho, nadadeira e pescoço), conforme docs/reverse_engineering/HANDOFF_G2.md e autorização do usuário.
+Recuperar o ZIP original autorizado, aplicar conteúdo literal em branch documental, atualizar backlog e schemas/testes, executar build_docs/validate_kit/testes num ambiente Git executável, conferir diff e preservação V1–V6, efetuar merge DOCUMENTAL somente após aprovação dos testes. Em paralelo, Claude pode receber os requisitos de interface G2→G3 registrados no relatório, sem alterar a cabeça aprovada.
