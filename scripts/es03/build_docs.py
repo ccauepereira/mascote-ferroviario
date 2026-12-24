@@ -150,6 +150,22 @@ def outputs(root):
             ['Parar se', '; '.join(t['stop_conditions'])]])+'\n')
     out[DOCS+'BACKLOG_G2.md'] = text.rstrip()+'\n'
 
+    g3g4 = data(root, 'engineering/specifications/backlog_g3_g4.json')['tasks']
+    text = NOTE+('# Backlog G3/G4 — multipartes, conectores e fabricação\n\n'
+                 'Fonte: [backlog_g3_g4.json](../../engineering/specifications/backlog_g3_g4.json). '
+                 '⚡ pode começar antes da escultura G2 completa; não representa aprovação de gate.\n\n')
+    for t in g3g4:
+        text += (f'## {t["task_id"]} — {t["title"]}\n\n'+table(
+            ['Campo', 'Conteúdo'],
+            [['Fase', t['quality_gate']], ['Agente', t['agent']],
+             ['Pode iniciar', 'sim ⚡' if t['can_start_now'] else 'não'],
+             ['Dependências', ', '.join(t['dependencies']) or 'nenhuma'],
+             ['Requisitos', ', '.join(t['requirements'])],
+             ['Objetivo', t['objective']],
+             ['Estado', t['status']],
+             ['Parar se', '; '.join(t['stop_conditions'])]])+'\n')
+    out[DOCS+'BACKLOG_G3_G4.md'] = text.rstrip()+'\n'
+
     out[DOCS+'FACE_DETAILS.md'] = face_details(root)
 
     status, mapping = [], []
