@@ -4,10 +4,10 @@
 Claude Code.
 
 ## Tarefa concluída
-G2-03: mandíbula, gengivas, língua e dentes. Entrega técnica sem pendência numérica; **a aprovação visual do usuário está pendente.** Antes dela, a aprovação com ressalvas da G2-01 foi registrada e integrada na main (42f7007).
+G2-03: mandíbula, gengivas, língua e dentes. Entrega técnica sem pendência numérica; **aprovada pelo usuário como etapa intermediária em 24/12/2026** e integrada na main. Antes dela, a aprovação com ressalvas da G2-01 foi registrada e integrada na main (42f7007).
 
 ## Branch e commit de entrega
-feat/g2-03-jaw-gums-teeth, criada da main em 42f7007. O commit de entrega é o que contém este registro. Sem merge.
+feat/g2-03-jaw-gums-teeth, criada da main em 42f7007. Entrega em 06f6518; integrada na main por fast-forward, com autorização do usuário.
 
 ## Versão da malha
 blender/blockout/mascote_sculpt_v04.blend, derivada de blender/blockout/mascote_sculpt_v03.blend.
@@ -31,7 +31,7 @@ scripts/sculpt_v04/validate.py em Blender 4.0.2 sem pendência, e reprovação c
 reports/sculpt_v04_validation.md, reports/claude_g2_03_review.md e inspection/sculpt_v04/.
 
 ## Problemas pendentes
-Aprovação visual da V4. F-001, F-002 e F-005 continuam open até ela. C-MOUTH-001 (cor da boca) para o G3. Malhas da boca sem união com a cabeça, sem fatiamento nem cupom. Blender 4.3.2 sem verificação.
+A aprovação é de etapa intermediária: F-001, F-002 e F-005 continuam open até a revisão integrada da cabeça. C-MOUTH-001 (cor da boca) para o G3. Malhas da boca sem união com a cabeça, sem fatiamento nem cupom. Blender 4.3.2 sem verificação.
 
 ## Próxima tarefa recomendada
-Aprovação visual da V4. Depois, G2-02 (olhos e supercílios), a partir da V4.
+Revisão integrada da cabeça (V4 → V5), que absorve a G2-02.

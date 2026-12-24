@@ -108,11 +108,15 @@
   {
    "path": "blender/blockout/mascote_sculpt_v03.blend",
    "git_blob": "0881fdcb4ab20eb74b6f77b78ab35af217039be7"
+  },
+  {
+   "path": "blender/blockout/mascote_sculpt_v04.blend",
+   "git_blob": "d889059d0da9170285e072c90a826985c7bc0d1a"
   }
  ],
  "regression_rules": [
   "Cada tarefa edita só as regiões do backlog; as demais são protegidas.",
-  "Salvar geometria nova em blender/blockout/mascote_sculpt_v04.blend ou posterior; nunca sobre V1, V2 ou V3.",
+  "Salvar geometria nova em blender/blockout/mascote_sculpt_v05.blend ou posterior; nunca sobre V1, V2, V3 ou V4.",
   "Não executar scripts/correct_blockout_v02.py sem V02_OUT apontando para outro arquivo.",
   "Rodar a validação dimensional e comparar renders das regiões adjacentes.",
   "Cauda: seguir a REF-003 (decidido pelo usuário em 24/12/2026: seguir a REF-003). Antes da G2-09, revisar as faixas \"Cauda, Z da ponta\" e \"Cauda, Z do arco inferior\", que descrevem a V2."

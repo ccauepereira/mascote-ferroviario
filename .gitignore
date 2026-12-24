@@ -37,3 +37,6 @@ Thumbs.db
 # Segredos e configuração local.
 .env
 .claude/settings.local.json
+
+# Comparações com as referências: só locais, nunca versionadas.
+comparacoes_privadas/

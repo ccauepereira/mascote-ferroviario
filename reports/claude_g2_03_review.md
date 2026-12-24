@@ -63,3 +63,8 @@ python3 scripts/sculpt_v04/sheets.py
 
 A mandíbula fica em `scripts/sculpt_v04/jaw.py`; gengivas, língua e dentes em `scripts/sculpt_v04/mouth.py`.
 `build.py` recusa a V1, a V2 e a V3 como destino.
+
+## Decisão do usuário
+
+Em 24/12/2026 a G2-03 foi aprovada como etapa intermediária e integrada na main. A forma geral da cabeça será
+revista numa tarefa integrada (V5).
