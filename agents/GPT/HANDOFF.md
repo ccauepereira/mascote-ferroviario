@@ -31,7 +31,7 @@ Comparação GitHub `main` vs. `feat/g2-11-face-details`: identical; consultas a
 `reports/gpt_sync_01.md`; commit público `d34a2f8` de aprovação V6; comparação GitHub retornando igualdade das branches.
 
 ## Problemas pendentes
-ZIP contendo `ROADMAP.md`, `USER_DECISIONS.md` e dois briefings indisponível; DOC-01 não aplicada; backlogs G2/G3/G4 e atualização do README/SKILL/multipart_plan pendentes. C-MOUTH-001, zona branca de garganta/barriga, preços e perfis continuam em aberto. Compatibilidade Blender 4.3.2, cupons, cor/fatiamento, G2 global, G3 e G4 não verificados.
+ZIP recuperado e quatro documentos integrados literalmente à branch `docs/doc-01-roadmap`, com backlog G2/G3/G4 e atualizações README/SKILL/multipart_plan. DOC-01 não integrada à `main` devido aos testes Python completos pendentes. C-MOUTH-001, zona branca de garganta/barriga, preços e perfis continuam em aberto. Compatibilidade Blender 4.3.2, cupons, cor/fatiamento, G2 global, G3 e G4 não verificados.
 
 ## Próxima tarefa recomendada
 Recuperar o ZIP original autorizado, aplicar conteúdo literal em branch documental, atualizar backlog e schemas/testes, executar build_docs/validate_kit/testes num ambiente Git executável, conferir diff e preservação V1–V6, efetuar merge DOCUMENTAL somente após aprovação dos testes. Em paralelo, Claude pode receber os requisitos de interface G2→G3 registrados no relatório, sem alterar a cabeça aprovada.
