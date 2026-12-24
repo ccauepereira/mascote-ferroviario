@@ -48,11 +48,13 @@ Altura, largura e profundidade são extensões em Z, X e Y. Para elementos em pa
 | Joelho e trecho visível da perna, cada | 15–21 | 19–25 | 20–28 | X ≈ ±20–25, Z 44–65, face anterior do joelho em Y+ | Média | Trecho cinza entre shorts e meiões, frontal e perfil |
 | Meiões, panturrilhas e tornozelos, cada | 20–27 | 18–24 na panturrilha, 11–16 no tornozelo | 17–24 | X ≈ ±24–29, Z 22–48 | Média | Todos os quadros de corpo, com melhor leitura frontal |
 | Chuteira, cada | 13–19 | 20–27 | 43–55 | Centro do apoio em X ≈ ±27–32, Z 12–29, Y do conjunto ≈ −24 a +29 | Média | Figura principal, vista lateral e detalhe da sola |
-| Cauda completa e raiz presumida | 64–84 | 32–48 | 29–50 | Raiz X ≈ 0 a −8, Y ≈ −18 a −24, Z ≈ 94–108. Extremo lateral X ≈ −44 a −51, extremo posterior Y ≈ −48 a −64 | Baixa | Frontal e traseira mostram gancho lateral. Perfis sustentam a curva posterior. Raiz está oculta. |
+| Cauda completa e raiz presumida (V1/V2) | 64–84 | 32–48 | 29–50 | Raiz X ≈ 0 a −8, Y ≈ −18 a −24, Z ≈ 94–108. Extremo lateral X ≈ −44 a −51, extremo posterior Y ≈ −48 a −64 | Baixa | Frontal e traseira mostram gancho lateral. Perfis sustentam a curva posterior. Raiz está oculta. |
 | Corpo grosso da cauda, seção local | 12–20 | 11–18 | 12–20 | Arco atrás da perna esquerda anatômica, parte baixa em Z ≈ 28–39 | Baixa | Detalhe da cauda e largura aparente na frontal |
-| Ponta da cauda | 9–15 no trecho terminal | 3–7 no trecho terminal | 3–7 no trecho terminal | Ponta em Z ≈ 66–73 na frontal/traseira, cerca de Z 31–42 no perfil para a leitura da extremidade inferior. Prioridade inicial para o retorno alto. | Baixa | Gancho frontal e traseiro em conflito com os perfis |
+| Ponta da cauda (V1/V2) | 9–15 no trecho terminal | 3–7 no trecho terminal | 3–7 no trecho terminal | Ponta em Z ≈ 66–73 na frontal/traseira, cerca de Z 31–42 no perfil para a leitura da extremidade inferior. Prioridade inicial para o retorno alto. | Baixa | Gancho frontal e traseiro em conflito com os perfis |
 | Escudo do peito | 24–28 | 23–28 | 0,5–1,0 de relevo inicial de projeto | X ≈ 0, Z ≈ 109–136 na figura principal, sobre a curvatura anterior | Média no contorno, baixa no relevo | Figura principal e destaque do uniforme. Para incluir a ponta inteira, conferir o centro e o alcance vertical no blockout. |
 | Estrela do peito | 6–8 | 6–8 | 0,5–1,0 de relevo inicial de projeto | X ≈ 0, centro Z ≈ 140 | Média no contorno, baixa no relevo | Figura principal e destaque do uniforme |
+
+**Cauda:** Decisão do usuário em 24/12/2026: a cauda segue a REF-003 (central, gancho voltado para trás). As linhas de cauda acima descrevem a configuração lateral da V1/V2. Alvos estimados para a nova, ainda por revisar no validador: ponta em Z ≈ 88 mm e arco inferior em Z ≈ 54 mm.
 
 O intervalo de altura do escudo inclui sua parte superior e sua ponta. Use o marco frontal v ≈ 137–187 px (Z ≈ 109–134), com ajuste visual da largura após vestir a camisa. O comprimento dos braços e das pernas é medido por região visível, com sobreposições em punho, joelho e tornozelo. Para a base, as áreas de apoio devem ser inspecionadas no polígono real do escudo, principalmente junto às quinas traseiras.
 
@@ -61,5 +63,5 @@ O intervalo de altura do escudo inclui sua parte superior e sua ponta. Use o mar
 - Altura total nominal de 200 mm, com verificação digital de ±0,5 mm. As duas solas devem apresentar regiões planas e coplanares em Z = 12 na proposta nominal.
 - Conferir primeiro cinco relações na frontal: cabeça com crista ≈ 25% da altura total, largura dos ombros ≈ 45%, largura máxima dos braços ≈ 53%, separação entre centros dos apoios ≈ 54–64 mm e cintura na vizinhança de Z = 97. Ajustes que melhorem a coerência com a prancha devem ficar registrados.
 - Em perfil, conferir focinho, queixo, crista/nuca, apoio do pé e arco da cauda. Em três quartos, conferir se a boca faz a transição entre a abertura frontal e a profundidade lateral. A frente da camisa deve ler como tecido sobre o tórax em ambos os perfis.
-- O gancho da cauda deve aparecer do lado anatômico esquerdo em frontal e traseira e manter folga da perna na malha. Sua forma exata é a principal pendência de interpretação.
+- A cauda deve aparecer central vista de trás, com o gancho voltado para trás no perfil (REF-003), mantendo folga das pernas.
 - Para 180 mm, fator geométrico inicial de 0,90 antes de revisar espessuras, detalhes finos, folgas e conectores em mm reais. A altura final continua sendo medida da base à crista.

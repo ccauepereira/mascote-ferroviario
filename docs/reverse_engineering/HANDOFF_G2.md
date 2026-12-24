@@ -7,7 +7,7 @@ O G2 **não foi iniciado**. Este documento prepara a primeira tarefa para o Clau
 - Geometria: `blender/blockout/mascote_blockout_v02.blend` (commit `812f71f`), G1 aprovado com as
   ressalvas de `reports/claude_g1_review.md`.
 - Origem do kit: branch `docs/es02-agent-architecture`, commit `b294e20`.
-- Branch do kit: `feat/es03-reverse-engineering-kit`.
+- Kit criado em `feat/es03-reverse-engineering-kit` e já integrado na `main`.
 - Referências necessárias: REF-002 e REF-003 (arquivos privados; identificados por SHA-256 em
   `master_spec.json`) e REF-001 para identidade. Sem elas, não modelar "de memória".
 
@@ -36,8 +36,6 @@ resolução atual. Para G2-03 e G2-07, considerar geometria dedicada unida depoi
 
 ## Precisa de decisão humana
 
-- Atualização da redação de RA-017: ver [proposta PC-001](CHANGE_PROPOSALS.md). A cauda já foi decidida
-  (REF-003: central, gancho para trás).
 - **C-CLEAT-001**: travas reais ou sola plana sobre a base (afeta G2-08 e G3).
 - Aprovação visual de cada região: nenhum teste automático a substitui.
 

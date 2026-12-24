@@ -6,7 +6,7 @@ O produto é uma miniatura orgânica multipartes de 200 mm, base nominal 12 mm, 
 
 REF-001 é a prancha original referenciada em [references](../../references/README.md). REF-002 é a imagem frontal limpa anexada ao ES-01, Library ID libfile_464e4e9affa08191a00207bb317a9f17. REF-003 são vistas traseira e laterais anexadas ao ES-01, Library ID libfile_449e83ab157081918731334fbd007df5. REF-002/003 guiam detalhes anatômicos; REF-001 preserva identidade e base. Os desenhos são perspectivas sem calibração ortográfica. Registrar diferenças e confirmar mudanças de identidade com o usuário.
 
-A cauda em REF-001 tem retorno lateral visível na frontal e traseira. Em REF-003, a vista traseira mostra cauda central descendente e perfis mostram gancho para trás. A compatibilização da direção e da posição da ponta depende de decisão visual do usuário. REF-002 não mostra a base. Não inferir dimensões a partir dela.
+A cauda em REF-001 tem retorno lateral visível na frontal e traseira. Em REF-003, a vista traseira mostra cauda central descendente e perfis mostram gancho para trás. Decisão do usuário em 24/12/2026: a cauda segue a REF-003 (central, gancho voltado para trás). A geometria V2 ainda tem o retorno lateral. REF-002 não mostra a base. Não inferir dimensões a partir dela.
 
 ## Catálogo
 
