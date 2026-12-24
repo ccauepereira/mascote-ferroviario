@@ -79,3 +79,17 @@ R = responsável único pela execução; A = quem aceita; C = revisor consultado
 5. Reavaliar propriedade real de CAD e Codex após piloto executável de um cupom.
 
 **Até a aprovação do usuário, esta é uma proposta discutida pelos dois modelos, não uma decisão operacional ativa.**
+
+## Decisão explícita do usuário — sem Codex (24/12/2026)
+
+**CONFIRMADO PELO USUÁRIO:** o projeto **não utilizará Codex**. **GPT Work** é o responsável único pela infraestrutura geral de engenharia de software: `.github/`, `scripts/es03/`, `tests/`, schemas, CI, automação Python do kit, versionamento e revisões de PR. A alternativa “Codex se disponível” neste ADR fica **substituída** por esta decisão. O GitHub Actions executa as verificações; não é agente autoral nem substitui a responsabilidade de GPT Work.
+
+**Claude Code** continua proprietário, por tarefa e versão, de `blender/` e `scripts/sculpt_v0X/` (build, measure, validate e testes geométricos acoplados). **Claude Chat** e **GPT Chat comum** produzem pareceres/revisões, não commits por padrão. **GPT Work** executa e integra software/automação, com um único implementador por arquivo/branch. Revisão normal: até um revisor independente; Gate: revisão ampliada somente quando justificada.
+
+Nenhuma decisão nova do usuário exige reesculpir a cabeça V6. Os demais pontos do ADR ainda precisam ser aprovados como política geral antes de modificar `SKILL.md`/backlogs.
+
+## Referência visual de escudo recebida (24/12/2026)
+
+O usuário anexou `simbolo-1-2.webp`: imagem **raster** do escudo FAC, com letras FAC em branco em faixa superior preta, campos inferiores vermelho e preto separados em branco, contorno preto e **duas estrelas amarelas acima do escudo**. A imagem serve para orientação visual e não é prova de que existe um arquivo oficial vetorial.
+
+Aplicar UD-010, UD-016, UD-017 e UD-019: a **base** reproduzirá o **contorno do escudo sem estrelas e sem texto lateral**, com FAC voltado à frente e topo com desenho e cores do escudo, também **sem estrelas**. Não confundir as estrelas mostradas na imagem de identidade com autorização para acrescentá-las à base. Confirmar vetor oficial SVG/AI/PDF antes de finalizar G3-02/G3-03; não publicar a imagem raster privada no repositório público sem autorização expressa.
