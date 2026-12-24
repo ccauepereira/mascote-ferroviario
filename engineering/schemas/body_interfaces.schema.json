@@ -1,0 +1,441 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Contrato de interfaces anatômicas G2→G3",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "source_task",
+  "source_version",
+  "geometry_file",
+  "geometry_git_blob",
+  "geometry_source_commit",
+  "interface_commit",
+  "interface_commit_note",
+  "unit",
+  "status",
+  "author",
+  "coordinate_system",
+  "separation_of_values",
+  "reserved_band",
+  "interfaces"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "source_task": {
+   "const": "G2-13"
+  },
+  "source_version": {
+   "const": "V7"
+  },
+  "geometry_file": {
+   "type": "string",
+   "minLength": 1
+  },
+  "geometry_git_blob": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{40}$"
+  },
+  "geometry_source_commit": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{40}$"
+  },
+  "interface_commit": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "string",
+     "pattern": "^[0-9a-f]{40}$"
+    }
+   ]
+  },
+  "interface_commit_note": {
+   "type": "string",
+   "minLength": 1
+  },
+  "unit": {
+   "const": "mm"
+  },
+  "status": {
+   "enum": [
+    "pending_approval",
+    "approved",
+    "frozen"
+   ]
+  },
+  "author": {
+   "const": "Claude Code"
+  },
+  "coordinate_system": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "name",
+    "handedness",
+    "unit",
+    "blender_unit_mm",
+    "axes",
+    "origin",
+    "laterality",
+    "local_frame",
+    "normal_convention",
+    "global_from_local",
+    "export_transform",
+    "export_note"
+   ],
+   "properties": {
+    "name": {
+     "const": "global"
+    },
+    "handedness": {
+     "const": "right"
+    },
+    "unit": {
+     "const": "mm"
+    },
+    "blender_unit_mm": {
+     "const": 1.0
+    },
+    "axes": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "X+",
+      "Y+",
+      "Z+"
+     ],
+     "properties": {
+      "X+": {
+       "type": "string",
+       "minLength": 1
+      },
+      "Y+": {
+       "type": "string",
+       "minLength": 1
+      },
+      "Z+": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "origin": {
+     "type": "string",
+     "minLength": 1
+    },
+    "laterality": {
+     "type": "string",
+     "minLength": 1
+    },
+    "local_frame": {
+     "type": "string",
+     "minLength": 1
+    },
+    "normal_convention": {
+     "type": "string",
+     "minLength": 1
+    },
+    "global_from_local": {
+     "type": "string",
+     "minLength": 1
+    },
+    "export_transform": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+     },
+     "minItems": 4,
+     "maxItems": 4
+    },
+    "export_note": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "separation_of_values": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "measurement_uncertainty_mm",
+    "project_tolerance",
+    "manufacturing_clearance"
+   ],
+   "properties": {
+    "measurement_uncertainty_mm": {
+     "type": "string",
+     "minLength": 1
+    },
+    "project_tolerance": {
+     "type": "string",
+     "minLength": 1
+    },
+    "manufacturing_clearance": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "reserved_band": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "width_mm",
+    "status",
+    "meaning"
+   ],
+   "properties": {
+    "width_mm": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "status": {
+     "const": "proposal"
+    },
+    "meaning": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "interfaces": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "interface_id",
+     "owner_region",
+     "dependent_components",
+     "coordinate_frame",
+     "position_mm",
+     "normal_vector",
+     "tangent_reference",
+     "bitangent_vector",
+     "cross_section",
+     "nominal_dimensions_mm",
+     "measurement_method",
+     "measurement_uncertainty_mm",
+     "plane_fit_residual_mm",
+     "project_tolerance_status",
+     "manufacturing_clearance_status",
+     "source_object",
+     "source_geometry_blob",
+     "approval_status"
+    ],
+    "properties": {
+     "interface_id": {
+      "enum": [
+       "left_ankle",
+       "left_arm",
+       "left_shorts_hem",
+       "left_sock_top",
+       "left_sole",
+       "neck",
+       "right_ankle",
+       "right_arm",
+       "right_shorts_hem",
+       "right_sock_top",
+       "right_sole",
+       "shirt_hem",
+       "shorts_waist",
+       "tail_root",
+       "tail_segment"
+      ]
+     },
+     "owner_region": {
+      "type": "string",
+      "minLength": 1
+     },
+     "dependent_components": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+     },
+     "coordinate_frame": {
+      "const": "global"
+     },
+     "position_mm": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "normal_vector": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "tangent_reference": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "bitangent_vector": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "cross_section": {
+      "oneOf": [
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "kind",
+         "section_offset_mm",
+         "points_uv_mm"
+        ],
+        "properties": {
+         "kind": {
+          "const": "planar_polygon"
+         },
+         "section_offset_mm": {
+          "type": "number",
+          "minimum": 0
+         },
+         "points_uv_mm": {
+          "type": "array",
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 2,
+           "maxItems": 2
+          },
+          "minItems": 12
+         }
+        }
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "kind",
+         "section_offset_mm",
+         "points_uvw_mm"
+        ],
+        "properties": {
+         "kind": {
+          "const": "space_polygon"
+         },
+         "section_offset_mm": {
+          "type": "number",
+          "minimum": 0
+         },
+         "points_uvw_mm": {
+          "type": "array",
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          },
+          "minItems": 12
+         }
+        }
+       }
+      ]
+     },
+     "nominal_dimensions_mm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "width_u",
+       "width_v",
+       "area_mm2",
+       "perimeter"
+      ],
+      "properties": {
+       "width_u": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "width_v": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "area_mm2": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "perimeter": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      }
+     },
+     "measurement_method": {
+      "type": "string",
+      "minLength": 1
+     },
+     "measurement_uncertainty_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "plane_fit_residual_mm": {
+      "type": "number",
+      "minimum": 0
+     },
+     "project_tolerance_status": {
+      "enum": [
+       "pending",
+       "approved"
+      ]
+     },
+     "manufacturing_clearance_status": {
+      "enum": [
+       "pending",
+       "approved"
+      ]
+     },
+     "source_object": {
+      "type": "string",
+      "minLength": 1
+     },
+     "source_geometry_blob": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+     },
+     "approval_status": {
+      "enum": [
+       "pending_approval",
+       "approved",
+       "frozen"
+      ]
+     }
+    }
+   },
+   "minItems": 15,
+   "maxItems": 15
+  }
+ }
+}

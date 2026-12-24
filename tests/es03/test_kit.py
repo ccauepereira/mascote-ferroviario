@@ -56,6 +56,10 @@ class KitTest(unittest.TestCase):
         self.edit_json(REGIONS, lambda d: d['regions'][0].pop('acceptance'))
         self.assertIn('E_SCHEMA', self.codes())
 
+    def test_invalid_interface_contract(self):
+        self.edit_json('engineering/interfaces/body_interfaces.json', lambda d: d['interfaces'].pop())
+        self.assertIn('E_INTERFACE', self.codes())
+
     def test_duplicate_region_id(self):
         self.edit_json(REGIONS, lambda d: d['regions'][1].update(id=d['regions'][0]['id']))
         self.assertIn('E_DUP_ID', self.codes())

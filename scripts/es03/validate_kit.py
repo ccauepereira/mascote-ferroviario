@@ -14,10 +14,11 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1]/'sculpt_v07')]
 import build_docs  # noqa: E402
 import derive_expression  # noqa: E402
 import derive_proportions  # noqa: E402
+import validate_interfaces  # noqa: E402
 
 E = 'engineering/'
 SCHEMAS = ['master_spec', 'anatomy_regions', 'reference_priority', 'face_details']
@@ -291,6 +292,9 @@ def validate(root):
         for key, low in (('target_depth_mm', minimum['relief_mm']), ('target_width_mm', minimum['width_mm'])):
             if d[key] is not None and d[key] < low:
                 fail('E_DETAIL', f'{d["id"]}: {key} abaixo do mínimo de impressão')
+
+    for code, message in validate_interfaces.check(root):
+        fail('E_INTERFACE', f'{code}: {message}')
 
     protected = docs['modeling_constraints']['protected_files']
     for item in protected+[{'path': geometry['path'], 'git_blob': geometry['git_blob']}]:

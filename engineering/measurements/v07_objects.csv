@@ -1,0 +1,20 @@
+object,vertices,faces,min_x,min_y,min_z,max_x,max_y,max_z,unit,source_type,blend_blob
+Braço D,32098,32096,28.19,-22.79,77.81,53.41,13.31,140.02,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Braço E,32098,32096,-53.41,-22.79,77.81,-28.19,13.31,140.02,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Cabeça • focinho e mandíbula,95970,96112,-20.57,-24.62,138.98,20.57,39.46,200.00,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Camisa • caixa torácica,68468,68466,-46.56,-31.89,100.69,46.56,20.89,160.79,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Cauda,20918,20916,-8.98,-52.31,53.55,8.98,-8.61,107.39,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Chuteira D,16276,16274,16.39,-16.25,12.00,42.86,23.36,31.02,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Chuteira E,16276,16274,-42.86,-16.25,12.00,-16.39,23.36,31.02,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Dentes inferiores,1944,2112,-12.58,8.69,151.00,12.58,19.75,164.21,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Dentes superiores,2268,2464,-13.38,12.46,156.11,13.38,30.60,169.93,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Gengiva inferior,1266,1280,-13.46,7.41,149.90,13.45,20.12,164.07,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Gengiva superior,1650,1664,-14.11,11.11,159.32,14.11,30.90,170.97,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Língua,2972,2970,-6.97,-3.21,151.60,6.97,16.62,157.75,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Meião D,15576,15574,10.43,-18.45,23.97,32.96,6.57,55.29,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Meião E,15576,15574,-32.96,-18.45,23.97,-10.43,6.57,55.29,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Olho D,7490,7584,6.00,12.09,171.75,14.40,20.32,180.15,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Olho E,7490,7584,-14.40,12.09,171.75,-6.00,20.32,180.15,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Perna D,25280,25278,7.50,-16.80,23.97,31.28,11.20,81.20,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Perna E,25280,25278,-31.28,-16.80,23.97,-7.50,11.20,81.20,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
+Shorts • pelve e coxas,40620,40618,-31.05,-24.22,65.96,31.04,18.55,104.42,mm,blender_measurement,2d734c7a05b0d3306baadf9b4378c0d5a55b0c4e
