@@ -268,7 +268,8 @@ if CONTRACT.is_file():
         bad += [f'contrato {c}: {t}' for c, t in found]
         out.append(f'- Estrutura e semântica (`scripts/sculpt_v07/validate_interfaces.py`): {"válidas" if not found else "**inválidas**"}.')
     now, far = {i['interface_id']: i for i in interfaces.measure(flat7)}, []
-    for i in doc['interfaces']:
+    mine = [i for i in doc['interfaces'] if 'source_geometry_file' not in i]     # as de revisão são de outro validador
+    for i in mine:
         j = now.get(i['interface_id'])
         if j is None:
             continue
@@ -277,7 +278,7 @@ if CONTRACT.is_file():
         size = max(abs(i['nominal_dimensions_mm'][k]-j['nominal_dimensions_mm'][k]) for k in ('width_u', 'width_v'))
         if move > .1 or turn > .5 or size > .1:
             far.append(f'{i["interface_id"]} (posição {move:.2f} mm, normal {turn:.1f}°, seção {size:.2f} mm)')
-    out.append(f'- Medidas refeitas na malha: {len(doc["interfaces"])-len(far)} de {len(doc["interfaces"])} interfaces iguais ao contrato '
+    out.append(f'- Medidas refeitas na malha: {len(mine)-len(far)} de {len(mine)} interfaces iguais ao contrato '
                f'(0,1 mm e 0,5°): {check(not far, "contrato difere da malha: "+"; ".join(far))}.')
     out.append(f'- Situação: `{doc["status"]}`. Folgas de fabricação e tolerâncias de projeto seguem pendentes.')
 else:

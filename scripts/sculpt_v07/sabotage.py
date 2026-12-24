@@ -74,7 +74,7 @@ for case, (text, change, _) in CASES.items():
     jobs[case] = {'V07_IN': str(out/f'{case}.blend')}
 for case, text, name, field, key, step in (
         ('contrato_dimensao', 'largura do braço direito 1 mm maior só no contrato', 'right_arm', 'nominal_dimensions_mm', 'width_u', 1),
-        ('contrato_posicao', 'segmento da cauda 1 mm mais alto só no contrato', 'tail_segment', 'position_mm', 2, 1)):
+        ('contrato_posicao', 'cós do short 1 mm mais alto só no contrato', 'shorts_waist', 'position_mm', 2, 1)):
     doc = json.loads(CONTRACT.read_text(encoding='utf-8'))
     next(i for i in doc['interfaces'] if i['interface_id'] == name)[field][key] += step
     (out/f'{case}.json').write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')

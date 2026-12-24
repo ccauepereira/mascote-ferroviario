@@ -88,6 +88,15 @@ class InterfaceTest(unittest.TestCase):
     def test_other_geometry(self):
         self.assertIn('I_GEOMETRY', self.codes(lambda d, i: d.update(geometry_git_blob='a'*40)))
 
+    def test_revision_item_is_checked_against_its_own_geometry(self):
+        self.assertIn('I_ORIGIN', self.codes(lambda d, i: i['tail_segment'].update(source_geometry_blob=d['geometry_git_blob'])))
+
+    def test_unknown_revision_file(self):
+        self.assertIn('I_GEOMETRY', self.codes(lambda d, i: i['tail_segment'].update(source_geometry_file='blender/blockout/outra.blend')))
+
+    def test_tail_segment_on_the_right_side(self):
+        self.assertIn('I_SIDE', self.codes(lambda d, i: i['tail_segment'].update(position_mm=[20.0, -35, 45])))
+
     def test_invented_commit(self):
         self.assertIn('I_ORIGIN', self.codes(lambda d, i: d.update(geometry_source_commit='0'*40)))
 

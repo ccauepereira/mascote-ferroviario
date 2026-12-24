@@ -431,7 +431,23 @@
        "approved",
        "frozen"
       ]
+     },
+     "source_geometry_file": {
+      "type": "string",
+      "minLength": 1
+     },
+     "source_geometry_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
      }
+    },
+    "dependentRequired": {
+     "source_geometry_file": [
+      "source_geometry_commit"
+     ],
+     "source_geometry_commit": [
+      "source_geometry_file"
+     ]
     }
    },
    "minItems": 15,

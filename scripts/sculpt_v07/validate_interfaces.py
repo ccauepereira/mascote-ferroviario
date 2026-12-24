@@ -23,6 +23,8 @@ CONTRACT = 'engineering/interfaces/body_interfaces.json'
 SCHEMA = 'engineering/schemas/body_interfaces.schema.json'
 OBJECTS = 'engineering/measurements/v07_objects.csv'
 REGIONS = 'engineering/specifications/anatomy_regions.json'
+# Interface medida numa revisão posterior da geometria declara o próprio arquivo: aqui está a tabela de objetos dele.
+REVISIONS = {'blender/blockout/mascote_sculpt_v07_2.blend': 'engineering/measurements/v07_2_objects.csv'}
 REQUIRED = [f'{s}_{n}' for s in ('left', 'right') for n in ('ankle', 'sole', 'sock_top', 'arm', 'shorts_hem')]
 REQUIRED += ['tail_root', 'tail_segment', 'neck', 'shirt_hem', 'shorts_waist']
 dot = lambda a, b: sum(x*y for x, y in zip(a, b))
@@ -95,6 +97,19 @@ def check(root, contract=None):
             fail('I_ORIGIN', f'o commit {commit[:10]} não contém a geometria medida')
     if any(r['blend_blob'] != blob for r in boxes.values()):
         fail('I_GEOMETRY', f'{OBJECTS} foi medido em outra geometria')
+    revisions = {}
+    for item in items:
+        path = item.get('source_geometry_file')
+        if path is None or path in revisions:
+            continue
+        table = REVISIONS.get(path)
+        if table is None or not (root/path).is_file() or not (root/table).is_file():
+            fail('I_GEOMETRY', f'{item["interface_id"]}: geometria de revisão desconhecida {path!r}')
+            continue
+        with open(root/table, newline='', encoding='utf-8') as f:
+            revisions[path] = git_blob(root/path), {r['object']: r for r in csv.DictReader(f)}
+        if any(r['blend_blob'] != revisions[path][0] for r in revisions[path][1].values()):
+            fail('I_GEOMETRY', f'{table} foi medido em outra geometria')
 
     for item in items:
         name = item['interface_id']
@@ -112,7 +127,16 @@ def check(root, contract=None):
             fail('I_AXES', f'{name}: sistema de coordenadas desconhecido')
         x = item['position_mm'][0]
         side = name.split('_')[0]
-        if (side == 'right' and x <= 0) or (side == 'left' and x >= 0) or (side not in ('left', 'right') and abs(x) > .5):
+        own = revisions.get(item.get('source_geometry_file'))
+        source_blob, table = own or (blob, boxes)
+        if own and (root/'.git').exists():
+            seen = subprocess.run(['git', '-C', str(root), 'rev-parse', '--verify', '-q',
+                                   f'{item.get("source_geometry_commit")}:{item["source_geometry_file"]}'], capture_output=True, text=True)
+            if seen.stdout.strip() != source_blob:
+                fail('I_ORIGIN', f'{name}: o commit declarado não contém a geometria medida')
+        # O corte candidato da cauda saiu do plano médio para o lado esquerdo (UD-021).
+        central = side not in ('left', 'right') and not (name == 'tail_segment' and own and x < 0)
+        if (side == 'right' and x <= 0) or (side == 'left' and x >= 0) or (central and abs(x) > .5):
             fail('I_SIDE', f'{name}: lado anatômico trocado (X {x})')
         size, pts = item.get('nominal_dimensions_mm', {}), outline(item.get('cross_section', {}))
         if not size or not all(isinstance(s, (int, float)) and math.isfinite(s) and s > 0 for s in size.values()):
@@ -124,13 +148,13 @@ def check(root, contract=None):
                 if abs(value-size.get(key, math.inf)) > max(.3, .012*value):
                     fail('I_DIMENSION', f'{name}: {key} {size.get(key)} não bate com a seção ({value:.2f})')
         source = item.get('source_object')
-        if source not in boxes:
+        if source not in table:
             fail('I_OBJECT', f'{name}: objeto inexistente {source!r}')
         elif pts:
-            low, high = ([float(boxes[source][f'{m}_{a}']) for a in 'xyz'] for m in ('min', 'max'))
+            low, high = ([float(table[source][f'{m}_{a}']) for a in 'xyz'] for m in ('min', 'max'))
             if any(not (a-.2 <= c <= b+.2) for p in pts for a, c, b in zip(low, to_global(item, p), high)):
                 fail('I_POSITION', f'{name}: seção fora do objeto {source}')
-        if item.get('source_geometry_blob') != blob or not item.get('measurement_method') or not item.get('measurement_uncertainty_mm', 0) > 0:
+        if item.get('source_geometry_blob') != source_blob or not item.get('measurement_method') or not item.get('measurement_uncertainty_mm', 0) > 0:
             fail('I_ORIGIN', f'{name}: origem da medida incompleta')
         for region in [item.get('owner_region'), *item.get('dependent_components', [])]:
             if region not in regions:

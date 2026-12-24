@@ -172,6 +172,9 @@ if __name__ == '__main__':
         meshes = pickle.load(f)
     doc = contract(meshes, sys.argv[2])
     target = Path(sys.argv[3]) if len(sys.argv) > 3 else ROOT/CONTRACT
+    if target.is_file():                     # interface medida numa revisão posterior não é trocada pela da V7
+        later = {i['interface_id']: i for i in json.loads(target.read_text(encoding='utf-8'))['interfaces'] if 'source_geometry_file' in i}
+        doc['interfaces'] = [later.get(i['interface_id'], i) for i in doc['interfaces']]
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(doc, ensure_ascii=False, indent=1)+'\n', encoding='utf-8')
     if len(sys.argv) < 4:
