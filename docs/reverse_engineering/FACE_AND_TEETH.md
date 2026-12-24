@@ -20,7 +20,7 @@ Observado nas referências:
 | Volumes secundários | pálpebra superior e inferior, íris em relevo |
 | Transições | Aro contínuo com bochecha e supercílio. |
 | Superfície | Lisa; íris definida por relevo ou cor. |
-| Restrições | simetria bilateral; área visível de cada olho 6–7 mm de largura por 4–5 mm de altura (pedido do usuário) |
+| Restrições | simetria bilateral; área visível de cada olho 6–7 mm de largura por 4–5 mm de altura (pedido do usuário); V6 (detalhes R-EYE, P4 e P30): a pálpebra de cima cobre parte da íris na diagonal, então a abertura fica mais baixa que os 4–5 mm da V5 |
 | Estado na V2 | Globo recuado com pálpebra inferior discreta e área visível pequena. |
 | Critérios de aceitação | olhar intenso sem depender de cor; área visível comparável à REF-002 |
 | Evidência exigida | render frontal, perfil e três quartos com material neutro; relatório de validação dimensional; comparação com REF-002/003 aprovada pelo usuário |
@@ -58,7 +58,7 @@ Observado nas referências:
 | Volumes secundários | vinco superior, vale central |
 | Transições | Contínuo com testa e ponte nasal. |
 | Superfície | Planos suaves com um vinco legível. |
-| Restrições | não elevar a crista nem alargar a cabeça além dos limites; dentro do contorno frontal da cabeça, sem sair para os lados |
+| Restrições | não elevar a crista nem alargar a cabeça além dos limites; dentro do contorno frontal da cabeça, sem sair para os lados; V6 (R-BROW): de perfil, pelo menos 2 mm à frente do globo ocular; o supercílio X+ é um pouco mais baixo de propósito (P7, by_design) |
 | Estado na V2 | Arcos arredondados em forma de rolo, ponta externa bulbosa. |
 | Critérios de aceitação | inclinação em V e pontas angulosas visíveis de frente e três quartos |
 | Evidência exigida | render frontal, perfil e três quartos com material neutro; relatório de validação dimensional; comparação com REF-002/003 aprovada pelo usuário |
@@ -94,7 +94,7 @@ Observado nas referências:
 | Volumes secundários | lábios, dobras de comissura, queixo |
 | Transições | Ramo funde-se ao masseter e ao pescoço. |
 | Superfície | Dobras largas, imprimíveis; sem microvincos. |
-| Restrições | queixo em Z≈149 mm; frente da mandíbula (Z 148–156) 12–16 mm atrás da ponta do focinho (Y 20–24); alvo pedido pelo usuário, sobre leitura estimada na REF-003 |
+| Restrições | queixo em Z≈149 mm; frente da mandíbula (Z 148–156) 12–16 mm atrás da ponta do focinho (Y 20–24); alvo pedido pelo usuário, sobre leitura estimada na REF-003; V6: queixo, frente e recuo da mandíbula são medidos nos eixos da cabeça, antes da inclinação de 8° (P29) |
 | Estado na V2 | Sorriso em V com comissuras altas; mandíbula longa e fina de perfil; sem dobras. |
 | Critérios de aceitação | mandíbula espessa de perfil; comissuras com dobras; boca compatível com duas arcadas |
 | Evidência exigida | render frontal, perfil e três quartos com material neutro; relatório de validação dimensional; comparação com REF-002/003 aprovada pelo usuário |
@@ -133,7 +133,7 @@ Observado nas referências:
 | Volumes secundários | gengiva superior, gengiva inferior, língua |
 | Transições | Gengivas acompanham o contorno interno dos lábios. |
 | Superfície | Superfície simples; cor separa gengiva e interior. |
-| Restrições | manter parede mínima entre cavidade e exterior, a calibrar no G3 |
+| Restrições | manter parede mínima entre cavidade e exterior, a calibrar no G3; V6 (P6, by_design): o canto da boca do lado X+ é mais alto de propósito |
 | Estado na V2 | Recesso existe; sem gengivas e sem língua. |
 | Critérios de aceitação | gengivas com largura suficiente para ancorar a raiz dos dentes |
 | Evidência exigida | close da boca frontal e três quartos; seção ou render interno |
@@ -170,7 +170,7 @@ Observado nas referências:
 | Volumes secundários | par de dentes maiores |
 | Transições | Base de cada dente fundida à gengiva e, se preciso, aos vizinhos. |
 | Superfície | Faces lisas, pontas arredondadas para FDM. |
-| Restrições | proposta de modelagem: 16 superiores e 14 inferiores (não é contagem observada); largura aparente estimada: central ≈2,0 mm, cantos ≈0,8 mm; o mínimo de trabalho do risco é 0,9–1,0 mm; largura mínima de 0,9 mm medida a 1 mm da ponta, com a raiz dentro da gengiva; V5: a pedido do usuário, bases maiores e quase encostadas, par central de cima maior e dente da frente entre 1/4 e 1/3 da abertura da boca |
+| Restrições | proposta de modelagem: 16 superiores e 14 inferiores (não é contagem observada); largura aparente estimada: central ≈2,0 mm, cantos ≈0,8 mm; o mínimo de trabalho do risco é 0,9–1,0 mm; largura mínima de 0,9 mm medida a 1 mm da ponta, com a raiz dentro da gengiva; V5: a pedido do usuário, bases maiores e quase encostadas, par central de cima maior e dente da frente entre 1/4 e 1/3 da abertura da boca; V6 (R-TEETH): cerca de 14 superiores triangulares e 12 inferiores de ponta mais cheia, a pedido do usuário; substitui a proposta 16/14 |
 | Estado na V2 | Ausentes. |
 | Critérios de aceitação | duas arcadas visíveis de frente e nos perfis; nenhum dente abaixo da espessura calibrada |
 | Evidência exigida | closes frontal e laterais; medição de largura mínima; cupom impresso no G3/G4 |

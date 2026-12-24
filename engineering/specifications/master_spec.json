@@ -52,6 +52,26 @@
    "published": true,
    "available": true,
    "note": "inspection/blockout_v02/"
+  },
+  {
+   "id": "REF-006",
+   "role": "poros do focinho (apoio à P2)",
+   "width": 1592,
+   "height": 816,
+   "sha256": "43675c2298a89ce294482d6248138a467efb405c608529ca1d0b107b984e7988",
+   "published": false,
+   "available": true,
+   "note": "Wikimedia Commons, \"Lorenzini pores on snout of tiger shark.jpg\", CC BY-SA 3.0; cópia local em references/private/"
+  },
+  {
+   "id": "REF-007",
+   "role": "barriga branca e brânquias (apoio à P1 e à P3)",
+   "width": 1200,
+   "height": 835,
+   "sha256": "648aae16a0346b0cfdcb8298d58047aba25a0e9d873e18f70ed158355ef595e0",
+   "published": false,
+   "available": true,
+   "note": "Wikimedia Commons, \"White shark.jpg\", Terry Goss; a Commons informa CC BY 2.5, e não CC BY-SA 3.0 como no pedido; cópia local em references/private/"
   }
  ],
  "coordinate_systems": [
@@ -70,9 +90,11 @@
   "engineering/specifications/reference_priority.json",
   "engineering/specifications/modeling_constraints.json",
   "engineering/specifications/backlog_g2.json",
+  "engineering/specifications/face_details.json",
   "engineering/measurements/landmarks.csv",
   "engineering/measurements/landmarks_2d.csv",
   "engineering/measurements/reference_proportions.csv",
+  "engineering/measurements/expression_measures.csv",
   "engineering/measurements/v02_measurements.csv",
   "engineering/measurements/region_boxes_2d.csv",
   "engineering/measurements/v02_deviations.csv",

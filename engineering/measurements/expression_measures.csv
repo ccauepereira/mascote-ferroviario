@@ -1,0 +1,11 @@
+measure_id,region_id,name,ref_id,view,landmarks,reference_value,unit,tolerance,minimum,frame,source_type,method
+EXP-IRIS-COVER,HEAD-EYE,Íris coberta pela pálpebra de cima,REF-002,front,HEAD-EYE-003;HEAD-EYE-004;HEAD-EYE-005;HEAD-EYE-006,0.28,fração,0.10,,cabeça,reference_estimate,"corda da borda da pálpebra sobre o diâmetro da íris, na perpendicular à borda"
+EXP-BROW-LEAD,HEAD-BROW,"Supercílio à frente do olho, de perfil",REF-003,side_left,HEAD-BROW-101;HEAD-EYE-102,7.61,mm,3,2,cabeça,reference_estimate,distância horizontal entre a frente do supercílio e a frente do olho
+EXP-BROW-ANGLE,HEAD-BROW,Inclinação da borda do supercílio,REF-002,front,HEAD-EYE-005;HEAD-EYE-006,40.48,°,10,,cabeça,reference_estimate,"reta da borda de baixo do supercílio sobre o olho, contra a horizontal"
+EXP-CORNER-EYE,HEAD-MOUTH,Canto da boca abaixo do centro da íris,REF-002,front,HEAD-EYE-003;HEAD-MOUTH-003,6.14,mm,1.5,,cabeça,reference_estimate,diferença vertical
+EXP-CORNER-SNOUT,HEAD-MOUTH,Canto da boca abaixo do centro da ponta do focinho,REF-002,front,HEAD-SNOUT-002;HEAD-MOUTH-003,0.66,mm,1.5,,cabeça,reference_estimate,diferença vertical
+EXP-SNOUT-FACE,HEAD-SNOUT,Largura do focinho ÷ largura do rosto,REF-002,front,HEAD-SNOUT-003;HEAD-SNOUT-004;HEAD-CHEEK-001;HEAD-CHEEK-002,0.39,razão,0.06,,cabeça,reference_estimate,asas do focinho sobre largura máxima da cabeça
+EXP-MOUTH-OPEN,HEAD-MOUTH,"Abertura da boca, altura ÷ largura",REF-002,front,HEAD-MOUTH-004;HEAD-MOUTH-005;HEAD-MOUTH-003;HEAD-MOUTH-006,0.35,razão,0.06,,cabeça,reference_estimate,vão entre os lábios no meio sobre a distância entre os cantos
+EXP-TOOTH-GAP,HEAD-TEETH,Espaço entre dentes ÷ largura do dente,REF-002,front,HEAD-TEETH-001;HEAD-TEETH-002;HEAD-TEETH-003,0.09,razão,0.10,,cabeça,reference_estimate,"dentes centrais de cima, junto à gengiva"
+EXP-JAW-NECK,NECK,"Ângulo entre a mandíbula, por baixo, e o pescoço",REF-003,side_left,HEAD-CHIN-101;NECK-102;NECK-103,98.12,°,25,,pose final,reference_estimate,ângulo no ponto mais fundo da curva sob o queixo
+EXP-NECK-SIDE,NECK,Pescoço visível de cada lado da mandíbula,REF-002,front,NECK-001;HEAD-JAW-001,4.89,mm,2,,pose final,reference_estimate,"distância horizontal entre o contorno do pescoço e o da mandíbula, de frente"

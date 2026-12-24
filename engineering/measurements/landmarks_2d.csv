@@ -75,3 +75,22 @@ LEG-CALF-101,LEG-CALF,REF-003,side_left,843,610,1600,800,reference_estimate,leit
 ARM-TRICEPS-201,ARM-UPPER,REF-003,back,152,343,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Tríceps no lado esquerdo da imagem
 LEG-CALF-201,LEG-CALF,REF-003,back,213,590,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Panturrilha no lado esquerdo da imagem
 HEAD-JAW-101,HEAD-JAW,REF-003,side_left,674,208,1600,800,reference_estimate,leitura manual em recorte ampliado; erro estimado ±4 px,medium,Frente do lábio inferior
+HEAD-EYE-003,HEAD-EYE,REF-002,front,434.0,188.0,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,Centro da íris direita anatômica
+HEAD-EYE-004,HEAD-EYE,REF-002,front,434.0,201.0,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,Borda de baixo da íris direita anatômica
+HEAD-EYE-005,HEAD-BROW,REF-002,front,419.7,168.3,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,Borda de baixo do supercílio sobre o canto de fora do olho
+HEAD-EYE-006,HEAD-BROW,REF-002,front,446.3,191.0,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,Borda de baixo do supercílio sobre o canto de dentro do olho
+HEAD-SNOUT-003,HEAD-SNOUT,REF-002,front,453.7,238.3,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,"Asa do focinho, lado direito anatômico"
+HEAD-SNOUT-004,HEAD-SNOUT,REF-002,front,568.7,238.3,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,"Asa do focinho, lado esquerdo anatômico"
+HEAD-MOUTH-003,HEAD-MOUTH,REF-002,front,393.7,237.3,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,Ápice da comissura direita anatômica
+HEAD-MOUTH-006,HEAD-MOUTH,REF-002,front,628.7,237.3,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,Ápice da comissura esquerda anatômica
+HEAD-MOUTH-004,HEAD-MOUTH,REF-002,front,510.0,306.7,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,Borda do lábio de cima no meio
+HEAD-MOUTH-005,HEAD-MOUTH,REF-002,front,510.0,388.3,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,Borda do lábio de baixo no meio
+HEAD-TEETH-001,HEAD-TEETH,REF-002,front,490.7,311.7,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,"Dente central de cima, lado de fora da base"
+HEAD-TEETH-002,HEAD-TEETH,REF-002,front,507.7,311.7,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,"Dente central de cima, lado de dentro da base"
+HEAD-TEETH-003,HEAD-TEETH,REF-002,front,509.3,311.7,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,"Dente central vizinho, lado de dentro da base"
+NECK-001,NECK,REF-002,front,346.0,320.0,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,Contorno do pescoço na altura da mandíbula
+HEAD-JAW-001,HEAD-JAW,REF-002,front,385.3,320.0,1024,1536,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,Contorno da mandíbula na mesma altura
+HEAD-BROW-101,HEAD-BROW,REF-003,side_left,658.8,100.0,1600,800,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,Frente do supercílio
+HEAD-EYE-102,HEAD-EYE,REF-003,side_left,690.0,103.8,1600,800,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,Frente do olho visível
+NECK-102,NECK,REF-003,side_left,732.5,211.2,1600,800,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,Ponto mais fundo da curva sob o queixo
+NECK-103,NECK,REF-003,side_left,737.0,219.2,1600,800,reference_estimate,leitura manual em recorte ampliado com grade; erro estimado ±2 px,medium,Frente do pescoço na borda da gola

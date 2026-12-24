@@ -18,6 +18,7 @@ from validate_kit import validate  # noqa: E402
 
 REGIONS = 'engineering/specifications/anatomy_regions.json'
 DEPS = 'engineering/specifications/region_dependencies.json'
+DETAILS = 'engineering/specifications/face_details.json'
 MEASURES = 'engineering/measurements/v02_measurements.csv'
 
 
@@ -66,6 +67,18 @@ class KitTest(unittest.TestCase):
     def test_unknown_requirement(self):
         self.edit_json(REGIONS, lambda d: d['regions'][0].update(requirements=['RA-099']))
         self.assertIn('E_REQUIREMENT', self.codes())
+
+    def test_missing_approved_detail(self):
+        self.edit_json(DETAILS, lambda d: next(i for i in d['details'] if i['id'] == 'P13').update(id='P31'))
+        self.assertIn('E_DETAIL', self.codes())
+
+    def test_detail_below_print_limit(self):
+        self.edit_json(DETAILS, lambda d: d['details'][0].update(target_depth_mm=.3))
+        self.assertIn('E_DETAIL', self.codes())
+
+    def test_changed_detail_needs_regenerated_doc(self):
+        self.edit_json(DETAILS, lambda d: d['details'][0].update(intensity=.5))
+        self.assertIn('E_DERIVED', self.codes())
 
     def test_circular_dependency(self):
         self.edit_json(DEPS, lambda d: d['dependencies'].append(

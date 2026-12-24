@@ -16,17 +16,19 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_docs  # noqa: E402
+import derive_expression  # noqa: E402
 import derive_proportions  # noqa: E402
 
 E = 'engineering/'
-SCHEMAS = ['master_spec', 'anatomy_regions', 'reference_priority']
+SCHEMAS = ['master_spec', 'anatomy_regions', 'reference_priority', 'face_details']
 JSONS = ['master_spec', 'anatomy_regions', 'reference_priority', 'region_dependencies',
-         'modeling_constraints', 'backlog_g2', 'schema_version']
+         'modeling_constraints', 'backlog_g2', 'face_details', 'schema_version']
 HEADERS = {
     'measurements/landmarks.csv': 'landmark_id,region_id,coordinate_system,x,y,z,unit,source_type,source_ref,source_commit,method,confidence,evidence',
     'measurements/landmarks_2d.csv': 'landmark_id,region_id,ref_id,view,x_px,y_px,image_width,image_height,source_type,method,confidence,description',
     'measurements/region_boxes_2d.csv': 'region_id,ref_id,view,x0_px,y0_px,x1_px,y1_px,source_type',
     'measurements/reference_proportions.csv': ','.join(derive_proportions.P_HEADER),
+    'measurements/expression_measures.csv': ','.join(derive_expression.HEADER),
     'measurements/v02_measurements.csv': 'metric_id,region_id,value,unit,source_type,method,source_commit,blend_blob,tool_version',
     'measurements/v02_deviations.csv': ','.join(derive_proportions.D_HEADER),
     'quality/v02_findings.csv': 'finding_id,region_id,severity,desired,current,difference,requirement_ids,ref_ids,metric_ids,evidence,recommended_action,backlog_task,status',
@@ -246,6 +248,22 @@ def validate(root):
             if name not in landmark_2d:
                 fail('E_REF_ID', f'proporção usa marco inexistente {name}')
 
+    details = docs['face_details']['details']
+    detail_ids = unique([d['id'] for d in details], 'detalhe do rosto')
+    regions_exist([d['region_id'] for d in details], 'face_details')
+    regions_exist([m['region_id'] for m in tables['expression_measures']], 'expression_measures')
+    for missing in sorted({f'P{i}' for i in range(1, 31)}-detail_ids):
+        fail('E_DETAIL', f'face_details não traz a proposta aprovada {missing}')
+    if docs['face_details']['task_id'] not in task_ids:
+        fail('E_BACKLOG', f'face_details cita tarefa inexistente {docs["face_details"]["task_id"]}')
+    minimum = docs['face_details']['print_limits']
+    for d in details:
+        if d['layer'] != d['id'][0]:
+            fail('E_DETAIL', f'{d["id"]}: camada {d["layer"]}')
+        for key, low in (('target_depth_mm', minimum['relief_mm']), ('target_width_mm', minimum['width_mm'])):
+            if d[key] is not None and d[key] < low:
+                fail('E_DETAIL', f'{d["id"]}: {key} abaixo do mínimo de impressão')
+
     protected = docs['modeling_constraints']['protected_files']
     for item in protected+[{'path': geometry['path'], 'git_blob': geometry['git_blob']}]:
         path = root/item['path']
@@ -274,7 +292,8 @@ def validate(root):
             fail('E_RESTRICTED_IMAGE', f'imagem não autorizada no repositório: {relative}')
 
     if not errors:
-        for name, content in {**derive_proportions.outputs(root), **build_docs.outputs(root)}.items():
+        for name, content in {**derive_proportions.outputs(root), **derive_expression.outputs(root),
+                              **build_docs.outputs(root)}.items():
             target = root/name
             if not target.is_file() or target.read_text(encoding='utf-8') != content:
                 fail('E_DERIVED', f'{name} desatualizado: rode os geradores')

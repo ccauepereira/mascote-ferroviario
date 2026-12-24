@@ -92,7 +92,7 @@ Observado nas referências:
 | Volumes secundários | bordo de fuga côncavo, filete de base |
 | Transições | Filete largo na união com o crânio. |
 | Superfície | Lisa, bordos arredondados. |
-| Restrições | topo em Z=200 mm, altura total inalterada |
+| Restrições | topo em Z=200 mm, altura total inalterada; V6: altura reduzida para manter o topo em Z=200 com a cabeça inclinada; pelo menos 2,6 mm a 1 mm da borda |
 | Estado na V2 | Lâmina estreita e pequena na parte de trás do crânio. |
 | Critérios de aceitação | silhueta lateral com a nadadeira grande da REF-003; espessura mínima calibrável |
 | Evidência exigida | render frontal, perfil e três quartos com material neutro; relatório de validação dimensional; comparação com REF-002/003 aprovada pelo usuário |
@@ -128,7 +128,7 @@ Observado nas referências:
 | Volumes secundários | três dobras branquiais |
 | Transições | Sem colar solto; gola assenta sobre o pescoço. |
 | Superfície | Sulcos largos e rasos. |
-| Restrições | não alterar a largura da gola sem revisar a camisa |
+| Restrições | não alterar a largura da gola sem revisar a camisa; V6 (R-NECK): curva para dentro sob o queixo e pescoço visível dos lados da mandíbula, de frente |
 | Estado na V2 | Volume liso, sem dobras. |
 | Critérios de aceitação | dobras legíveis nas laterais e três quartos |
 | Evidência exigida | render frontal, perfil e três quartos com material neutro; relatório de validação dimensional; comparação com REF-002/003 aprovada pelo usuário |

@@ -35,6 +35,13 @@ CLOSES = {
     '14_boca_tres_quartos': ((-190, 230, 192), (-2, 14, 162), 40),
     '15_cabeca_costas': ((0, -300, 180), (0, -5, 173), 62),
     '16_cabeca_lateral_direita': ((300, 5, 173), (0, 5, 173), 74),
+    '17_olhos': ((0, 300, 190), (0, 15, 179), 34),
+    '18_olho_tres_quartos': ((-210, 215, 195), (-9, 14, 178), 27),
+    '19_focinho': ((-150, 250, 125), (0, 25, 170), 34),
+    '20_pescoco_perfil': ((-300, 30, 160), (0, 0, 160), 46),
+    '21_pescoco_tres_quartos': ((-230, 190, 150), (-4, 4, 158), 48),
+    '22_nadadeira': ((-300, 0, 215), (0, -12, 188), 40),
+    '23_cabeca_tres_quartos_direita': ((190, 230, 205), (0, 6, 172), 66),
 }
 views = [(o.name, o, (640, 720)) for o in sorted(scene.objects, key=lambda o: o.name)
          if o.type == 'CAMERA']

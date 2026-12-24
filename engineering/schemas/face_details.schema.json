@@ -1,0 +1,436 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "unit",
+  "task_id",
+  "approved_by",
+  "coordinate_system",
+  "rule",
+  "print_limits",
+  "details"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "unit": {
+   "const": "mm"
+  },
+  "task_id": {
+   "type": "string",
+   "pattern": "^G2-\\d{2}$"
+  },
+  "approved_by": {
+   "type": "string",
+   "minLength": 1
+  },
+  "coordinate_system": {
+   "type": "string",
+   "minLength": 1
+  },
+  "rule": {
+   "type": "string",
+   "minLength": 1
+  },
+  "print_limits": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "relief_mm",
+    "width_mm",
+    "tooth_width_mm",
+    "pore_diameter_mm",
+    "fin_thickness_mm"
+   ],
+   "properties": {
+    "relief_mm": {
+     "type": "number"
+    },
+    "width_mm": {
+     "type": "number"
+    },
+    "tooth_width_mm": {
+     "type": "number"
+    },
+    "pore_diameter_mm": {
+     "type": "number"
+    },
+    "fin_thickness_mm": {
+     "type": "number"
+    }
+   }
+  },
+  "details": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "region_id",
+     "layer",
+     "tier",
+     "phase",
+     "description",
+     "source",
+     "parameter",
+     "enabled",
+     "intensity",
+     "target_depth_mm",
+     "target_width_mm",
+     "verification",
+     "by_design_asymmetry",
+     "parameters",
+     "operations"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^(R-[A-Z]+|P[1-9]\\d?)$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "region_id": {
+      "type": "string",
+      "pattern": "^[A-Z]+(-[A-Z]+)*$"
+     },
+     "layer": {
+      "enum": [
+       "R",
+       "P"
+      ]
+     },
+     "tier": {
+      "enum": [
+       "primary",
+       "secondary",
+       "tertiary",
+       "color"
+      ]
+     },
+     "phase": {
+      "enum": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1
+     },
+     "parameter": {
+      "type": "string",
+      "minLength": 1
+     },
+     "enabled": {
+      "type": "boolean"
+     },
+     "intensity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "target_depth_mm": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "target_width_mm": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "verification": {
+      "type": "string",
+      "minLength": 1
+     },
+     "by_design_asymmetry": {
+      "type": "boolean"
+     },
+     "parameters": {
+      "type": "object"
+     },
+     "operations": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "op",
+          "shape",
+          "points",
+          "k",
+          "space"
+         ],
+         "properties": {
+          "op": {
+           "enum": [
+            "add",
+            "cut"
+           ]
+          },
+          "shape": {
+           "const": "chain"
+          },
+          "points": {
+           "type": "array",
+           "items": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+           },
+           "minItems": 2
+          },
+          "k": {
+           "type": "number"
+          },
+          "space": {
+           "enum": [
+            "head",
+            "neck"
+           ]
+          },
+          "stage": {
+           "enum": [
+            "mass",
+            "face"
+           ]
+          },
+          "phase": {
+           "enum": [
+            "A",
+            "B",
+            "C"
+           ]
+          }
+         }
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "op",
+          "shape",
+          "center",
+          "radii",
+          "k",
+          "space"
+         ],
+         "properties": {
+          "op": {
+           "enum": [
+            "add",
+            "cut"
+           ]
+          },
+          "shape": {
+           "const": "ellipsoid"
+          },
+          "center": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          },
+          "radii": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          },
+          "k": {
+           "type": "number"
+          },
+          "space": {
+           "enum": [
+            "head",
+            "neck"
+           ]
+          },
+          "rotation": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          },
+          "stage": {
+           "enum": [
+            "mass",
+            "face"
+           ]
+          },
+          "phase": {
+           "enum": [
+            "A",
+            "B",
+            "C"
+           ]
+          }
+         }
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "op",
+          "view",
+          "path",
+          "depth",
+          "width",
+          "fade",
+          "shoulder"
+         ],
+         "properties": {
+          "op": {
+           "enum": [
+            "groove",
+            "ridge"
+           ]
+          },
+          "view": {
+           "enum": [
+            "front",
+            "side",
+            "top",
+            "below",
+            "back"
+           ]
+          },
+          "path": {
+           "type": "array",
+           "items": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+           },
+           "minItems": 2
+          },
+          "depth": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "width": {
+           "type": "number",
+           "minimum": 0.8
+          },
+          "fade": {
+           "type": "number"
+          },
+          "shoulder": {
+           "type": "number"
+          },
+          "space": {
+           "enum": [
+            "head",
+            "neck"
+           ]
+          },
+          "phase": {
+           "enum": [
+            "A",
+            "B",
+            "C"
+           ]
+          }
+         }
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "op",
+          "view",
+          "points",
+          "depth",
+          "radius"
+         ],
+         "properties": {
+          "op": {
+           "const": "dots"
+          },
+          "view": {
+           "enum": [
+            "front",
+            "side",
+            "top",
+            "below",
+            "back"
+           ]
+          },
+          "points": {
+           "type": "array",
+           "items": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+           },
+           "minItems": 1
+          },
+          "depth": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "radius": {
+           "type": "number",
+           "minimum": 0.4
+          },
+          "soft": {
+           "type": "boolean"
+          },
+          "space": {
+           "enum": [
+            "head",
+            "neck"
+           ]
+          },
+          "phase": {
+           "enum": [
+            "A",
+            "B",
+            "C"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   "minItems": 36
+  }
+ }
+}

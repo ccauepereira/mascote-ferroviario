@@ -147,7 +147,8 @@
    ],
    "geometric_constraints": [
     "simetria bilateral",
-    "área visível de cada olho 6–7 mm de largura por 4–5 mm de altura (pedido do usuário)"
+    "área visível de cada olho 6–7 mm de largura por 4–5 mm de altura (pedido do usuário)",
+    "V6 (detalhes R-EYE, P4 e P30): a pálpebra de cima cobre parte da íris na diagonal, então a abertura fica mais baixa que os 4–5 mm da V5"
    ],
    "v02_state": "Globo recuado com pálpebra inferior discreta e área visível pequena.",
    "acceptance": [
@@ -197,7 +198,8 @@
    ],
    "geometric_constraints": [
     "não elevar a crista nem alargar a cabeça além dos limites",
-    "dentro do contorno frontal da cabeça, sem sair para os lados"
+    "dentro do contorno frontal da cabeça, sem sair para os lados",
+    "V6 (R-BROW): de perfil, pelo menos 2 mm à frente do globo ocular; o supercílio X+ é um pouco mais baixo de propósito (P7, by_design)"
    ],
    "v02_state": "Arcos arredondados em forma de rolo, ponta externa bulbosa.",
    "acceptance": [
@@ -251,7 +253,8 @@
    ],
    "geometric_constraints": [
     "queixo em Z≈149 mm",
-    "frente da mandíbula (Z 148–156) 12–16 mm atrás da ponta do focinho (Y 20–24); alvo pedido pelo usuário, sobre leitura estimada na REF-003"
+    "frente da mandíbula (Z 148–156) 12–16 mm atrás da ponta do focinho (Y 20–24); alvo pedido pelo usuário, sobre leitura estimada na REF-003",
+    "V6: queixo, frente e recuo da mandíbula são medidos nos eixos da cabeça, antes da inclinação de 8° (P29)"
    ],
    "v02_state": "Sorriso em V com comissuras altas; mandíbula longa e fina de perfil; sem dobras.",
    "acceptance": [
@@ -305,7 +308,8 @@
     "M-MOUTH-WIDTH"
    ],
    "geometric_constraints": [
-    "manter parede mínima entre cavidade e exterior, a calibrar no G3"
+    "manter parede mínima entre cavidade e exterior, a calibrar no G3",
+    "V6 (P6, by_design): o canto da boca do lado X+ é mais alto de propósito"
    ],
    "v02_state": "Recesso existe; sem gengivas e sem língua.",
    "acceptance": [
@@ -357,7 +361,8 @@
     "proposta de modelagem: 16 superiores e 14 inferiores (não é contagem observada)",
     "largura aparente estimada: central ≈2,0 mm, cantos ≈0,8 mm; o mínimo de trabalho do risco é 0,9–1,0 mm",
     "largura mínima de 0,9 mm medida a 1 mm da ponta, com a raiz dentro da gengiva",
-    "V5: a pedido do usuário, bases maiores e quase encostadas, par central de cima maior e dente da frente entre 1/4 e 1/3 da abertura da boca"
+    "V5: a pedido do usuário, bases maiores e quase encostadas, par central de cima maior e dente da frente entre 1/4 e 1/3 da abertura da boca",
+    "V6 (R-TEETH): cerca de 14 superiores triangulares e 12 inferiores de ponta mais cheia, a pedido do usuário; substitui a proposta 16/14"
    ],
    "v02_state": "Ausentes.",
    "acceptance": [
@@ -406,7 +411,8 @@
     "M-FIN-ABOVE-SKULL"
    ],
    "geometric_constraints": [
-    "topo em Z=200 mm, altura total inalterada"
+    "topo em Z=200 mm, altura total inalterada",
+    "V6: altura reduzida para manter o topo em Z=200 com a cabeça inclinada; pelo menos 2,6 mm a 1 mm da borda"
    ],
    "v02_state": "Lâmina estreita e pequena na parte de trás do crânio.",
    "acceptance": [
@@ -455,7 +461,8 @@
     "M-HEAD-DEPTH"
    ],
    "geometric_constraints": [
-    "não alterar a largura da gola sem revisar a camisa"
+    "não alterar a largura da gola sem revisar a camisa",
+    "V6 (R-NECK): curva para dentro sob o queixo e pescoço visível dos lados da mandíbula, de frente"
    ],
    "v02_state": "Volume liso, sem dobras.",
    "acceptance": [

@@ -185,6 +185,24 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Concluída quando | itens 1 a 8 do pedido aprovados visualmente pelo usuário; F-005, F-007 e F-008 resolvidos |
 | Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido |
 
+## G2-12 — Expressão e detalhes do rosto e do pescoço (o pedido do usuário a chama de G2-11)
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | HEAD-CRANIUM, HEAD-SNOUT, HEAD-EYE, HEAD-BROW, HEAD-JAW, HEAD-MOUTH, HEAD-TEETH, HEAD-FIN, NECK |
+| Objetos Blender | Cabeça • focinho e mandíbula, Camisa • caixa torácica, Dentes inferiores, Dentes superiores, Gengiva inferior, Gengiva superior, Língua, Olho D, Olho E |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-001, RA-002, RA-003, RA-004, RA-005, RA-006, RA-007 |
+| Referências | REF-002, REF-003, REF-004 |
+| Entradas | blender/blockout/mascote_sculpt_v05.blend, engineering/specifications/face_details.json, engineering/measurements/expression_measures.csv |
+| Dependências | G2-11 |
+| Objetivo geométrico | Dar expressão à V5: olhar fundo sob a marquise dos supercílios, sorriso com dobras, curva sob o queixo, pescoço visível, cabeça 8° para baixo e as 30 propostas aprovadas, por camadas lidas de face_details.json. |
+| Testes | corpo idêntico ao da V5; topologia: malhas fechadas, sem túneis; medidas de expressão dentro da tolerância; relevo e largura mínimos de cada detalhe; contorno contra a V5 inclinada |
+| Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
+| Concluída quando | usuário aprova a expressão e os detalhes; F-007 e F-008 resolvidos |
+| Parar se | inclinação de 8° fora dos limites; detalhe que só lê bem abaixo do mínimo de impressão; soma dos detalhes poluindo o rosto; alteração em arquivo protegido |
+
 ## G2-10 — Integração anatômica
 
 | Campo | Conteúdo |
@@ -196,7 +214,7 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Requisitos | RNF-001, RNF-013 |
 | Referências | REF-001, REF-002, REF-003, REF-004 |
 | Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
-| Dependências | G2-01, G2-03, G2-11, G2-04, G2-05, G2-06, G2-07, G2-08, G2-09 |
+| Dependências | G2-01, G2-03, G2-11, G2-12, G2-04, G2-05, G2-06, G2-07, G2-08, G2-09 |
 | Objetivo geométrico | Unificar transições, comparar as vistas e preparar a aprovação do G2. |
 | Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis; comparação de vistas e closes |
 | Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
