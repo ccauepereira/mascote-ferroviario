@@ -1,0 +1,981 @@
+{
+  "schema_version": "1.0.0",
+  "status": "Planejamento estruturado; nenhuma execução G3/G4 iniciada pela GPT-SYNC-01 ou DOC-01",
+  "source": "docs/roadmap/ROADMAP.md (ZIP autorizado em 24/12/2026)",
+  "tasks": [
+    {
+      "task_id": "G3-01",
+      "title": "Mapa de cores × peças × máquinas e estimativa de custo",
+      "agent": "GPT Work (Claude Code revisor)",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RM-005",
+        "RM-010",
+        "RM-012",
+        "RM-013"
+      ],
+      "input_files": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/multipart_plan.md",
+        "docs/requirements/manufacturing.md"
+      ],
+      "editable_files": [],
+      "protected_files": [
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "dependencies": [],
+      "expected_outputs": [
+        "contrato específico da tarefa",
+        "artefatos, medições e evidências conforme o ROADMAP"
+      ],
+      "required_tests": [
+        "verificação de requisitos e decisões vigentes",
+        "rastreabilidade das evidências",
+        "verificação técnica proporcional ao escopo"
+      ],
+      "required_evidence": [
+        "registro de teste e ambiente",
+        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+      ],
+      "quality_gate": "G3",
+      "stop_conditions": [
+        "alteração indevida de V1–V6",
+        "decisão humana bloqueadora",
+        "ausência de medição essencial para afirmar aprovação"
+      ],
+      "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
+      "objective": "Mapear filamentos por peça/máquina, suportes, purga, trocas, tempo e custo por unidade; alternativas C-MOUTH-001 e zona branca.",
+      "completion_criteria": [
+        "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "can_start_now": true,
+      "status": "planned",
+      "notes": "Planejamento e tarefas independentes do G2 podem iniciar; fabricação física apenas na tarefa autorizada."
+    },
+    {
+      "task_id": "G3-02",
+      "title": "Base em formato de escudo",
+      "agent": "GPT Work (Claude Code revisor)",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RM-001",
+        "RM-006",
+        "RM-009",
+        "RM-011",
+        "RM-012"
+      ],
+      "input_files": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/multipart_plan.md",
+        "docs/requirements/manufacturing.md"
+      ],
+      "editable_files": [],
+      "protected_files": [
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "dependencies": [],
+      "expected_outputs": [
+        "contrato específico da tarefa",
+        "artefatos, medições e evidências conforme o ROADMAP"
+      ],
+      "required_tests": [
+        "verificação de requisitos e decisões vigentes",
+        "rastreabilidade das evidências",
+        "verificação técnica proporcional ao escopo"
+      ],
+      "required_evidence": [
+        "registro de teste e ambiente",
+        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+      ],
+      "quality_gate": "G3",
+      "stop_conditions": [
+        "alteração indevida de V1–V6",
+        "decisão humana bloqueadora",
+        "ausência de medição essencial para afirmar aprovação"
+      ],
+      "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
+      "objective": "Contorno escudo exato sem estrela e texto lateral, FAC de frente, ponta para trás e topo decorado; duas chuteiras de sola lisa coladas; margem estabilidade alvo 8 mm.",
+      "completion_criteria": [
+        "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "can_start_now": true,
+      "status": "planned",
+      "notes": "Planejamento e tarefas independentes do G2 podem iniciar; fabricação física apenas na tarefa autorizada."
+    },
+    {
+      "task_id": "G3-03",
+      "title": "Plaquinhas de escudo (peito, short e topo da base)",
+      "agent": "GPT Work (Claude Code revisor)",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RM-003",
+        "RM-005",
+        "RM-006",
+        "RM-009",
+        "RM-010"
+      ],
+      "input_files": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/multipart_plan.md",
+        "docs/requirements/manufacturing.md"
+      ],
+      "editable_files": [],
+      "protected_files": [
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "dependencies": [],
+      "expected_outputs": [
+        "contrato específico da tarefa",
+        "artefatos, medições e evidências conforme o ROADMAP"
+      ],
+      "required_tests": [
+        "verificação de requisitos e decisões vigentes",
+        "rastreabilidade das evidências",
+        "verificação técnica proporcional ao escopo"
+      ],
+      "required_evidence": [
+        "registro de teste e ambiente",
+        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+      ],
+      "quality_gate": "G3",
+      "stop_conditions": [
+        "alteração indevida de V1–V6",
+        "decisão humana bloqueadora",
+        "ausência de medição essencial para afirmar aprovação"
+      ],
+      "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
+      "objective": "Plaquinhas planas multicoloridas deitadas, rebaixos e legibilidade verificáveis; escudo do peito e short com estrela, topo da base sem estrela.",
+      "completion_criteria": [
+        "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "can_start_now": true,
+      "status": "planned",
+      "notes": "Planejamento e tarefas independentes do G2 podem iniciar; fabricação física apenas na tarefa autorizada."
+    },
+    {
+      "task_id": "G3-04",
+      "title": "Linhas de corte",
+      "agent": "GPT Work (Claude Code revisor)",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RM-003",
+        "RM-004",
+        "RM-005",
+        "RM-006"
+      ],
+      "input_files": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/multipart_plan.md",
+        "docs/requirements/manufacturing.md"
+      ],
+      "editable_files": [],
+      "protected_files": [
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "dependencies": [
+        "G2-10"
+      ],
+      "expected_outputs": [
+        "contrato específico da tarefa",
+        "artefatos, medições e evidências conforme o ROADMAP"
+      ],
+      "required_tests": [
+        "verificação de requisitos e decisões vigentes",
+        "rastreabilidade das evidências",
+        "verificação técnica proporcional ao escopo"
+      ],
+      "required_evidence": [
+        "registro de teste e ambiente",
+        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+      ],
+      "quality_gate": "G3",
+      "stop_conditions": [
+        "alteração indevida de V1–V6",
+        "decisão humana bloqueadora",
+        "ausência de medição essencial para afirmar aprovação"
+      ],
+      "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
+      "objective": "Comparar baseline de 8 peças com cortes naturais em gola, mangas, camisa/cós, meião e entrada da chuteira; custo, suporte e juntas.",
+      "completion_criteria": [
+        "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "can_start_now": false,
+      "status": "planned",
+      "notes": "Bloqueada até dependências atendidas."
+    },
+    {
+      "task_id": "G3-06a",
+      "title": "Cupons de calibração de conectores",
+      "agent": "GPT Work (Claude Code revisor)",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RM-003",
+        "RM-007",
+        "RM-008",
+        "RM-009",
+        "RM-012"
+      ],
+      "input_files": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/multipart_plan.md",
+        "docs/requirements/manufacturing.md"
+      ],
+      "editable_files": [],
+      "protected_files": [
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "dependencies": [],
+      "expected_outputs": [
+        "contrato específico da tarefa",
+        "artefatos, medições e evidências conforme o ROADMAP"
+      ],
+      "required_tests": [
+        "verificação de requisitos e decisões vigentes",
+        "rastreabilidade das evidências",
+        "verificação técnica proporcional ao escopo"
+      ],
+      "required_evidence": [
+        "registro de teste e ambiente",
+        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+      ],
+      "quality_gate": "G3",
+      "stop_conditions": [
+        "alteração indevida de V1–V6",
+        "decisão humana bloqueadora",
+        "ausência de medição essencial para afirmar aprovação"
+      ],
+      "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
+      "objective": "Pinos/furos/chavetas e macho–fêmea nas três impressoras, vários diâmetros e folgas; registrar machine, PLA, orientação e resultado.",
+      "completion_criteria": [
+        "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "can_start_now": true,
+      "status": "planned",
+      "notes": "Planejamento e tarefas independentes do G2 podem iniciar; fabricação física apenas na tarefa autorizada."
+    },
+    {
+      "task_id": "G3-06b",
+      "title": "Catálogo de juntas",
+      "agent": "GPT Work (Claude Code revisor)",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RM-006",
+        "RM-007",
+        "RM-009"
+      ],
+      "input_files": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/multipart_plan.md",
+        "docs/requirements/manufacturing.md"
+      ],
+      "editable_files": [],
+      "protected_files": [
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "dependencies": [
+        "G3-04"
+      ],
+      "expected_outputs": [
+        "contrato específico da tarefa",
+        "artefatos, medições e evidências conforme o ROADMAP"
+      ],
+      "required_tests": [
+        "verificação de requisitos e decisões vigentes",
+        "rastreabilidade das evidências",
+        "verificação técnica proporcional ao escopo"
+      ],
+      "required_evidence": [
+        "registro de teste e ambiente",
+        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+      ],
+      "quality_gate": "G3",
+      "stop_conditions": [
+        "alteração indevida de V1–V6",
+        "decisão humana bloqueadora",
+        "ausência de medição essencial para afirmar aprovação"
+      ],
+      "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
+      "objective": "Juntas cabeça/corpo, braços, pernas, cauda, chuteiras/base e plaquinhas; anti-rotação, superfícies e alívio de cola.",
+      "completion_criteria": [
+        "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "can_start_now": false,
+      "status": "planned",
+      "notes": "Bloqueada até dependências atendidas."
+    },
+    {
+      "task_id": "G3-06c",
+      "title": "Conectores parametrizados",
+      "agent": "GPT Work (Claude Code revisor)",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RM-003",
+        "RM-007",
+        "RM-008"
+      ],
+      "input_files": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/multipart_plan.md",
+        "docs/requirements/manufacturing.md"
+      ],
+      "editable_files": [],
+      "protected_files": [
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "dependencies": [
+        "G3-06a",
+        "G3-06b"
+      ],
+      "expected_outputs": [
+        "contrato específico da tarefa",
+        "artefatos, medições e evidências conforme o ROADMAP"
+      ],
+      "required_tests": [
+        "verificação de requisitos e decisões vigentes",
+        "rastreabilidade das evidências",
+        "verificação técnica proporcional ao escopo"
+      ],
+      "required_evidence": [
+        "registro de teste e ambiente",
+        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+      ],
+      "quality_gate": "G3",
+      "stop_conditions": [
+        "alteração indevida de V1–V6",
+        "decisão humana bloqueadora",
+        "ausência de medição essencial para afirmar aprovação"
+      ],
+      "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
+      "objective": "Gerar conectores por script com folgas medidas nos cupons por máquina/material.",
+      "completion_criteria": [
+        "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "can_start_now": false,
+      "status": "planned",
+      "notes": "Bloqueada até dependências atendidas."
+    },
+    {
+      "task_id": "G3-06d",
+      "title": "Teste de montagem a seco",
+      "agent": "GPT Work (Claude Code revisor)",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RM-007",
+        "RM-008",
+        "RM-009"
+      ],
+      "input_files": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/multipart_plan.md",
+        "docs/requirements/manufacturing.md"
+      ],
+      "editable_files": [],
+      "protected_files": [
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "dependencies": [
+        "G3-06c"
+      ],
+      "expected_outputs": [
+        "contrato específico da tarefa",
+        "artefatos, medições e evidências conforme o ROADMAP"
+      ],
+      "required_tests": [
+        "verificação de requisitos e decisões vigentes",
+        "rastreabilidade das evidências",
+        "verificação técnica proporcional ao escopo"
+      ],
+      "required_evidence": [
+        "registro de teste e ambiente",
+        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+      ],
+      "quality_gate": "G3",
+      "stop_conditions": [
+        "alteração indevida de V1–V6",
+        "decisão humana bloqueadora",
+        "ausência de medição essencial para afirmar aprovação"
+      ],
+      "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
+      "objective": "Montagem sem cola, correção de interferências e ciclo de revalidação.",
+      "completion_criteria": [
+        "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "can_start_now": false,
+      "status": "planned",
+      "notes": "Bloqueada até dependências atendidas."
+    },
+    {
+      "task_id": "G3-05",
+      "title": "Montagem virtual",
+      "agent": "GPT Work (Claude Code revisor)",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RM-004",
+        "RM-006",
+        "RM-007",
+        "RM-009",
+        "RM-011"
+      ],
+      "input_files": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/multipart_plan.md",
+        "docs/requirements/manufacturing.md"
+      ],
+      "editable_files": [],
+      "protected_files": [
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "dependencies": [
+        "G3-04",
+        "G3-06d"
+      ],
+      "expected_outputs": [
+        "contrato específico da tarefa",
+        "artefatos, medições e evidências conforme o ROADMAP"
+      ],
+      "required_tests": [
+        "verificação de requisitos e decisões vigentes",
+        "rastreabilidade das evidências",
+        "verificação técnica proporcional ao escopo"
+      ],
+      "required_evidence": [
+        "registro de teste e ambiente",
+        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+      ],
+      "quality_gate": "G3",
+      "stop_conditions": [
+        "alteração indevida de V1–V6",
+        "decisão humana bloqueadora",
+        "ausência de medição essencial para afirmar aprovação"
+      ],
+      "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
+      "objective": "Percurso de inserção, interferências e estabilidade do conjunto completo.",
+      "completion_criteria": [
+        "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "can_start_now": false,
+      "status": "planned",
+      "notes": "Bloqueada até dependências atendidas."
+    },
+    {
+      "task_id": "G4-01",
+      "title": "Malhas de produção",
+      "agent": "GPT Work + operador de impressão",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RM-001",
+        "RM-003",
+        "RM-004",
+        "RM-014"
+      ],
+      "input_files": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/multipart_plan.md",
+        "docs/requirements/manufacturing.md"
+      ],
+      "editable_files": [],
+      "protected_files": [
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "dependencies": [
+        "G3-05"
+      ],
+      "expected_outputs": [
+        "contrato específico da tarefa",
+        "artefatos, medições e evidências conforme o ROADMAP"
+      ],
+      "required_tests": [
+        "verificação de requisitos e decisões vigentes",
+        "rastreabilidade das evidências",
+        "verificação técnica proporcional ao escopo"
+      ],
+      "required_evidence": [
+        "registro de teste e ambiente",
+        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+      ],
+      "quality_gate": "G4",
+      "stop_conditions": [
+        "alteração indevida de V1–V6",
+        "decisão humana bloqueadora",
+        "ausência de medição essencial para afirmar aprovação"
+      ],
+      "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
+      "objective": "Malhas manifold e espessuras verificadas, STL/3MF por peça/máquina e cor.",
+      "completion_criteria": [
+        "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "can_start_now": false,
+      "status": "planned",
+      "notes": "Bloqueada até dependências atendidas."
+    },
+    {
+      "task_id": "G4-02",
+      "title": "Fatiamento e custo real",
+      "agent": "GPT Work + operador de impressão",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RM-005",
+        "RM-010",
+        "RM-012",
+        "RM-013"
+      ],
+      "input_files": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/multipart_plan.md",
+        "docs/requirements/manufacturing.md"
+      ],
+      "editable_files": [],
+      "protected_files": [
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "dependencies": [
+        "G4-01"
+      ],
+      "expected_outputs": [
+        "contrato específico da tarefa",
+        "artefatos, medições e evidências conforme o ROADMAP"
+      ],
+      "required_tests": [
+        "verificação de requisitos e decisões vigentes",
+        "rastreabilidade das evidências",
+        "verificação técnica proporcional ao escopo"
+      ],
+      "required_evidence": [
+        "registro de teste e ambiente",
+        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+      ],
+      "quality_gate": "G4",
+      "stop_conditions": [
+        "alteração indevida de V1–V6",
+        "decisão humana bloqueadora",
+        "ausência de medição essencial para afirmar aprovação"
+      ],
+      "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
+      "objective": "Tempos, gramas, purga, suportes, trocas e custo real por perfil e máquina.",
+      "completion_criteria": [
+        "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "can_start_now": false,
+      "status": "planned",
+      "notes": "Bloqueada até dependências atendidas."
+    },
+    {
+      "task_id": "G4-03",
+      "title": "Impressões de teste",
+      "agent": "GPT Work + operador de impressão",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RM-003",
+        "RM-008",
+        "RM-013"
+      ],
+      "input_files": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/multipart_plan.md",
+        "docs/requirements/manufacturing.md"
+      ],
+      "editable_files": [],
+      "protected_files": [
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "dependencies": [
+        "G4-02"
+      ],
+      "expected_outputs": [
+        "contrato específico da tarefa",
+        "artefatos, medições e evidências conforme o ROADMAP"
+      ],
+      "required_tests": [
+        "verificação de requisitos e decisões vigentes",
+        "rastreabilidade das evidências",
+        "verificação técnica proporcional ao escopo"
+      ],
+      "required_evidence": [
+        "registro de teste e ambiente",
+        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+      ],
+      "quality_gate": "G4",
+      "stop_conditions": [
+        "alteração indevida de V1–V6",
+        "decisão humana bloqueadora",
+        "ausência de medição essencial para afirmar aprovação"
+      ],
+      "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
+      "objective": "Testar dentes, olhos, escudos/letras e conectores sob perfil escolhido.",
+      "completion_criteria": [
+        "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "can_start_now": false,
+      "status": "planned",
+      "notes": "Bloqueada até dependências atendidas."
+    },
+    {
+      "task_id": "G4-04",
+      "title": "Primeiro protótipo completo",
+      "agent": "GPT Work + operador de impressão",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RM-008",
+        "RM-009",
+        "RM-011",
+        "RM-013"
+      ],
+      "input_files": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/multipart_plan.md",
+        "docs/requirements/manufacturing.md"
+      ],
+      "editable_files": [],
+      "protected_files": [
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "dependencies": [
+        "G4-03"
+      ],
+      "expected_outputs": [
+        "contrato específico da tarefa",
+        "artefatos, medições e evidências conforme o ROADMAP"
+      ],
+      "required_tests": [
+        "verificação de requisitos e decisões vigentes",
+        "rastreabilidade das evidências",
+        "verificação técnica proporcional ao escopo"
+      ],
+      "required_evidence": [
+        "registro de teste e ambiente",
+        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+      ],
+      "quality_gate": "G4",
+      "stop_conditions": [
+        "alteração indevida de V1–V6",
+        "decisão humana bloqueadora",
+        "ausência de medição essencial para afirmar aprovação"
+      ],
+      "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
+      "objective": "Impressão completa e montagem com fotos, ajustes e aceitação.",
+      "completion_criteria": [
+        "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "can_start_now": false,
+      "status": "planned",
+      "notes": "Bloqueada até dependências atendidas."
+    },
+    {
+      "task_id": "G4-05",
+      "title": "Pacote de produção",
+      "agent": "GPT Work + operador de impressão",
+      "source_branch": "main",
+      "source_commit": null,
+      "requirements": [
+        "RM-010",
+        "RM-012",
+        "RM-013",
+        "RM-014"
+      ],
+      "input_files": [
+        "docs/roadmap/ROADMAP.md",
+        "docs/decisions/USER_DECISIONS.md",
+        "docs/multipart_plan.md",
+        "docs/requirements/manufacturing.md"
+      ],
+      "editable_files": [],
+      "protected_files": [
+        "blender/blockout/mascote_sculpt_v06.blend"
+      ],
+      "editable_regions": [],
+      "protected_regions": [
+        "HEAD-CRANIUM",
+        "HEAD-SNOUT",
+        "HEAD-EYE",
+        "HEAD-BROW",
+        "HEAD-JAW",
+        "HEAD-MOUTH",
+        "HEAD-TEETH",
+        "HEAD-FIN",
+        "NECK"
+      ],
+      "dependencies": [
+        "G4-04"
+      ],
+      "expected_outputs": [
+        "contrato específico da tarefa",
+        "artefatos, medições e evidências conforme o ROADMAP"
+      ],
+      "required_tests": [
+        "verificação de requisitos e decisões vigentes",
+        "rastreabilidade das evidências",
+        "verificação técnica proporcional ao escopo"
+      ],
+      "required_evidence": [
+        "registro de teste e ambiente",
+        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+      ],
+      "quality_gate": "G4",
+      "stop_conditions": [
+        "alteração indevida de V1–V6",
+        "decisão humana bloqueadora",
+        "ausência de medição essencial para afirmar aprovação"
+      ],
+      "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
+      "objective": "BOM, perfis, ordem por máquina, manual de montagem e tempo/custo por unidade.",
+      "completion_criteria": [
+        "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
+      ],
+      "references": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+      ],
+      "can_start_now": false,
+      "status": "planned",
+      "notes": "Bloqueada até dependências atendidas."
+    }
+  ]
+}

@@ -45,12 +45,12 @@ Soluções provisórias são reversíveis e não são configuração final.
 | Campo | Conteúdo |
 |---|---|
 | Referências | REF-001;REF-003 |
-| Diferença | REF-003 tem travas; a proposta de base da REF-001 pressupõe sola com pino |
-| Impacto geométrico | Área de apoio, estabilidade e conector sob o pé |
-| Alternativas | A) travas decorativas embutidas na base; B) sola plana com travas só na borda |
-| Solução provisória | Sola plana mantida até o G3 |
-| Precisa de decisão humana | sim |
-| Estado | aberto |
+| Diferença | REF-003 mostra travas mas UD-008 exige sola lisa |
+| Impacto geométrico | Área de apoio e colagem chuteira–base |
+| Alternativas | A) travas B) sola lisa |
+| Solução provisória | Sola lisa UD-008 decidida pelo usuário em 24/12/2026 |
+| Precisa de decisão humana | não |
+| Estado | resolvido |
 
 ## C-SCALE-001 — BASE
 

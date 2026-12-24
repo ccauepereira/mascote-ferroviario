@@ -4,7 +4,7 @@
 
 ## LEG-THIGH — Coxas
 
-Prioridade P1 · estado na V2: `blockout_v1` · tarefa G2-06 · requisitos RA-011 · referências REF-002, REF-003
+Prioridade P1 · estado na V2: `blockout_v1` · tarefa G2-13 · requisitos RA-011 · referências REF-002, REF-003
 
 Objetos Blender: Shorts • pelve e coxas, Perna D, Perna E
 
@@ -42,7 +42,7 @@ Divergências da V2:
 
 ## LEG-KNEE — Joelhos
 
-Prioridade P1 · estado na V2: `blockout_v1` · tarefa G2-06 · requisitos RA-011 · referências REF-002, REF-003
+Prioridade P1 · estado na V2: `blockout_v1` · tarefa G2-13 · requisitos RA-011 · referências REF-002, REF-003
 
 Objetos Blender: Perna D, Perna E
 
@@ -80,7 +80,7 @@ Divergências da V2:
 
 ## LEG-CALF — Panturrilhas e tornozelos
 
-Prioridade P2 · estado na V2: `blockout_v1` · tarefa G2-06 · requisitos RA-012 · referências REF-003, REF-002
+Prioridade P2 · estado na V2: `blockout_v1` · tarefa G2-13 · requisitos RA-012 · referências REF-003, REF-002
 
 Objetos Blender: Perna D, Perna E, Meião D, Meião E
 

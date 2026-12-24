@@ -11,7 +11,7 @@ Projeto de uma miniatura colecionável do mascote do Ferroviário Atlético Club
 | Entregáveis finais previstos | BLEND, STL, 3MF e documentação de impressão e montagem |
 | Fluxo | GPT Work e Claude Code, com Blender e GitHub ([SKILL.md](SKILL.md)) |
 
-**Estágio atual.** Gate G1 aprovado com a V2, kit de engenharia reversa (ES-03) concluído e G2-01 (cabeça, focinho, nadadeira e pescoço) aprovada com ressalvas na V3. A G2-03 (mandíbula, gengivas e dentes) foi aprovada como etapa intermediária na V4. A revisão integrada da cabeça (G2-11) foi aprovada como base na V5: o contorno está aprovado; a expressão e os detalhes do rosto e do pescoço (G2-12) foram aprovados na V6. Os gates G2, G3 e G4 estão pendentes.
+**Roteiro e decisões atuais:** [ROADMAP](docs/roadmap/ROADMAP.md) · [19 decisões do usuário](docs/decisions/USER_DECISIONS.md). \n\n**Estágio atual.** Gate G1 aprovado com a V2, kit de engenharia reversa (ES-03) concluído e G2-01 (cabeça, focinho, nadadeira e pescoço) aprovada com ressalvas na V3. A G2-03 (mandíbula, gengivas e dentes) foi aprovada como etapa intermediária na V4. A revisão integrada da cabeça (G2-11) foi aprovada como base na V5: o contorno está aprovado; a expressão e os detalhes do rosto e do pescoço (G2-12) foram aprovados na V6. G2-13 a G2-16 (corpo) seguem pendentes e G2-10 conclui a integração. O planejamento G3 inclui G3-01, G3-02, G3-03 e G3-06a como tarefas independentes; os gates G2, G3 e G4 continuam pendentes.
 
 - [Retomar o projeto: handoff do G2](docs/reverse_engineering/HANDOFF_G2.md)
 - [Kit de engenharia reversa](docs/reverse_engineering/README.md): atlas por região, conflitos e backlog

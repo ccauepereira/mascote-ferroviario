@@ -4,7 +4,7 @@
 
 ## CLEAT — Chuteiras
 
-Prioridade P1 · estado na V2: `blockout_v1` · tarefa G2-08 · requisitos RA-016 · referências REF-002, REF-003
+Prioridade P1 · estado na V2: `blockout_v1` · tarefa G2-13 · requisitos RA-016 · referências REF-002, REF-003
 
 Objetos Blender: Chuteira D, Chuteira E
 

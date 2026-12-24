@@ -64,6 +64,7 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Campo | Conteúdo |
 |---|---|
 | Agente sugerido | Claude Code |
+| Absorvida por | G2-14 |
 | Regiões editáveis | ARM-SHOULDER, ARM-UPPER, TORSO-CHEST |
 | Objetos Blender | Braço D, Braço E, Camisa • caixa torácica |
 | Regiões protegidas | todas as demais do atlas |
@@ -82,6 +83,7 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Campo | Conteúdo |
 |---|---|
 | Agente sugerido | Claude Code |
+| Absorvida por | G2-14 |
 | Regiões editáveis | ARM-FOREARM, HAND |
 | Objetos Blender | Braço D, Braço E, Punho fechado D, Punho fechado E |
 | Regiões protegidas | todas as demais do atlas |
@@ -100,6 +102,7 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Campo | Conteúdo |
 |---|---|
 | Agente sugerido | Claude Code |
+| Absorvida por | G2-14 |
 | Regiões editáveis | LEG-THIGH, LEG-KNEE, LEG-CALF |
 | Objetos Blender | Meião D, Meião E, Perna D, Perna E, Shorts • pelve e coxas |
 | Regiões protegidas | todas as demais do atlas |
@@ -118,6 +121,7 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Campo | Conteúdo |
 |---|---|
 | Agente sugerido | Claude Code |
+| Absorvida por | G2-15 |
 | Regiões editáveis | CLOTH-SHIRT, CLOTH-SHORTS, EMBLEM |
 | Objetos Blender | Camisa • caixa torácica, Shorts • pelve e coxas |
 | Regiões protegidas | todas as demais do atlas |
@@ -136,6 +140,7 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Campo | Conteúdo |
 |---|---|
 | Agente sugerido | Claude Code |
+| Absorvida por | G2-15 |
 | Regiões editáveis | CLOTH-SOCKS, CLEAT |
 | Objetos Blender | Chuteira D, Chuteira E, Meião D, Meião E |
 | Regiões protegidas | todas as demais do atlas |
@@ -143,17 +148,18 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Referências | REF-002, REF-003, REF-004 |
 | Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
 | Dependências | G2-06 |
-| Objetivo geométrico | Subir a borda do meião e modelar a chuteira completa. |
+| Objetivo geométrico | Meiões e chuteiras com sola lisa (UD-008), absorvida pela G2-15. |
 | Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis; apoio estável |
 | Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
 | Concluída quando | F-019 e F-020 resolvidos |
-| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido; C-CLEAT-001 sem decisão sobre travas |
+| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido |
 
 ## G2-09 — Cauda
 
 | Campo | Conteúdo |
 |---|---|
 | Agente sugerido | Claude Code |
+| Absorvida por | G2-16 |
 | Regiões editáveis | TAIL, CLOTH-SHORTS |
 | Objetos Blender | Cauda, Shorts • pelve e coxas |
 | Regiões protegidas | todas as demais do atlas |
@@ -203,6 +209,78 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Concluída quando | usuário aprova a expressão e os detalhes; F-007 e F-008 resolvidos |
 | Parar se | inclinação de 8° fora dos limites; detalhe que só lê bem abaixo do mínimo de impressão; soma dos detalhes poluindo o rosto; alteração em arquivo protegido |
 
+## G2-13 — Contorno do corpo (V6 → V7)
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | TORSO-CHEST, ARM-SHOULDER, ARM-UPPER, ARM-FOREARM, HAND, LEG-THIGH, LEG-KNEE, LEG-CALF, CLOTH-SHIRT, CLOTH-SHORTS, CLOTH-SOCKS, CLEAT, TAIL |
+| Objetos Blender | Braço D, Braço E, Camisa • caixa torácica, Cauda, Chuteira D, Chuteira E, Meião D, Meião E, Perna D, Perna E, Punho fechado D, Punho fechado E, Shorts • pelve e coxas |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-008, RA-009, RA-010, RA-011, RA-012, RA-013, RA-014, RA-015, RA-016, RA-017 |
+| Referências | REF-002, REF-003 |
+| Entradas | blender/blockout/mascote_sculpt_v06.blend, engineering/specifications/anatomy_regions.json, engineering/specifications/face_details.json, docs/decisions/USER_DECISIONS.md, docs/decisions/briefing_body_details.md |
+| Dependências | G2-12 |
+| Objetivo geométrico | Silhueta do tronco, braços, pernas e cauda contra REF-002/003; encaixe cabeça–pescoço–gola. Não esculpir detalhes antes de acertar o contorno. |
+| Testes | contorno frente/costas/perfis sobre REF-002/003; regressão dos objetos protegidos; dimensões e forma além de envelopes; topologia e marcos; regiões de interface G2→G3 |
+| Evidências | renders da malha real mesmas câmeras; resultado de comparação de silhueta; lista de objetos e alterações; hashes protegidos |
+| Concluída quando | vistas frontal, traseira e perfis alinhadas; cabeça V6 intacta |
+| Parar se | alteração da cabeça V6 aprovada; conflito de decisão do usuário; região protegida modificada; falha geométrica crítica |
+
+## G2-14 — Musculatura
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | TORSO-CHEST, ARM-SHOULDER, ARM-UPPER, ARM-FOREARM, HAND, LEG-THIGH, LEG-KNEE, LEG-CALF |
+| Objetos Blender | Braço D, Braço E, Camisa • caixa torácica, Meião D, Meião E, Perna D, Perna E, Punho fechado D, Punho fechado E, Shorts • pelve e coxas |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-008, RA-009, RA-010, RA-011, RA-012 |
+| Referências | REF-002, REF-003 |
+| Entradas | blender/blockout/mascote_sculpt_v06.blend, engineering/specifications/anatomy_regions.json, engineering/specifications/face_details.json, docs/decisions/USER_DECISIONS.md, docs/decisions/briefing_body_details.md |
+| Dependências | G2-13 |
+| Objetivo geométrico | Braços, mãos, tronco e pernas com anatomia volumétrica e detalhe máximo imprimível; script lê body_details.json com R/P, enabled e intensity. |
+| Testes | contorno frente/costas/perfis sobre REF-002/003; regressão dos objetos protegidos; dimensões e forma além de envelopes; topologia e marcos; regiões de interface G2→G3 |
+| Evidências | renders da malha real mesmas câmeras; resultado de comparação de silhueta; lista de objetos e alterações; hashes protegidos |
+| Concluída quando | substituir G2-04/05/06; volumes primários e secundários legíveis |
+| Parar se | alteração da cabeça V6 aprovada; conflito de decisão do usuário; região protegida modificada; falha geométrica crítica |
+
+## G2-15 — Roupa e chuteiras
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | CLOTH-SHIRT, CLOTH-SHORTS, CLOTH-SOCKS, CLEAT, EMBLEM |
+| Objetos Blender | Camisa • caixa torácica, Chuteira D, Chuteira E, Meião D, Meião E, Shorts • pelve e coxas |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-013, RA-014, RA-015, RA-016 |
+| Referências | REF-001, REF-002, REF-003 |
+| Entradas | blender/blockout/mascote_sculpt_v06.blend, engineering/specifications/anatomy_regions.json, engineering/specifications/face_details.json, docs/decisions/USER_DECISIONS.md, docs/decisions/briefing_body_details.md |
+| Dependências | G2-14 |
+| Objetivo geométrico | Camisa, short, meiões e chuteiras de sola lisa; rebaixos de escudos; sem nome ou número nas costas; interfaces de cor/corte preservadas. |
+| Testes | contorno frente/costas/perfis sobre REF-002/003; regressão dos objetos protegidos; dimensões e forma além de envelopes; topologia e marcos; regiões de interface G2→G3 |
+| Evidências | renders da malha real mesmas câmeras; resultado de comparação de silhueta; lista de objetos e alterações; hashes protegidos |
+| Concluída quando | UD-008, UD-009, UD-015 e UD-018 respeitadas; substitui G2-07/08 |
+| Parar se | alteração da cabeça V6 aprovada; conflito de decisão do usuário; região protegida modificada; falha geométrica crítica |
+
+## G2-16 — Cauda
+
+| Campo | Conteúdo |
+|---|---|
+| Agente sugerido | Claude Code |
+| Regiões editáveis | TAIL, CLOTH-SHORTS |
+| Objetos Blender | Cauda, Shorts • pelve e coxas |
+| Regiões protegidas | todas as demais do atlas |
+| Requisitos | RA-017 |
+| Referências | REF-003 |
+| Entradas | blender/blockout/mascote_sculpt_v06.blend, engineering/specifications/anatomy_regions.json, engineering/specifications/face_details.json, docs/decisions/USER_DECISIONS.md, docs/decisions/briefing_body_details.md |
+| Dependências | G2-15 |
+| Objetivo geométrico | Raiz no short, descida central na vista traseira e gancho para trás e cima no perfil; sem alterar cabeça V6. |
+| Testes | contorno frente/costas/perfis sobre REF-002/003; regressão dos objetos protegidos; dimensões e forma além de envelopes; topologia e marcos; regiões de interface G2→G3 |
+| Evidências | renders da malha real mesmas câmeras; resultado de comparação de silhueta; lista de objetos e alterações; hashes protegidos |
+| Concluída quando | cauda aprovada em frente/trás/perfis, folgas revalidadas; substitui G2-09 |
+| Parar se | alteração da cabeça V6 aprovada; conflito de decisão do usuário; região protegida modificada; falha geométrica crítica |
+
 ## G2-10 — Integração anatômica
 
 | Campo | Conteúdo |
@@ -213,10 +291,10 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Regiões protegidas | todas as demais do atlas |
 | Requisitos | RNF-001, RNF-013 |
 | Referências | REF-001, REF-002, REF-003, REF-004 |
-| Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
-| Dependências | G2-01, G2-03, G2-11, G2-12, G2-04, G2-05, G2-06, G2-07, G2-08, G2-09 |
-| Objetivo geométrico | Unificar transições, comparar as vistas e preparar a aprovação do G2. |
+| Entradas | blender/blockout/mascote_sculpt_v06.blend, engineering/specifications/face_details.json, docs/roadmap/ROADMAP.md, docs/decisions/USER_DECISIONS.md |
+| Dependências | G2-12, G2-13, G2-14, G2-15, G2-16 |
+| Objetivo geométrico | Unificar transições, comparar as vistas e preparar a aprovação do G2. O arquivo body_details.json será criado durante G2-14 e consumido pela integração apenas quando existir; usar a última malha G2 aprovada no momento da execução, não sobrescrever V6. |
 | Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis; comparação de vistas e closes |
 | Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
-| Concluída quando | usuário aprova aparência e identidade |
+| Concluída quando | coerência global da escultura e aprovação estética humana para G2 |
 | Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido |

@@ -7,6 +7,8 @@ Este arquivo é uma fonte operacional do repositório. Nem todo ambiente carrega
 ## Autoridade e contexto
 
 1. Instruções e decisões explícitas atuais do usuário.
+   - Ler [USER_DECISIONS.md](docs/decisions/USER_DECISIONS.md) para decisões vigentes de produto, cores e fabricação.
+   - Ler [ROADMAP.md](docs/roadmap/ROADMAP.md) para dependências e sequência de tarefas antes de planejar.
 2. Requisitos aprovados da SRS.
 3. Especificações centrais de engenharia.
 4. Decisões técnicas vigentes com evidência.
