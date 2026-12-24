@@ -1,0 +1,6 @@
+# Histórico Claude Code
+
+| Tarefa | Origem | Entrega | Arquivos e evidências | Resultado e pendências |
+| --- | --- | --- | --- | --- |
+| Correção G1 V2 | bb7c612 | 812f71f | blender/blockout/mascote_blockout_v02.blend, scripts/*v02*.py, scripts/compare_v01_v02.py, inspection/blockout_v02/, reports/claude_g1_review.md, reports/blockout_v02_validation.md, docs/handoff_prompt04.md | Parecer técnico aprovado com ressalvas; dentes, escultura e fabricação pendentes |
+| Registro G1 | 812f71f | c995ce6 | docs/handoff_prompt04.md, reports/claude_g1_review.md | Registra aprovação estética do usuário em 24/12/2026; G2 pendente |
