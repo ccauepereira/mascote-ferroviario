@@ -5,7 +5,7 @@ gerou a V5; a branch mantém o nome pedido, `feat/g2-11-face-details`.
 
 Malha: `blender/blockout/mascote_sculpt_v06.blend`, a partir da V5. Todas as medidas, a tabela completa dos detalhes e a
 prova de que o corpo não mudou estão em [sculpt_v06_validation.md](sculpt_v06_validation.md). A comparação com REF-002 e
-REF-003 foi feita em particular, na mesma escala (RG-009). **Falta a aprovação visual do usuário.**
+REF-003 foi feita em particular, na mesma escala (RG-009). **O usuário aprovou a V6 em 24/12/2026.**
 
 ![Cabeça, V5 e V6](../inspection/sculpt_v06/fase_C_cabeca.png)
 
@@ -70,7 +70,7 @@ Usadas REF-006 (poros) e REF-007 (tubarão-branco), guardadas em `references/pri
 
 - As peças da boca e os olhos são sólidos separados; a união fica para o G3. Sem fatiamento, cupom, STL ou 3MF.
 - A zona branca (P1) é só separação de material; a cor final fica para o G3.
-- F-007 e F-008 continuam `open` até a aprovação visual. C-MOUTH-001 (cor da boca) continua aberto.
+- F-001, F-002, F-005, F-007 e F-008 foram resolvidos com a aprovação visual. C-MOUTH-001 (cor da boca) continua aberto.
 - Só Blender 4.0.2 foi usado.
 
 ## Como refazer

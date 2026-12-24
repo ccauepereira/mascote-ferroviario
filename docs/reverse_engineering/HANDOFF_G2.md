@@ -6,8 +6,8 @@ A **G2-03 foi aprovada como etapa intermediária em 24/12/2026** (V4,
 `blender/blockout/mascote_sculpt_v04.blend`). Parecer: `reports/claude_g2_03_review.md`. A forma geral da cabeça
 foi revista na tarefa integrada G2-11, que absorve a G2-02. A **V5 foi aprovada como base em 24/12/2026**
 (`blender/blockout/mascote_sculpt_v05.blend`): o contorno de frente e de perfil está aprovado; a expressão e os
-detalhes do rosto e do pescoço ficaram para a G2-12. Parecer: `reports/claude_g2_11_review.md`. A **G2-12 está entregue
-e aguarda aprovação visual** (V6, `blender/blockout/mascote_sculpt_v06.blend`). Parecer: `reports/claude_g2_12_review.md`.
+detalhes do rosto e do pescoço ficaram para a G2-12. Parecer: `reports/claude_g2_11_review.md`. A **G2-12 foi aprovada
+pelo usuário em 24/12/2026** (V6, `blender/blockout/mascote_sculpt_v06.blend`). Parecer: `reports/claude_g2_12_review.md`.
 O gate G2 continua aberto.
 
 ## Estado de partida
@@ -24,7 +24,7 @@ O gate G2 continua aberto.
 1. **G2-01** cabeça, focinho, nadadeira e pescoço: aprovada com ressalvas (C-FIN-001 resolvido: REF-003).
 2. **G2-03** mandíbula, gengivas e dentes: aprovada como etapa intermediária (V4).
 3. **G2-11** revisão integrada da cabeça (absorve a G2-02): aprovada como base (V5), só o contorno.
-4. **G2-12** expressão e detalhes do rosto e do pescoço: V6 entregue, aprovação visual pendente.
+4. **G2-12** expressão e detalhes do rosto e do pescoço: V6 aprovada.
 5. G2-04 e G2-05 braços e mãos; G2-06 pernas.
 6. G2-07 roupa, G2-08 meiões e chuteiras, G2-09 cauda (central, conforme REF-003), G2-10 integração.
 

@@ -19,3 +19,4 @@
 | DCLAUDE-015 | Inclinar a cabeça sem perder as medidas aprovadas | A cabeça é modelada nos eixos da V5 e girada 8° em torno de (Y 2, Z 172); mandíbula e rosto são medidos sem a inclinação. A nadadeira ficou 3,5 mm mais baixa para manter Z 200 | HEAD-FIN, HEAD-JAW, NECK | Pedido do usuário (P29) |
 | DCLAUDE-016 | Assimetria de P6 e P7 | Deslocamento local só no lado X+, registrado como by_design; o resto continua simétrico | HEAD-MOUTH, HEAD-BROW | Pedido do usuário |
 | DCLAUDE-017 | Tolerâncias das medidas de expressão | Definidas pelo erro de leitura das referências, em expression_measures.csv | Validador da V6 | Claude Code; sujeitas à revisão do usuário |
+| DCLAUDE-018 | Aprovação da V6 (branch feat/g2-11-face-details) | Aprovada visualmente; F-001, F-002, F-005, F-007 e F-008 resolvidos | Cabeça e pescoço; V6 vira arquivo protegido | Usuário, 24/12/2026, registrada por Claude Code |
