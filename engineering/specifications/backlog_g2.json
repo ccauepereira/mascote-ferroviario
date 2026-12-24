@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "status": "Cabeça V6 aprovada; G2-13 a G2-16 e G2-10 pendentes; G2-02 e G2-04..09 absorvidas.",
+  "status": "Cabeça V6 aprovada; V7 (G2-13) entregue, aguardando aprovação visual do usuário; G2-14 a G2-16 e G2-10 pendentes; G2-02 e G2-04..09 absorvidas.",
   "tasks": [
     {
       "task_id": "G2-01",
@@ -997,7 +997,7 @@
       "title": "Contorno do corpo (V6 → V7)",
       "agent": "Claude Code",
       "source_branch": "main",
-      "source_commit": null,
+      "source_commit": "1a9e29203ce8643f63e068eed7664fa213a44ba7",
       "requirements": [
         "RA-008",
         "RA-009",
@@ -1018,8 +1018,9 @@
         "docs/decisions/briefing_body_details.md"
       ],
       "editable_files": [
-        "nova versão BLEND, sem sobrescrever V1–V6",
-        "scripts/sculpt_v07/ ou versão sucessora"
+        "blender/blockout/mascote_sculpt_v07.blend",
+        "scripts/sculpt_v07/",
+        "engineering/interfaces/body_interfaces.json"
       ],
       "protected_files": [
         "blender/blockout/mascote_blockout_v01.blend",
@@ -1061,10 +1062,11 @@
         "G2-12"
       ],
       "expected_outputs": [
-        "nova versão BLEND protegendo V6",
-        "catálogo JSON de detalhes R/P quando aplicável",
-        "renders comparativos",
-        "relatório de validação"
+        "blender/blockout/mascote_sculpt_v07.blend",
+        "contornos das referências em dados (engineering/measurements/body_contours_2d.csv)",
+        "contrato de interfaces G2→G3 (engineering/interfaces/body_interfaces.json)",
+        "renders comparativos em inspection/sculpt_v07/",
+        "reports/g2_13_body_contour.md e reports/sculpt_v07_validation.md"
       ],
       "required_tests": [
         "contorno frente/costas/perfis sobre REF-002/003",
@@ -1095,7 +1097,7 @@
         "REF-002",
         "REF-003"
       ],
-      "status": "planned"
+      "status": "delivered_pending_approval"
     },
     {
       "task_id": "G2-14",

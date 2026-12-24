@@ -4,34 +4,44 @@
 Claude Code.
 
 ## Tarefa concluída
-G2-12: expressão e detalhes do rosto e do pescoço (V5 → V6). O pedido do usuário a chama de G2-11; no kit esse ID já era da revisão integrada. **Aprovada pelo usuário em 24/12/2026.** Antes dela, a V5 foi aprovada como base e integrada na main (1f52585).
+G2-13: contorno do corpo (V6 → V7) e contrato de interfaces G2→G3. **A V7 aguarda a aprovação visual do usuário.** O gate G2 continua aberto e a G2-14 não foi iniciada.
 
 ## Branch e commit de entrega
-feat/g2-11-face-details, criada da main em 1f52585. Três commits de geometria, um por fase (A, B e C); a entrega é d71c654, seguida do registro da aprovação (d34a2f8). Integrada na main com este registro, por autorização do usuário.
+feat/g2-13-body-contour, criada da main em 1a9e292. Contornos em ce34a63; geometria nas fases A (2faae20), B (9cbd94d) e C (1e88ef1), com o acerto final em aae2fcb; contrato em f906fcb. A entrega é o HEAD que contém este registro. Sem merge.
 
 ## Versão da malha
-blender/blockout/mascote_sculpt_v06.blend, derivada de blender/blockout/mascote_sculpt_v05.blend.
+blender/blockout/mascote_sculpt_v07.blend, derivada de blender/blockout/mascote_sculpt_v06.blend. O commit da geometria medida é aae2fcb413b5ac0f7fb40f10b87a5a796baad991.
 
 ## Arquivos alterados
-Novos: blender/blockout/mascote_sculpt_v06.blend, scripts/sculpt_v06/, inspection/sculpt_v06/, engineering/specifications/face_details.json e o schema, engineering/measurements/expression_measures.csv, scripts/es03/derive_expression.py, docs/reverse_engineering/FACE_DETAILS.md e G2-12_CONTRACT.md, reports/sculpt_v06_validation.md e reports/claude_g2_12_review.md. Atualizados: engineering/ (tarefa G2-12, REF-006 e REF-007, marcos 2D, restrições por região), scripts/es03/build_docs.py e validate_kit.py, tests/es03, scripts/render_blockout_v02.py (câmeras 17 a 23), README.md e agents/CLAUDE/.
+Novos: blender/blockout/mascote_sculpt_v07.blend, scripts/sculpt_v07/, engineering/interfaces/body_interfaces.json, engineering/schemas/body_interfaces.schema.json, engineering/measurements/ (body_contours_2d, v07_contour_comparison, v07_landmark_comparison e v07_objects), engineering/quality/v07_findings_matrix.csv, inspection/sculpt_v07/, tests/es03/test_interfaces.py, reports/g2_13_body_contour.md e reports/sculpt_v07_validation.md. Atualizados: engineering/specifications/backlog_g2.json (só a G2-13 e a linha de situação), scripts/es03/validate_kit.py e tests/es03/test_kit.py (integração do contrato) e agents/CLAUDE/.
 
 ## Regiões modificadas
-HEAD-CRANIUM, HEAD-SNOUT, HEAD-EYE, HEAD-BROW, HEAD-JAW, HEAD-MOUTH, HEAD-TEETH, HEAD-FIN e NECK, nos oito objetos da cabeça.
+TORSO-CHEST, ARM-SHOULDER, ARM-UPPER, ARM-FOREARM, HAND, LEG-THIGH, LEG-KNEE, LEG-CALF, CLOTH-SHIRT, CLOTH-SHORTS, CLOTH-SOCKS, CLEAT e TAIL.
 
 ## Regiões protegidas
-Os outros 22 objetos, incluindo a camisa com a gola, são idênticos aos da V5. V1 a V5 não foram alteradas. A V6 aprovada passa a ser protegida.
+Cabeça, pescoço, olhos, boca, base, câmeras e luzes são idênticos aos da V6 (SHA-256 de malha e transformação). V1 a V6 não foram alteradas. Nenhum arquivo da CAD-00 foi tocado.
 
 ## Requisitos envolvidos
-RA-001 a RA-007, RG-008, RG-009, RM-003, RM-008 e RM-010.
+RA-008 a RA-017, RG-008, RG-009, RM-003, RM-008 e RM-010.
 
 ## Testes executados
-scripts/sculpt_v06/validate.py em Blender 4.0.2 sem pendência, com reprovação confirmada numa cópia sabotada; reconstrução com malhas idênticas; scripts/es03/validate_kit.py; tests/es03; scripts/check_agent_architecture.py.
+scripts/sculpt_v07/validate.py em Blender 4.0.2, sem pendência; scripts/sculpt_v07/sabotage.py; duas construções com malhas idênticas; scripts/sculpt_v07/validate_interfaces.py; scripts/es03/validate_kit.py; tests/es03; scripts/check_agent_architecture.py.
 
 ## Evidências disponíveis
-reports/sculpt_v06_validation.md, reports/claude_g2_12_review.md e inspection/sculpt_v06/ (pranchas V5 × V6 por fase).
+reports/g2_13_body_contour.md, reports/sculpt_v07_validation.md, inspection/sculpt_v07/ e os CSV em engineering/measurements/.
 
 ## Problemas pendentes
-F-001, F-002, F-005, F-007 e F-008 foram resolvidos com a aprovação. Sulcos perto do mínimo de 0,5 mm dependem do cupom do G3/G4. C-MOUTH-001 e a cor da zona branca (P1) para o G3. Malhas da boca e olhos sem união com a cabeça. Blender 4.3.2 sem verificação.
+Aprovação visual da V7. Dedos e polegar menos definidos de perto que na V6 (G2-14). Detalhe fino de músculos (G2-14), uniforme e chuteira (G2-15) e cauda (G2-16). Faixas antigas da cauda em modeling_constraints.json a rever e V7 a proteger depois da aprovação. C-MOUTH-001 continua aberto para o G3.
 
 ## Próxima tarefa recomendada
-G2-04 e G2-05 (braços e mãos), a partir da V6. Ajustes de intensidade do rosto se fazem em engineering/specifications/face_details.json e geram uma versão nova.
+Aprovação visual da V7 pelo usuário. Depois dela, G2-14 (musculatura), a partir da V7.
+
+### Para o GPT Work: interfaces G2→G3
+- **Contrato:** engineering/interfaces/body_interfaces.json, situação `pending_approval`. Só o Claude Code o altera. Validar com `python3 scripts/sculpt_v07/validate_interfaces.py`.
+- **Medidas:** as 15 interfaces foram medidas na malha da V7. Posição, normal, eixos e seção são medidos; todos continuam provisórios até o usuário aprovar a V7. `tail_segment` é só um candidato a divisão.
+- **Coordenadas:** global do BLEND, 1 unidade = 1 mm, sistema à direita. X+ é o lado direito anatômico (esquerda da imagem de frente), Y+ é a frente, Z+ é para cima. A origem é o ponto médio entre os contatos das solas, projetado no fundo da base; solas em Z 12. A normal sai da peça de `source_object` para a que se encaixa nela. A fórmula local→global está em `coordinate_system.global_from_local`.
+- **Campos pedidos no relatório da CAD-00:** source_commit = `geometry_source_commit`; position = `position_mm`; orientation = `normal_vector` + `tangent_reference`; contact_geometry = `cross_section`; nominal_dimensions = `nominal_dimensions_mm`; clearance_policy = `manufacturing_clearance_status`; approval = `approval_status`; dependencies = `dependent_components`.
+- **Regiões proibidas:** cabeça e pescoço aprovados; faixa de 3 mm de cada lado de cada interface (proposta); superfícies visíveis das mãos, dos joelhos e do gancho da cauda. Não cortar a malha nem criar conectores definitivos.
+- **Pode avançar em paralelo:** base e plaquinhas (G3-01 a G3-03), cupons (G3-06a) e estudo paramétrico de encaixe usando seções provisórias, sem congelar medida.
+- **Limitações:** peças sólidas e sobrepostas, sem parede, folga ou divisão; short e camisa sobrepostos; incertezas são de medição, não de impressão. Medido em Blender 4.0.2; a CAD-00 usa 4.3.2, sem verificação cruzada.
+- **Mudança de interface exige:** 1) solicitação; 2) justificativa; 3) impacto; 4) componentes afetados; 5) nova versão do contrato; 6) revalidação; 7) aprovação do usuário. Vale para posição, normal, seção, lado, objeto de origem, unidade e sistema de coordenadas.
