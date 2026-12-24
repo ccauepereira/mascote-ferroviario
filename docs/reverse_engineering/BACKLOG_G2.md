@@ -291,9 +291,9 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Regiões protegidas | todas as demais do atlas |
 | Requisitos | RNF-001, RNF-013 |
 | Referências | REF-001, REF-002, REF-003, REF-004 |
-| Entradas | última malha G2 aprovada, nunca V2 como base corrente, engineering/specifications/body_details.json, engineering/specifications/face_details.json, docs/roadmap/ROADMAP.md |
+| Entradas | blender/blockout/mascote_sculpt_v06.blend, engineering/specifications/face_details.json, docs/roadmap/ROADMAP.md, docs/decisions/USER_DECISIONS.md |
 | Dependências | G2-12, G2-13, G2-14, G2-15, G2-16 |
-| Objetivo geométrico | Unificar transições, comparar as vistas e preparar a aprovação do G2. |
+| Objetivo geométrico | Unificar transições, comparar as vistas e preparar a aprovação do G2. O arquivo body_details.json será criado durante G2-14 e consumido pela integração apenas quando existir; usar a última malha G2 aprovada no momento da execução, não sobrescrever V6. |
 | Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis; comparação de vistas e closes |
 | Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
 | Concluída quando | coerência global da escultura e aprovação estética humana para G2 |
