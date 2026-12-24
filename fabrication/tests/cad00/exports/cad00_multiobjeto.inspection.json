@@ -1,0 +1,46 @@
+{
+  "unit": "millimeter",
+  "objects": [
+    {
+      "name": "CAD00_R_D4_C020_PIN_BRANCO",
+      "vertices": 200,
+      "triangles": 396,
+      "size_mm": [
+        11.0,
+        11.0,
+        8.0
+      ]
+    },
+    {
+      "name": "CAD00_R_D4_C020_SOCKET_PRETO",
+      "vertices": 200,
+      "triangles": 396,
+      "size_mm": [
+        11.0,
+        11.0,
+        5.0
+      ]
+    },
+    {
+      "name": "CAD00_P_Z120_C020_INSERT_VERMELHO",
+      "vertices": 8,
+      "triangles": 12,
+      "size_mm": [
+        12.0,
+        8.0,
+        1.2
+      ]
+    },
+    {
+      "name": "CAD00_P_Z120_C020_SEAT_AMARELO",
+      "vertices": 16,
+      "triangles": 28,
+      "size_mm": [
+        16.0,
+        12.0,
+        5.0
+      ]
+    }
+  ],
+  "lib3mf": "lib3MF.so.1: strict read, 0 warnings"
+}

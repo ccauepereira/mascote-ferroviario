@@ -1,0 +1,1066 @@
+{
+  "variants_tested": 32,
+  "negative_tests": 5,
+  "objects": {
+    "CAD00_R_D4_C020_PIN": {
+      "xyz_mm": [
+        11.0,
+        11.0,
+        8.0
+      ],
+      "volume_mm3": 642.6722,
+      "pla_g": 0.7969
+    },
+    "CAD00_R_D4_C020_SOCKET": {
+      "xyz_mm": [
+        11.0,
+        11.0,
+        5.0
+      ],
+      "volume_mm3": 551.8194,
+      "pla_g": 0.6843
+    },
+    "CAD00_D_A0_PIN": {
+      "xyz_mm": [
+        11.0,
+        11.0,
+        8.0
+      ],
+      "volume_mm3": 638.6977,
+      "pla_g": 0.792
+    },
+    "CAD00_D_A0_SOCKET": {
+      "xyz_mm": [
+        11.0,
+        11.0,
+        5.0
+      ],
+      "volume_mm3": 556.706,
+      "pla_g": 0.6903
+    },
+    "CAD00_K_A90_PIN": {
+      "xyz_mm": [
+        11.0,
+        11.0,
+        8.0
+      ],
+      "volume_mm3": 646.0244,
+      "pla_g": 0.8011
+    },
+    "CAD00_K_A90_SOCKET": {
+      "xyz_mm": [
+        11.0,
+        11.0,
+        5.0
+      ],
+      "volume_mm3": 546.4977,
+      "pla_g": 0.6777
+    },
+    "CAD00_P_Z120_C020_INSERT": {
+      "xyz_mm": [
+        12.0,
+        8.0,
+        1.2
+      ],
+      "volume_mm3": 115.2,
+      "pla_g": 0.1428
+    },
+    "CAD00_P_Z120_C020_SEAT": {
+      "xyz_mm": [
+        16.0,
+        12.0,
+        5.0
+      ],
+      "volume_mm3": 835.008,
+      "pla_g": 1.0354
+    },
+    "CAD00_T_S060": {
+      "xyz_mm": [
+        20.64,
+        9.0,
+        2.8
+      ],
+      "volume_mm3": 389.8155,
+      "pla_g": 0.4834
+    },
+    "CAD00_T_S080": {
+      "xyz_mm": [
+        20.64,
+        9.0,
+        2.8
+      ],
+      "volume_mm3": 395.6489,
+      "pla_g": 0.4906
+    },
+    "CAD00_T_S100": {
+      "xyz_mm": [
+        20.64,
+        9.0,
+        2.8
+      ],
+      "volume_mm3": 401.3579,
+      "pla_g": 0.4977
+    },
+    "CAD00_T_S120": {
+      "xyz_mm": [
+        20.64,
+        9.0,
+        2.8
+      ],
+      "volume_mm3": 406.9473,
+      "pla_g": 0.5046
+    }
+  },
+  "catalog": [
+    {
+      "id": "R_D3_C010",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D3_C010_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 626.1906,
+          "pla_g": 0.7765
+        },
+        {
+          "name": "CAD00_R_D3_C010_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 576.8714,
+          "pla_g": 0.7153
+        }
+      ],
+      "diameter_mm": 3,
+      "radial_clearance_mm": 0.1,
+      "diametral_clearance_mm": 0.2,
+      "circular_envelope_socket_mm": 3.2,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "R_D3_C015",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D3_C015_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 626.1906,
+          "pla_g": 0.7765
+        },
+        {
+          "name": "CAD00_R_D3_C015_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 575.0859,
+          "pla_g": 0.7131
+        }
+      ],
+      "diameter_mm": 3,
+      "radial_clearance_mm": 0.15,
+      "diametral_clearance_mm": 0.3,
+      "circular_envelope_socket_mm": 3.3,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "R_D3_C020",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D3_C020_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 626.1906,
+          "pla_g": 0.7765
+        },
+        {
+          "name": "CAD00_R_D3_C020_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 573.2455,
+          "pla_g": 0.7108
+        }
+      ],
+      "diameter_mm": 3,
+      "radial_clearance_mm": 0.2,
+      "diametral_clearance_mm": 0.4,
+      "circular_envelope_socket_mm": 3.4,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "R_D3_C025",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D3_C025_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 626.1906,
+          "pla_g": 0.7765
+        },
+        {
+          "name": "CAD00_R_D3_C025_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 571.3501,
+          "pla_g": 0.7085
+        }
+      ],
+      "diameter_mm": 3,
+      "radial_clearance_mm": 0.25,
+      "diametral_clearance_mm": 0.5,
+      "circular_envelope_socket_mm": 3.5,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "R_D3_C030",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D3_C030_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 626.1906,
+          "pla_g": 0.7765
+        },
+        {
+          "name": "CAD00_R_D3_C030_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 569.3998,
+          "pla_g": 0.7061
+        }
+      ],
+      "diameter_mm": 3,
+      "radial_clearance_mm": 0.3,
+      "diametral_clearance_mm": 0.6,
+      "circular_envelope_socket_mm": 3.6,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "R_D4_C010",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D4_C010_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 642.6722,
+          "pla_g": 0.7969
+        },
+        {
+          "name": "CAD00_R_D4_C010_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 556.5441,
+          "pla_g": 0.6901
+        }
+      ],
+      "diameter_mm": 4,
+      "radial_clearance_mm": 0.1,
+      "diametral_clearance_mm": 0.2,
+      "circular_envelope_socket_mm": 4.2,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "R_D4_C015",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D4_C015_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 642.6722,
+          "pla_g": 0.7969
+        },
+        {
+          "name": "CAD00_R_D4_C015_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 554.2092,
+          "pla_g": 0.6872
+        }
+      ],
+      "diameter_mm": 4,
+      "radial_clearance_mm": 0.15,
+      "diametral_clearance_mm": 0.3,
+      "circular_envelope_socket_mm": 4.3,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "R_D4_C020",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D4_C020_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 642.6722,
+          "pla_g": 0.7969
+        },
+        {
+          "name": "CAD00_R_D4_C020_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 551.8194,
+          "pla_g": 0.6843
+        }
+      ],
+      "diameter_mm": 4,
+      "radial_clearance_mm": 0.2,
+      "diametral_clearance_mm": 0.4,
+      "circular_envelope_socket_mm": 4.4,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "R_D4_C025",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D4_C025_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 642.6722,
+          "pla_g": 0.7969
+        },
+        {
+          "name": "CAD00_R_D4_C025_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 549.3746,
+          "pla_g": 0.6812
+        }
+      ],
+      "diameter_mm": 4,
+      "radial_clearance_mm": 0.25,
+      "diametral_clearance_mm": 0.5,
+      "circular_envelope_socket_mm": 4.5,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "R_D4_C030",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D4_C030_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 642.6722,
+          "pla_g": 0.7969
+        },
+        {
+          "name": "CAD00_R_D4_C030_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 546.8749,
+          "pla_g": 0.6781
+        }
+      ],
+      "diameter_mm": 4,
+      "radial_clearance_mm": 0.3,
+      "diametral_clearance_mm": 0.6,
+      "circular_envelope_socket_mm": 4.6,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "R_D5_C010",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D5_C010_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 663.8628,
+          "pla_g": 0.8232
+        },
+        {
+          "name": "CAD00_R_D5_C010_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 530.723,
+          "pla_g": 0.6581
+        }
+      ],
+      "diameter_mm": 5,
+      "radial_clearance_mm": 0.1,
+      "diametral_clearance_mm": 0.2,
+      "circular_envelope_socket_mm": 5.2,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "R_D5_C015",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D5_C015_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 663.8628,
+          "pla_g": 0.8232
+        },
+        {
+          "name": "CAD00_R_D5_C015_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 527.8387,
+          "pla_g": 0.6545
+        }
+      ],
+      "diameter_mm": 5,
+      "radial_clearance_mm": 0.15,
+      "diametral_clearance_mm": 0.3,
+      "circular_envelope_socket_mm": 5.3,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "R_D5_C020",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D5_C020_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 663.8628,
+          "pla_g": 0.8232
+        },
+        {
+          "name": "CAD00_R_D5_C020_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 524.8995,
+          "pla_g": 0.6509
+        }
+      ],
+      "diameter_mm": 5,
+      "radial_clearance_mm": 0.2,
+      "diametral_clearance_mm": 0.4,
+      "circular_envelope_socket_mm": 5.4,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "R_D5_C025",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D5_C025_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 663.8628,
+          "pla_g": 0.8232
+        },
+        {
+          "name": "CAD00_R_D5_C025_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 521.9053,
+          "pla_g": 0.6472
+        }
+      ],
+      "diameter_mm": 5,
+      "radial_clearance_mm": 0.25,
+      "diametral_clearance_mm": 0.5,
+      "circular_envelope_socket_mm": 5.5,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "R_D5_C030",
+      "type": "R",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_R_D5_C030_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 663.8628,
+          "pla_g": 0.8232
+        },
+        {
+          "name": "CAD00_R_D5_C030_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 518.8562,
+          "pla_g": 0.6434
+        }
+      ],
+      "diameter_mm": 5,
+      "radial_clearance_mm": 0.3,
+      "diametral_clearance_mm": 0.6,
+      "circular_envelope_socket_mm": 5.6,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "D_A0",
+      "type": "D",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_D_A0_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 638.6977,
+          "pla_g": 0.792
+        },
+        {
+          "name": "CAD00_D_A0_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 556.706,
+          "pla_g": 0.6903
+        }
+      ],
+      "diameter_mm": 4,
+      "radial_clearance_mm": 0.2,
+      "diametral_clearance_mm": 0.4,
+      "circular_envelope_socket_mm": 4.4,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "D_A90",
+      "type": "D",
+      "angle_deg_about_z": 90,
+      "pieces": [
+        {
+          "name": "CAD00_D_A90_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 638.6977,
+          "pla_g": 0.792
+        },
+        {
+          "name": "CAD00_D_A90_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 556.706,
+          "pla_g": 0.6903
+        }
+      ],
+      "diameter_mm": 4,
+      "radial_clearance_mm": 0.2,
+      "diametral_clearance_mm": 0.4,
+      "circular_envelope_socket_mm": 4.4,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "K_A0",
+      "type": "K",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_K_A0_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 646.0244,
+          "pla_g": 0.8011
+        },
+        {
+          "name": "CAD00_K_A0_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 546.4977,
+          "pla_g": 0.6777
+        }
+      ],
+      "diameter_mm": 4,
+      "radial_clearance_mm": 0.2,
+      "diametral_clearance_mm": 0.4,
+      "circular_envelope_socket_mm": 4.4,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "K_A90",
+      "type": "K",
+      "angle_deg_about_z": 90,
+      "pieces": [
+        {
+          "name": "CAD00_K_A90_PIN",
+          "size_mm": [
+            11.0,
+            11.0,
+            8.0
+          ],
+          "volume_mm3": 646.0244,
+          "pla_g": 0.8011
+        },
+        {
+          "name": "CAD00_K_A90_SOCKET",
+          "size_mm": [
+            11.0,
+            11.0,
+            5.0
+          ],
+          "volume_mm3": 546.4977,
+          "pla_g": 0.6777
+        }
+      ],
+      "diameter_mm": 4,
+      "radial_clearance_mm": 0.2,
+      "diametral_clearance_mm": 0.4,
+      "circular_envelope_socket_mm": 4.4,
+      "depth_mm": 3.5
+    },
+    {
+      "id": "P_Z100_C010",
+      "type": "P",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_P_Z100_C010_INSERT",
+          "size_mm": [
+            12.0,
+            8.0,
+            1.2
+          ],
+          "volume_mm3": 115.2,
+          "pla_g": 0.1428
+        },
+        {
+          "name": "CAD00_P_Z100_C010_SEAT",
+          "size_mm": [
+            16.0,
+            12.0,
+            5.0
+          ],
+          "volume_mm3": 859.96,
+          "pla_g": 1.0664
+        }
+      ],
+      "recess_depth_mm": 1.0,
+      "clearance_per_side_mm": 0.1,
+      "projection_mm": 0.2
+    },
+    {
+      "id": "P_Z100_C020",
+      "type": "P",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_P_Z100_C020_INSERT",
+          "size_mm": [
+            12.0,
+            8.0,
+            1.2
+          ],
+          "volume_mm3": 115.2,
+          "pla_g": 0.1428
+        },
+        {
+          "name": "CAD00_P_Z100_C020_SEAT",
+          "size_mm": [
+            16.0,
+            12.0,
+            5.0
+          ],
+          "volume_mm3": 855.84,
+          "pla_g": 1.0612
+        }
+      ],
+      "recess_depth_mm": 1.0,
+      "clearance_per_side_mm": 0.2,
+      "projection_mm": 0.2
+    },
+    {
+      "id": "P_Z100_C030",
+      "type": "P",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_P_Z100_C030_INSERT",
+          "size_mm": [
+            12.0,
+            8.0,
+            1.2
+          ],
+          "volume_mm3": 115.2,
+          "pla_g": 0.1428
+        },
+        {
+          "name": "CAD00_P_Z100_C030_SEAT",
+          "size_mm": [
+            16.0,
+            12.0,
+            5.0
+          ],
+          "volume_mm3": 851.64,
+          "pla_g": 1.056
+        }
+      ],
+      "recess_depth_mm": 1.0,
+      "clearance_per_side_mm": 0.3,
+      "projection_mm": 0.2
+    },
+    {
+      "id": "P_Z120_C010",
+      "type": "P",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_P_Z120_C010_INSERT",
+          "size_mm": [
+            12.0,
+            8.0,
+            1.2
+          ],
+          "volume_mm3": 115.2,
+          "pla_g": 0.1428
+        },
+        {
+          "name": "CAD00_P_Z120_C010_SEAT",
+          "size_mm": [
+            16.0,
+            12.0,
+            5.0
+          ],
+          "volume_mm3": 839.952,
+          "pla_g": 1.0415
+        }
+      ],
+      "recess_depth_mm": 1.2,
+      "clearance_per_side_mm": 0.1,
+      "projection_mm": 0.0
+    },
+    {
+      "id": "P_Z120_C020",
+      "type": "P",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_P_Z120_C020_INSERT",
+          "size_mm": [
+            12.0,
+            8.0,
+            1.2
+          ],
+          "volume_mm3": 115.2,
+          "pla_g": 0.1428
+        },
+        {
+          "name": "CAD00_P_Z120_C020_SEAT",
+          "size_mm": [
+            16.0,
+            12.0,
+            5.0
+          ],
+          "volume_mm3": 835.008,
+          "pla_g": 1.0354
+        }
+      ],
+      "recess_depth_mm": 1.2,
+      "clearance_per_side_mm": 0.2,
+      "projection_mm": 0.0
+    },
+    {
+      "id": "P_Z120_C030",
+      "type": "P",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_P_Z120_C030_INSERT",
+          "size_mm": [
+            12.0,
+            8.0,
+            1.2
+          ],
+          "volume_mm3": 115.2,
+          "pla_g": 0.1428
+        },
+        {
+          "name": "CAD00_P_Z120_C030_SEAT",
+          "size_mm": [
+            16.0,
+            12.0,
+            5.0
+          ],
+          "volume_mm3": 829.968,
+          "pla_g": 1.0292
+        }
+      ],
+      "recess_depth_mm": 1.2,
+      "clearance_per_side_mm": 0.3,
+      "projection_mm": 0.0
+    },
+    {
+      "id": "P_Z150_C010",
+      "type": "P",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_P_Z150_C010_INSERT",
+          "size_mm": [
+            12.0,
+            8.0,
+            1.2
+          ],
+          "volume_mm3": 115.2,
+          "pla_g": 0.1428
+        },
+        {
+          "name": "CAD00_P_Z150_C010_SEAT",
+          "size_mm": [
+            16.0,
+            12.0,
+            5.0
+          ],
+          "volume_mm3": 809.94,
+          "pla_g": 1.0043
+        }
+      ],
+      "recess_depth_mm": 1.5,
+      "clearance_per_side_mm": 0.1,
+      "projection_mm": -0.3
+    },
+    {
+      "id": "P_Z150_C020",
+      "type": "P",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_P_Z150_C020_INSERT",
+          "size_mm": [
+            12.0,
+            8.0,
+            1.2
+          ],
+          "volume_mm3": 115.2,
+          "pla_g": 0.1428
+        },
+        {
+          "name": "CAD00_P_Z150_C020_SEAT",
+          "size_mm": [
+            16.0,
+            12.0,
+            5.0
+          ],
+          "volume_mm3": 803.76,
+          "pla_g": 0.9967
+        }
+      ],
+      "recess_depth_mm": 1.5,
+      "clearance_per_side_mm": 0.2,
+      "projection_mm": -0.3
+    },
+    {
+      "id": "P_Z150_C030",
+      "type": "P",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_P_Z150_C030_INSERT",
+          "size_mm": [
+            12.0,
+            8.0,
+            1.2
+          ],
+          "volume_mm3": 115.2,
+          "pla_g": 0.1428
+        },
+        {
+          "name": "CAD00_P_Z150_C030_SEAT",
+          "size_mm": [
+            16.0,
+            12.0,
+            5.0
+          ],
+          "volume_mm3": 797.46,
+          "pla_g": 0.9889
+        }
+      ],
+      "recess_depth_mm": 1.5,
+      "clearance_per_side_mm": 0.3,
+      "projection_mm": -0.3
+    },
+    {
+      "id": "T_S060",
+      "type": "T",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_T_S060",
+          "size_mm": [
+            20.64,
+            9.0,
+            2.8
+          ],
+          "volume_mm3": 389.8155,
+          "pla_g": 0.4834
+        }
+      ],
+      "nominal_stroke_mm": 0.6
+    },
+    {
+      "id": "T_S080",
+      "type": "T",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_T_S080",
+          "size_mm": [
+            20.64,
+            9.0,
+            2.8
+          ],
+          "volume_mm3": 395.6489,
+          "pla_g": 0.4906
+        }
+      ],
+      "nominal_stroke_mm": 0.8
+    },
+    {
+      "id": "T_S100",
+      "type": "T",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_T_S100",
+          "size_mm": [
+            20.64,
+            9.0,
+            2.8
+          ],
+          "volume_mm3": 401.3579,
+          "pla_g": 0.4977
+        }
+      ],
+      "nominal_stroke_mm": 1.0
+    },
+    {
+      "id": "T_S120",
+      "type": "T",
+      "angle_deg_about_z": 0,
+      "pieces": [
+        {
+          "name": "CAD00_T_S120",
+          "size_mm": [
+            20.64,
+            9.0,
+            2.8
+          ],
+          "volume_mm3": 406.9473,
+          "pla_g": 0.5046
+        }
+      ],
+      "nominal_stroke_mm": 1.2
+    }
+  ]
+}
