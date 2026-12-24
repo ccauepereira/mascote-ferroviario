@@ -1,6 +1,6 @@
 # Handoff após a correção do G1
 
-**Estado: V2 publicada na branch `fix/claude-g1-anatomy`. O Prompt 04 não foi iniciado.** O início depende da aprovação estética do usuário. O veredito técnico e as ressalvas estão em [claude_g1_review.md](../reports/claude_g1_review.md), as medidas em [blockout_v02_validation.md](../reports/blockout_v02_validation.md).
+**Estado: Gate G1 aprovado pelo usuário em 24/12/2026, com a V2 da branch `fix/claude-g1-anatomy`.** O Prompt 04 está liberado e ainda não foi iniciado. O veredito técnico e as ressalvas estão em [claude_g1_review.md](../reports/claude_g1_review.md), as medidas em [blockout_v02_validation.md](../reports/blockout_v02_validation.md).
 
 ## O que abrir
 
@@ -37,7 +37,7 @@ Para iterar mais rápido, `V02_ONLY=Cabeça V02_COARSE=1.5 V02_OUT=/tmp/teste.bl
 - Os objetos `Manga`, `Polegar`, `Supercílio`, `Pupila`, `Narina`, `Pescoço` e `Crista` não existem mais. Eles fazem parte de `Camisa`, `Punho fechado`, `Olho` e `Cabeça`. O validador da V1 não roda sobre a V2.
 - As malhas novas são densas e não têm loops de animação ou de corte. A divisão por cor e por peça exigirá cortes ou retopologia local.
 
-## Sequência sugerida após a aprovação
+## Sequência sugerida
 
 1. Resolver as ressalvas listadas na revisão, começando pelas da cabeça.
 2. Modelar gengiva e dentes dentro do recesso bucal existente.

@@ -1,6 +1,8 @@
 # Revisão do Gate G1 · V2
 
-**Veredito técnico: APROVADO COM RESSALVAS.** A expressão e a anatomia deixaram de ser bloqueadoras. Restam diferenças secundárias em relação à prancha, listadas abaixo. **A aprovação estética definitiva é do usuário**, e o Prompt 04 não deve começar antes dela.
+**Veredito técnico: APROVADO COM RESSALVAS.** A expressão e a anatomia deixaram de ser bloqueadoras. Restam diferenças secundárias em relação à prancha, listadas abaixo.
+
+**Aprovação estética do usuário: concedida em 24/12/2026.** O Gate G1 está aprovado com a V2. As ressalvas abaixo seguem como pendências para as próximas etapas.
 
 Comparação feita com a prancha original de 546 × 832 px, anexada pelo usuário. A imagem não foi publicada neste repositório, conforme [references/README.md](../references/README.md). Os renders são da malha salva, em Cycles, com uma única argila cinza em todas as peças, inclusive olhos e boca. V1 e V2 usam a mesma luz e as mesmas câmeras.
 
