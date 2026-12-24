@@ -193,7 +193,7 @@ for v in mesh.vertices:
     if at is None or d > 1.8 or normal.dot(v.normal) > -.7:      # só faces opostas, não quinas
         continue
     x, y, z = level(*v.co)
-    where = ('piso da boca' if z < 160 and y < 16 else 'pálpebras' if z > 174 and y > 9 and abs(x) > 5
+    where = ('mandíbula e piso da boca' if z < 160 else 'pálpebras' if z > 174 and y > 9 and abs(x) > 5
              else 'narinas e poros' if y > 26 else 'resto da cabeça')
     if where not in walls or d < walls[where][0]:
         walls[where] = d+.02, v.co.copy()
@@ -202,7 +202,6 @@ out += ['', '## Paredes finas da cabeça', '', 'Menor espessura entre faces opos
         '| Onde | Espessura (mm) | Ponto | Resultado |', '| --- | ---: | --- | --- |']
 for where, (d, p) in sorted(walls.items(), key=lambda w: w[1][0]):
     out.append(f'| {where} | {d:.2f} | X {p.x:.1f}, Y {p.y:.1f}, Z {p.z:.1f} | {check(d >= MIN_WALL, f"parede, {where}: {d:.2f}")} |')
-out += ['', f'O piso da boca, que segura a mandíbula, tem {"pelo menos 1,8" if "piso da boca" not in walls else format(walls["piso da boca"][0], ".2f")} mm.']
 
 # ------------------------------------------------------------ assimetria
 inside, outside = 0, 0
