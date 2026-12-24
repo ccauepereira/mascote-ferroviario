@@ -6,6 +6,7 @@ M-EYE-SPACING,HEAD-EYE,19.80,mm,blender_measurement,centros das caixas envolvent
 M-EYE-HEIGHT,HEAD-EYE,165.90,mm,blender_measurement,centro do olho até o plano das solas,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
 M-SNOUT-HEIGHT,HEAD-SNOUT,159.27,mm,blender_measurement,vértice de Y máximo até as solas,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
 M-CHIN-HEIGHT,HEAD-JAW,136.91,mm,blender_measurement,queixo (y>12) até as solas,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
+M-JAW-SETBACK,HEAD-JAW,3.44,mm,blender_measurement,Y do focinho menos Y máximo da mandíbula entre Z 148 e 156,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
 M-MOUTH-WIDTH,HEAD-JAW,31.60,mm,design_target,parâmetro das curvas LIP_UPPER/LIP_LOWER em scripts/v02_anatomy.py,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
 M-HEAD-DEPTH,HEAD-CRANIUM,60.84,mm,blender_measurement,Y do focinho menos Y da nuca em Z=167,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2
 M-SHOULDER-WIDTH,ARM-SHOULDER,93.13,mm,blender_measurement,extensão X da camisa,812f71ffd2e275344a384452138a84ad244769be,00e240195bf7156beabd30dd2178f560f8752c4b,Blender 4.0.2

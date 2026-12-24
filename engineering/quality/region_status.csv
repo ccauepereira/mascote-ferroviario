@@ -4,7 +4,7 @@ HEAD-SNOUT,G2,refined_v02,P1,F-003;F-006,HIGH,G2-01,,pending
 HEAD-EYE,G2,refined_v02,P2,F-007,MEDIUM,G2-02,,pending
 HEAD-BROW,G2,refined_v02,P2,F-008,LOW,G2-02,,pending
 HEAD-JAW,G2,refined_v02,P1,F-005,HIGH,G2-03,,pending
-HEAD-MOUTH,G2,not_modeled,P1,F-002,HIGH,G2-03,,pending
+HEAD-MOUTH,G2,not_modeled,P1,F-002,HIGH,G2-03,C-MOUTH-001,pending
 HEAD-TEETH,G2,not_modeled,P1,F-001,CRITICAL,G2-03,,pending
 HEAD-FIN,G2,refined_v02,P1,F-004,HIGH,G2-01,,pending
 NECK,G2,refined_v02,P2,F-009,MEDIUM,G2-01,,pending

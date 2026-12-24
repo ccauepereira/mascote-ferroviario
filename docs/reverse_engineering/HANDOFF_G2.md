@@ -1,8 +1,9 @@
 # Handoff para o primeiro refinamento (G2)
 
 A **G2-01 foi aprovada com ressalvas pelo usuário em 24/12/2026** (V3,
-`blender/blockout/mascote_sculpt_v03.blend`). Parecer: `reports/claude_g2_01_review.md`. O gate G2 continua
-aberto; a próxima tarefa é a G2-03.
+`blender/blockout/mascote_sculpt_v03.blend`). Parecer: `reports/claude_g2_01_review.md`.
+A **G2-03 foi entregue na V4** (`blender/blockout/mascote_sculpt_v04.blend`) e aguarda a aprovação visual do
+usuário. Parecer: `reports/claude_g2_03_review.md`. O gate G2 continua aberto.
 
 ## Estado de partida
 
@@ -16,7 +17,7 @@ aberto; a próxima tarefa é a G2-03.
 ## Ordem sugerida
 
 1. **G2-01** cabeça, focinho, nadadeira e pescoço: aprovada com ressalvas (C-FIN-001 resolvido: REF-003).
-2. **G2-03** mandíbula, gengivas e dentes: requisito obrigatório ausente (F-001).
+2. **G2-03** mandíbula, gengivas e dentes: entregue na V4, aguarda aprovação visual.
 3. G2-02 olhos e supercílios.
 4. G2-04 e G2-05 braços e mãos; G2-06 pernas.
 5. G2-07 roupa, G2-08 meiões e chuteiras, G2-09 cauda (central, conforme REF-003), G2-10 integração.
@@ -25,7 +26,7 @@ Regiões, requisitos, objetos, testes, evidências e critérios de cada tarefa: 
 
 ## Proteções
 
-- V1, V2 e V3 não são sobrescritas. A próxima geometria parte da V3 aprovada e vai para outro arquivo.
+- V1, V2 e V3 não são sobrescritas. A próxima geometria parte da última versão aprovada e vai para outro arquivo.
 - Cada tarefa mexe só nas regiões dela. Atenção: deltoides estão na malha da camisa; o short é gerado
   usando o eixo da cauda; a cabeça inclui pescoço, nadadeira, supercílios e narinas numa única malha.
 - Limites dimensionais: `engineering/specifications/modeling_constraints.json`.
@@ -39,6 +40,7 @@ resolução atual. Para G2-03 e G2-07, considerar geometria dedicada unida depoi
 ## Precisa de decisão humana
 
 - **C-CLEAT-001**: travas reais ou sola plana sobre a base (afeta G2-08 e G3).
+- **C-MOUTH-001**: cor do interior da boca e das gengivas (afeta o G3).
 - Aprovação visual de cada região: nenhum teste automático a substitui.
 
 ## Evidência mínima por entrega

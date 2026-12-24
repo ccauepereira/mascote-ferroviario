@@ -60,7 +60,9 @@
     "REF-003"
    ],
    "justification": "Vista ampla e nítida para o detalhe desta região.",
-   "conflicts": [],
+   "conflicts": [
+    "C-MOUTH-001"
+   ],
    "decision_state": "provisional"
   },
   {

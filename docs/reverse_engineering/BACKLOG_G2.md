@@ -46,13 +46,13 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 |---|---|
 | Agente sugerido | Claude Code |
 | Regiões editáveis | HEAD-JAW, HEAD-MOUTH, HEAD-TEETH |
-| Objetos Blender | Cabeça • focinho e mandíbula |
+| Objetos Blender | Cabeça • focinho e mandíbula, Dentes inferiores, Dentes superiores, Gengiva inferior, Gengiva superior, Língua |
 | Regiões protegidas | todas as demais do atlas |
 | Requisitos | RA-004, RA-005, RA-006 |
 | Referências | REF-002, REF-003, REF-004 |
-| Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
+| Entradas | blender/blockout/mascote_sculpt_v03.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
 | Dependências | G2-01 |
-| Objetivo geométrico | Mandíbula espessa com dobras, gengivas, língua e duas arcadas ancoradas. |
+| Objetivo geométrico | Mandíbula curta e espessa com dobras, gengivas, língua e duas arcadas ancoradas, nos objetos Gengiva superior, Gengiva inferior, Língua, Dentes superiores e Dentes inferiores. |
 | Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis; largura mínima dos dentes medida |
 | Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
 | Concluída quando | F-001, F-002 e F-005 resolvidos |
@@ -172,7 +172,7 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 |---|---|
 | Agente sugerido | Claude Code |
 | Regiões editáveis | HEAD-CRANIUM, HEAD-SNOUT, HEAD-EYE, HEAD-BROW, HEAD-JAW, HEAD-MOUTH, HEAD-TEETH, HEAD-FIN, NECK, TORSO-CHEST, ARM-SHOULDER, ARM-UPPER, ARM-FOREARM, HAND, LEG-THIGH, LEG-KNEE, LEG-CALF, CLOTH-SHIRT, CLOTH-SHORTS, CLOTH-SOCKS, CLEAT, TAIL, EMBLEM |
-| Objetos Blender | Braço D, Braço E, Cabeça • focinho e mandíbula, Camisa • caixa torácica, Cauda, Chuteira D, Chuteira E, Meião D, Meião E, Olho D, Olho E, Perna D, Perna E, Punho fechado D, Punho fechado E, Shorts • pelve e coxas |
+| Objetos Blender | Braço D, Braço E, Cabeça • focinho e mandíbula, Camisa • caixa torácica, Cauda, Chuteira D, Chuteira E, Dentes inferiores, Dentes superiores, Gengiva inferior, Gengiva superior, Língua, Meião D, Meião E, Olho D, Olho E, Perna D, Perna E, Punho fechado D, Punho fechado E, Shorts • pelve e coxas |
 | Regiões protegidas | todas as demais do atlas |
 | Requisitos | RNF-001, RNF-013 |
 | Referências | REF-001, REF-002, REF-003, REF-004 |

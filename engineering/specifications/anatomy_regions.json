@@ -243,10 +243,12 @@
    "surface": "Dobras largas, imprimíveis; sem microvincos.",
    "proportion_metrics": [
     "M-MOUTH-WIDTH",
-    "M-CHIN-HEIGHT"
+    "M-CHIN-HEIGHT",
+    "M-JAW-SETBACK"
    ],
    "geometric_constraints": [
-    "queixo em Z≈149 mm"
+    "queixo em Z≈149 mm",
+    "frente da mandíbula (Z 148–156) 12–16 mm atrás da ponta do focinho (Y 20–24); alvo pedido pelo usuário, sobre leitura estimada na REF-003"
    ],
    "v02_state": "Sorriso em V com comissuras altas; mandíbula longa e fina de perfil; sem dobras.",
    "acceptance": [
@@ -266,7 +268,10 @@
    "name": "Cavidade oral, gengivas e língua",
    "group": "head",
    "blender_objects": [
-    "Cabeça • focinho e mandíbula"
+    "Cabeça • focinho e mandíbula",
+    "Gengiva superior",
+    "Gengiva inferior",
+    "Língua"
    ],
    "requirements": [
     "RA-005"
@@ -313,7 +318,10 @@
    "id": "HEAD-TEETH",
    "name": "Dentes",
    "group": "head",
-   "blender_objects": [],
+   "blender_objects": [
+    "Dentes superiores",
+    "Dentes inferiores"
+   ],
    "requirements": [
     "RA-006"
    ],
@@ -344,7 +352,8 @@
    ],
    "geometric_constraints": [
     "proposta de modelagem: 16 superiores e 14 inferiores (não é contagem observada)",
-    "largura aparente estimada: central ≈2,0 mm, cantos ≈0,8 mm; o mínimo de trabalho do risco é 0,9–1,0 mm"
+    "largura aparente estimada: central ≈2,0 mm, cantos ≈0,8 mm; o mínimo de trabalho do risco é 0,9–1,0 mm",
+    "largura mínima de 0,9 mm medida a 1 mm da ponta, com a raiz dentro da gengiva"
    ],
    "v02_state": "Ausentes.",
    "acceptance": [

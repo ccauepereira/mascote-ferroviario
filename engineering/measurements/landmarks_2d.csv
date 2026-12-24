@@ -74,3 +74,4 @@ LEG-KNEE-101,LEG-KNEE,REF-003,side_left,740,573,1600,800,reference_estimate,leit
 LEG-CALF-101,LEG-CALF,REF-003,side_left,843,610,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Ponto posterior da panturrilha
 ARM-TRICEPS-201,ARM-UPPER,REF-003,back,152,343,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Tríceps no lado esquerdo da imagem
 LEG-CALF-201,LEG-CALF,REF-003,back,213,590,1600,800,reference_estimate,leitura manual em recortes com grade; erro estimado ±4 px,medium,Panturrilha no lado esquerdo da imagem
+HEAD-JAW-101,HEAD-JAW,REF-003,side_left,674,208,1600,800,reference_estimate,leitura manual em recorte ampliado; erro estimado ±4 px,medium,Frente do lábio inferior

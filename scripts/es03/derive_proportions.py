@@ -51,6 +51,7 @@ PAIRS = [
     ('M-TAIL-LOW-HEIGHT', 'TAIL-LOW-001', 'BODY-SOLE-001', 'y'),
     ('M-TAIL-LOW-HEIGHT', 'TAIL-LOW-101', 'BODY-SOLE-101', 'y'),
     ('M-TAIL-REACH', 'HEAD-SNOUT-101', 'TAIL-BACK-101', 'x'),
+    ('M-JAW-SETBACK', 'HEAD-SNOUT-101', 'HEAD-JAW-101', 'x'),
 ]
 P_HEADER = ['proportion_id', 'metric_id', 'ref_id', 'view', 'from_landmark', 'to_landmark', 'axis',
             'pixels', 'figure_height_px', 'ratio', 'estimate_mm', 'reading_error_mm', 'source_type']

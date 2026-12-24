@@ -178,25 +178,26 @@
    "task_id": "G2-03",
    "title": "Mandíbula, gengivas e dentes",
    "agent": "Claude Code",
-   "source_branch": "feat/es03-reverse-engineering-kit",
-   "source_commit": null,
+   "source_branch": "main",
+   "source_commit": "42f7007e1811e64c0de5052c61b3c6ff564f3eff",
    "requirements": [
     "RA-004",
     "RA-005",
     "RA-006"
    ],
    "input_files": [
-    "blender/blockout/mascote_blockout_v02.blend",
+    "blender/blockout/mascote_sculpt_v03.blend",
     "engineering/specifications/anatomy_regions.json",
     "engineering/quality/v02_findings.csv"
    ],
    "editable_files": [
-    "blender/blockout/mascote_sculpt_v03.blend",
-    "scripts/sculpt_v03/"
+    "blender/blockout/mascote_sculpt_v04.blend",
+    "scripts/sculpt_v04/"
    ],
    "protected_files": [
     "blender/blockout/mascote_blockout_v01.blend",
-    "blender/blockout/mascote_blockout_v02.blend"
+    "blender/blockout/mascote_blockout_v02.blend",
+    "blender/blockout/mascote_sculpt_v03.blend"
    ],
    "editable_regions": [
     "HEAD-JAW",
@@ -251,8 +252,8 @@
     "dimensão fora de modeling_constraints.json",
     "alteração em arquivo protegido"
    ],
-   "handoff_target": "GPT Work",
-   "objective": "Mandíbula espessa com dobras, gengivas, língua e duas arcadas ancoradas.",
+   "handoff_target": "usuário, para aprovação visual",
+   "objective": "Mandíbula curta e espessa com dobras, gengivas, língua e duas arcadas ancoradas, nos objetos Gengiva superior, Gengiva inferior, Língua, Dentes superiores e Dentes inferiores.",
    "completion_criteria": [
     "F-001, F-002 e F-005 resolvidos"
    ],

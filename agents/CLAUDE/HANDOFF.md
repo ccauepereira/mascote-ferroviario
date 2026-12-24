@@ -4,34 +4,34 @@
 Claude Code.
 
 ## Tarefa concluída
-G2-01: cabeça, focinho, nadadeira e pescoço, precedida de uma arrumação do repositório sem geometria. **Aprovada com ressalvas pelo usuário em 24/12/2026.** C-FIN-001 resolvido: nadadeira conforme REF-003.
+G2-03: mandíbula, gengivas, língua e dentes. Entrega técnica sem pendência numérica; **a aprovação visual do usuário está pendente.** Antes dela, a aprovação com ressalvas da G2-01 foi registrada e integrada na main (42f7007).
 
 ## Branch e commit de entrega
-feat/g2-01-head-fin-neck, criada da main em 592005a. Arrumação em 3a8d2e6; a V3 entrou em 9830b89. Integrada na main por fast-forward em 24/12/2026, com autorização do usuário.
+feat/g2-03-jaw-gums-teeth, criada da main em 42f7007. O commit de entrega é o que contém este registro. Sem merge.
 
 ## Versão da malha
-blender/blockout/mascote_sculpt_v03.blend, derivada de blender/blockout/mascote_blockout_v02.blend.
+blender/blockout/mascote_sculpt_v04.blend, derivada de blender/blockout/mascote_sculpt_v03.blend.
 
 ## Arquivos alterados
-Novos: blender/blockout/mascote_sculpt_v03.blend, scripts/sculpt_v03/, scripts/protected_blend.py, inspection/sculpt_v03/, reports/sculpt_v03_validation.md, reports/claude_g2_01_review.md, docs/reverse_engineering/G2-01_CONTRACT.md e tests/es03/test_protected_blend.py. Atualizados: README.md, .gitignore, scripts/generate_blockout.py, scripts/es03/validate_kit.py, tests/es03/test_kit.py, avisos nos handoffs antigos e em scripts/validate_blockout.py, docs/reverse_engineering/HANDOFF_G2.md e agents/CLAUDE/.
+Novos: blender/blockout/mascote_sculpt_v04.blend, scripts/sculpt_v04/, inspection/sculpt_v04/, reports/sculpt_v04_validation.md, reports/claude_g2_03_review.md e docs/reverse_engineering/G2-03_CONTRACT.md. Atualizados: engineering/ (medida M-JAW-SETBACK, objetos da boca, tarefa G2-03, conflito C-MOUTH-001), docs/reverse_engineering/ gerados e HANDOFF_G2.md, scripts/es03/derive_proportions.py e extract_v02_geometry.py, scripts/render_blockout_v02.py (três câmeras de close da boca), README.md e agents/CLAUDE/.
 
 ## Regiões modificadas
-HEAD-CRANIUM, HEAD-SNOUT, HEAD-FIN e NECK, todas na malha "Cabeça • focinho e mandíbula".
+HEAD-JAW na malha "Cabeça • focinho e mandíbula". HEAD-MOUTH e HEAD-TEETH em objetos novos: Gengiva superior, Gengiva inferior, Língua, Dentes superiores e Dentes inferiores.
 
 ## Regiões protegidas
-Olhos, supercílios, mandíbula, boca e pescoço junto à gola têm os vértices da V2. Os outros 24 objetos do arquivo são idênticos aos da V2. V1 e V2 não foram alteradas.
+Focinho, nadadeira, crânio, pescoço, olhos e supercílios têm os vértices da V3, inclusive tudo acima da linha do lábio superior; a maxila não mudou. Os outros 24 objetos são idênticos aos da V3. V1, V2 e V3 não foram alteradas.
 
 ## Requisitos envolvidos
-RA-001, RA-002, RA-007, RG-008 e RG-009.
+RA-004, RA-005, RA-006, RG-008, RG-009, RM-003, RM-008 e RM-010.
 
 ## Testes executados
-scripts/sculpt_v03/validate.py em Blender 4.0.2 sem pendência numérica, e reprovação confirmada com a V2 no lugar da V3; scripts/es03/validate_kit.py; tests/es03; scripts/check_agent_architecture.py.
+scripts/sculpt_v04/validate.py em Blender 4.0.2 sem pendência, e reprovação confirmada numa cópia com um vértice do crânio movido e um dente afinado; scripts/es03/validate_kit.py; tests/es03; scripts/check_agent_architecture.py.
 
 ## Evidências disponíveis
-reports/sculpt_v03_validation.md, reports/claude_g2_01_review.md e inspection/sculpt_v03/.
+reports/sculpt_v04_validation.md, reports/claude_g2_03_review.md e inspection/sculpt_v04/.
 
 ## Problemas pendentes
-A mandíbula ainda é longa (F-005) e não há dentes, gengivas ou língua (F-001, F-002): tudo isso é da G2-03. Espessura para impressão e Blender 4.3.2 sem verificação. O corretor da V2 ainda grava sobre a V2 por padrão e não deve ser executado.
+Aprovação visual da V4. F-001, F-002 e F-005 continuam open até ela. C-MOUTH-001 (cor da boca) para o G3. Malhas da boca sem união com a cabeça, sem fatiamento nem cupom. Blender 4.3.2 sem verificação.
 
 ## Próxima tarefa recomendada
-G2-03: mandíbula, gengivas e dentes, a partir da V3, em feat/g2-03-jaw-gums-teeth.
+Aprovação visual da V4. Depois, G2-02 (olhos e supercílios), a partir da V4.

@@ -94,7 +94,7 @@ Observado nas referências:
 | Volumes secundários | lábios, dobras de comissura, queixo |
 | Transições | Ramo funde-se ao masseter e ao pescoço. |
 | Superfície | Dobras largas, imprimíveis; sem microvincos. |
-| Restrições | queixo em Z≈149 mm |
+| Restrições | queixo em Z≈149 mm; frente da mandíbula (Z 148–156) 12–16 mm atrás da ponta do focinho (Y 20–24); alvo pedido pelo usuário, sobre leitura estimada na REF-003 |
 | Estado na V2 | Sorriso em V com comissuras altas; mandíbula longa e fina de perfil; sem dobras. |
 | Critérios de aceitação | mandíbula espessa de perfil; comissuras com dobras; boca compatível com duas arcadas |
 | Evidência exigida | render frontal, perfil e três quartos com material neutro; relatório de validação dimensional; comparação com REF-002/003 aprovada pelo usuário |
@@ -106,6 +106,7 @@ Proporções (mm; referência estimada por perspectiva, sem calibração):
 | M-CHIN-HEIGHT | REF-002 | front | 136.33 | 136.91 | +0.58 | compatível |
 | M-CHIN-HEIGHT | REF-003 | side_left | 137.06 | 136.91 | -0.15 | compatível |
 | M-MOUTH-WIDTH | REF-002 | front | 29.26 | 31.60 | +2.34 | divergente |
+| M-JAW-SETBACK | REF-003 | side_left | 15.26 | 3.44 | -11.82 | divergente |
 
 Divergências da V2:
 
@@ -117,7 +118,7 @@ Divergências da V2:
 
 Prioridade P1 · estado na V2: `not_modeled` · tarefa G2-03 · requisitos RA-005 · referências REF-002, REF-003
 
-Objetos Blender: Cabeça • focinho e mandíbula
+Objetos Blender: Cabeça • focinho e mandíbula, Gengiva superior, Gengiva inferior, Língua
 
 Observado nas referências:
 
@@ -153,7 +154,7 @@ Divergências da V2:
 
 Prioridade P1 · estado na V2: `not_modeled` · tarefa G2-03 · requisitos RA-006 · referências REF-002, REF-003
 
-Objetos Blender: nenhum (a criar)
+Objetos Blender: Dentes superiores, Dentes inferiores
 
 Observado nas referências:
 
@@ -169,7 +170,7 @@ Observado nas referências:
 | Volumes secundários | par de dentes maiores |
 | Transições | Base de cada dente fundida à gengiva e, se preciso, aos vizinhos. |
 | Superfície | Faces lisas, pontas arredondadas para FDM. |
-| Restrições | proposta de modelagem: 16 superiores e 14 inferiores (não é contagem observada); largura aparente estimada: central ≈2,0 mm, cantos ≈0,8 mm; o mínimo de trabalho do risco é 0,9–1,0 mm |
+| Restrições | proposta de modelagem: 16 superiores e 14 inferiores (não é contagem observada); largura aparente estimada: central ≈2,0 mm, cantos ≈0,8 mm; o mínimo de trabalho do risco é 0,9–1,0 mm; largura mínima de 0,9 mm medida a 1 mm da ponta, com a raiz dentro da gengiva |
 | Estado na V2 | Ausentes. |
 | Critérios de aceitação | duas arcadas visíveis de frente e nos perfis; nenhum dente abaixo da espessura calibrada |
 | Evidência exigida | closes frontal e laterais; medição de largura mínima; cupom impresso no G3/G4 |

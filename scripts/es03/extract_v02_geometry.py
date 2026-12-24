@@ -73,6 +73,7 @@ M = {  # metric_id: (region, valor mm, método, source_type)
     'M-EYE-HEIGHT': ('HEAD-EYE', eye.z-SOLE, 'centro do olho até o plano das solas', 'blender_measurement'),
     'M-SNOUT-HEIGHT': ('HEAD-SNOUT', snout.z-SOLE, 'vértice de Y máximo até as solas', 'blender_measurement'),
     'M-CHIN-HEIGHT': ('HEAD-JAW', chin.z-SOLE, 'queixo (y>12) até as solas', 'blender_measurement'),
+    'M-JAW-SETBACK': ('HEAD-JAW', snout.y-max(v.y for v in H if 148 <= v.z <= 156), 'Y do focinho menos Y máximo da mandíbula entre Z 148 e 156', 'blender_measurement'),
     'M-MOUTH-WIDTH': ('HEAD-JAW', 2*15.8, 'parâmetro das curvas LIP_UPPER/LIP_LOWER em scripts/v02_anatomy.py', 'design_target'),
     'M-HEAD-DEPTH': ('HEAD-CRANIUM', snout.y-neck.y, 'Y do focinho menos Y da nuca em Z=167', 'blender_measurement'),
     'M-SHOULDER-WIDTH': ('ARM-SHOULDER', size(SH, 0), 'extensão X da camisa', 'blender_measurement'),

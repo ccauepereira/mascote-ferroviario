@@ -75,3 +75,15 @@ Soluções provisórias são reversíveis e não são configuração final.
 | Solução provisória | Usar o JPEG local |
 | Precisa de decisão humana | não |
 | Estado | aberto |
+
+## C-MOUTH-001 — HEAD-MOUTH
+
+| Campo | Conteúdo |
+|---|---|
+| Referências | REF-002;REF-003 |
+| Diferença | As referências mostram o interior da boca e as gengivas em vermelho-escuro; docs/multipart_plan.md prevê cinza, preto e branco para a cabeça |
+| Impacto geométrico | Número de cores da cabeça, trocas de filamento, purga e separação das peças da boca |
+| Alternativas | A) quarta cor vermelha no interior e nas gengivas; B) interior preto e gengivas cinza; C) interior preto e gengivas vermelhas só se a peça for pintada à parte |
+| Solução provisória | Sem decisão: malhas separadas e material neutro; decidir no G3 |
+| Precisa de decisão humana | sim |
+| Estado | aberto |
