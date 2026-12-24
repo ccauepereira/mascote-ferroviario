@@ -107,7 +107,7 @@ def outputs(root):
             ['Estado', 'aberto' if c['status'] == 'open' else 'resolvido']])+'\n')
     out[DOCS+'REFERENCE_CONFLICTS.md'] = text.rstrip()+'\n'
 
-    text = NOTE+('# Backlog do refinamento (G2)\n\nTarefas planejadas; nenhuma foi iniciada. Contrato completo de cada uma em '
+    text = NOTE+('# Backlog do refinamento (G2)\n\nSituação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo de cada uma em '
                  '[backlog_g2.json](../../engineering/specifications/backlog_g2.json). Na ordem sugerida:\n\n')
     for t in tasks:
         text += (f'## {t["task_id"]} — {t["title"]}\n\n'+table(['Campo', 'Conteúdo'], [

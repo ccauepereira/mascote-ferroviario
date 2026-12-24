@@ -2,7 +2,7 @@
 
 # Backlog do refinamento (G2)
 
-Tarefas planejadas; nenhuma foi iniciada. Contrato completo de cada uma em [backlog_g2.json](../../engineering/specifications/backlog_g2.json). Na ordem sugerida:
+Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo de cada uma em [backlog_g2.json](../../engineering/specifications/backlog_g2.json). Na ordem sugerida:
 
 ## G2-01 — Cabeça, focinho, nadadeira e pescoço
 

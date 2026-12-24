@@ -4,10 +4,10 @@
 Claude Code.
 
 ## Tarefa concluída
-G2-01: cabeça, focinho, nadadeira e pescoço, precedida de uma arrumação do repositório sem geometria. A entrega técnica está completa e a aprovação visual do usuário está pendente.
+G2-01: cabeça, focinho, nadadeira e pescoço, precedida de uma arrumação do repositório sem geometria. **Aprovada com ressalvas pelo usuário em 24/12/2026.** C-FIN-001 resolvido: nadadeira conforme REF-003.
 
 ## Branch e commit de entrega
-feat/g2-01-head-fin-neck, criada da main em 592005a. Arrumação em 3a8d2e6; a V3 está no commit que contém este registro. Sem merge.
+feat/g2-01-head-fin-neck, criada da main em 592005a. Arrumação em 3a8d2e6; a V3 entrou em 9830b89. Integrada na main por fast-forward em 24/12/2026, com autorização do usuário.
 
 ## Versão da malha
 blender/blockout/mascote_sculpt_v03.blend, derivada de blender/blockout/mascote_blockout_v02.blend.
@@ -31,7 +31,7 @@ scripts/sculpt_v03/validate.py em Blender 4.0.2 sem pendência numérica, e repr
 reports/sculpt_v03_validation.md, reports/claude_g2_01_review.md e inspection/sculpt_v03/.
 
 ## Problemas pendentes
-Aprovação visual da V3. A mandíbula ainda é longa (F-005) e não há dentes, gengivas ou língua (F-001, F-002): tudo isso é da G2-03. Espessura para impressão e Blender 4.3.2 sem verificação. O corretor da V2 ainda grava sobre a V2 por padrão e não deve ser executado.
+A mandíbula ainda é longa (F-005) e não há dentes, gengivas ou língua (F-001, F-002): tudo isso é da G2-03. Espessura para impressão e Blender 4.3.2 sem verificação. O corretor da V2 ainda grava sobre a V2 por padrão e não deve ser executado.
 
 ## Próxima tarefa recomendada
-Depois da aprovação visual da V3, G2-03: mandíbula, gengivas e dentes, a partir da V3.
+G2-03: mandíbula, gengivas e dentes, a partir da V3, em feat/g2-03-jaw-gums-teeth.

@@ -36,9 +36,9 @@ Soluções provisórias são reversíveis e não são configuração final.
 | Diferença | A nadadeira da REF-003 é bem maior que a leitura da prancha pequena |
 | Impacto geométrico | Silhueta lateral, fragilidade e corte de impressão |
 | Alternativas | A) REF-003; B) intermediária |
-| Solução provisória | Seguir REF-003/002 para anatomia, reversível |
+| Solução provisória | Opção A, decidido pelo usuário em 24/12/2026: nadadeira conforme REF-003 |
 | Precisa de decisão humana | não |
-| Estado | aberto |
+| Estado | resolvido |
 
 ## C-CLEAT-001 — CLEAT
 

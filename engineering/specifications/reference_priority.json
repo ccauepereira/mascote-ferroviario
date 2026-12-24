@@ -80,11 +80,11 @@
     "REF-002",
     "REF-001"
    ],
-   "justification": "REF-003 mostra a lâmina inteira de perfil.",
+   "justification": "REF-003 mostra a lâmina inteira de perfil; nadadeira conforme REF-003, decidido pelo usuário em 24/12/2026.",
    "conflicts": [
     "C-FIN-001"
    ],
-   "decision_state": "provisional"
+   "decision_state": "confirmed"
   },
   {
    "region_id": "NECK",

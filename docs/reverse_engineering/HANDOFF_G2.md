@@ -1,7 +1,8 @@
 # Handoff para o primeiro refinamento (G2)
 
-A **G2-01 foi entregue na V3** (`blender/blockout/mascote_sculpt_v03.blend`) e aguarda a aprovação visual do
-usuário. Parecer: `reports/claude_g2_01_review.md`. As demais tarefas do G2 não foram iniciadas.
+A **G2-01 foi aprovada com ressalvas pelo usuário em 24/12/2026** (V3,
+`blender/blockout/mascote_sculpt_v03.blend`). Parecer: `reports/claude_g2_01_review.md`. O gate G2 continua
+aberto; a próxima tarefa é a G2-03.
 
 ## Estado de partida
 
@@ -14,7 +15,7 @@ usuário. Parecer: `reports/claude_g2_01_review.md`. As demais tarefas do G2 nã
 
 ## Ordem sugerida
 
-1. **G2-01** cabeça, focinho, nadadeira e pescoço: entregue, aguarda aprovação visual.
+1. **G2-01** cabeça, focinho, nadadeira e pescoço: aprovada com ressalvas (C-FIN-001 resolvido: REF-003).
 2. **G2-03** mandíbula, gengivas e dentes: requisito obrigatório ausente (F-001).
 3. G2-02 olhos e supercílios.
 4. G2-04 e G2-05 braços e mãos; G2-06 pernas.
@@ -24,7 +25,7 @@ Regiões, requisitos, objetos, testes, evidências e critérios de cada tarefa: 
 
 ## Proteções
 
-- V1 e V2 não são sobrescritas. A próxima geometria parte da V3 aprovada e vai para outro arquivo.
+- V1, V2 e V3 não são sobrescritas. A próxima geometria parte da V3 aprovada e vai para outro arquivo.
 - Cada tarefa mexe só nas regiões dela. Atenção: deltoides estão na malha da camisa; o short é gerado
   usando o eixo da cauda; a cabeça inclui pescoço, nadadeira, supercílios e narinas numa única malha.
 - Limites dimensionais: `engineering/specifications/modeling_constraints.json`.
