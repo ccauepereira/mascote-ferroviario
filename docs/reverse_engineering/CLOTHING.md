@@ -4,7 +4,7 @@
 
 ## TORSO-CHEST — Peitoral e dorsais
 
-Prioridade P3 · estado na V2: `refined_v02` · tarefa G2-04 · requisitos RA-013 · referências REF-002, REF-003
+Prioridade P3 · estado na V2: `refined_v02` · tarefa G2-13 · requisitos RA-013 · referências REF-002, REF-003
 
 Objetos Blender: Camisa • caixa torácica
 
@@ -35,7 +35,7 @@ Proporções (mm; referência estimada por perspectiva, sem calibração):
 
 ## CLOTH-SHIRT — Camisa, mangas e gola
 
-Prioridade P2 · estado na V2: `refined_v02` · tarefa G2-07 · requisitos RA-013 · referências REF-002, REF-003, REF-001
+Prioridade P2 · estado na V2: `refined_v02` · tarefa G2-13 · requisitos RA-013 · referências REF-002, REF-003, REF-001
 
 Objetos Blender: Camisa • caixa torácica
 
@@ -73,7 +73,7 @@ Divergências da V2:
 
 ## CLOTH-SHORTS — Short
 
-Prioridade P2 · estado na V2: `blockout_v1` · tarefa G2-07 · requisitos RA-014 · referências REF-002, REF-003
+Prioridade P2 · estado na V2: `blockout_v1` · tarefa G2-13 · requisitos RA-014 · referências REF-002, REF-003
 
 Objetos Blender: Shorts • pelve e coxas
 
@@ -112,7 +112,7 @@ Divergências da V2:
 
 ## CLOTH-SOCKS — Meiões
 
-Prioridade P2 · estado na V2: `blockout_v1` · tarefa G2-08 · requisitos RA-015 · referências REF-002, REF-003
+Prioridade P2 · estado na V2: `blockout_v1` · tarefa G2-13 · requisitos RA-015 · referências REF-002, REF-003
 
 Objetos Blender: Meião D, Meião E
 
@@ -148,7 +148,7 @@ Divergências da V2:
 
 ## EMBLEM — Escudo FAC e estrelas
 
-Prioridade P3 · estado na V2: `not_modeled` · tarefa G2-07 · requisitos RA-013 · referências REF-001, REF-002
+Prioridade P3 · estado na V2: `not_modeled` · tarefa G2-15 · requisitos RA-013 · referências REF-001, REF-002
 
 Objetos Blender: nenhum (a criar)
 
