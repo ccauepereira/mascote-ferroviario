@@ -30,4 +30,6 @@ jobs:
       - name: Run tests
         run: python3 -m unittest discover -s tests/es03 -v
       - name: Verify agent architecture
-        run: python3 scripts/check_agent_architecture.py
+        run: |
+          git switch -c docs/doc01-ci-check
+          python3 scripts/check_agent_architecture.py
