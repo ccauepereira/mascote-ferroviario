@@ -1,0 +1,20 @@
+# Requisitos RM
+
+Cada linha é um requisito. Prioridade MUST, fonte ES-01, salvo indicação. Estados descrevem evidência na V2, não a aprovação final. Dependências e método usam as convenções em [SRS](SRS.md).
+
+| ID | Título | Descrição e critério de aceitação | Prioridade | Fonte | Dependência | Verificação e evidência | Estado | Gate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RM-001 | Escala | Verificar montagem a 200 mm incluindo base nominal 12 mm e avaliar versão futura 180 mm. Aceite: resultado registrado e conferido. | MUST | ES-01 | RF-001 | medição, fatiamento ou ensaio conforme requisito; evidência final PENDING | parcial | G4 |
+| RM-002 | Material | Selecionar PLA e registrar fabricante e lote usados nas amostras. Aceite: resultado registrado e conferido. | MUST | ES-01 | RF-001 | medição, fatiamento ou ensaio conforme requisito; evidência final PENDING | pendente | G4 |
+| RM-003 | Espessura | Medir seções críticas e calibrar mínimo por geometria, bico, orientação e teste físico. Aceite: resultado registrado e conferido. | MUST | ES-01 | RF-001 | medição, fatiamento ou ensaio conforme requisito; evidência final PENDING | pendente | G3 |
+| RM-004 | Sólidos | Conferir fechamento, manifold, normais e interseções por peça final. Aceite: resultado registrado e conferido. | MUST | ES-01 | RF-001 | medição, fatiamento ou ensaio conforme requisito; evidência final PENDING | parcial | G3 |
+| RM-005 | Orientação e suportes | Comparar orientações, marcas, aderência, suporte e esforço nas peças. Aceite: resultado registrado e conferido. | MUST | ES-01 | RF-001 | medição, fatiamento ou ensaio conforme requisito; evidência final PENDING | pendente | G3 |
+| RM-006 | Divisão | Definir cortes ocultos, caminhos de inserção e ordem de montagem. Aceite: resultado registrado e conferido. | MUST | ES-01 | RF-001 | medição, fatiamento ou ensaio conforme requisito; evidência final PENDING | pendente | G3 |
+| RM-007 | Encaixes | Parametrizar conectores, dimensões e folgas, testando cupom da máquina e PLA. Aceite: resultado registrado e conferido. | MUST | ES-01 | RF-001 | medição, fatiamento ou ensaio conforme requisito; evidência final PENDING | pendente | G3 |
+| RM-008 | Resistência | Ensaiar raízes, conexões e detalhes impressos na orientação escolhida. Aceite: resultado registrado e conferido. | MUST | ES-01 | RF-001 | medição, fatiamento ou ensaio conforme requisito; evidência final PENDING | pendente | G4 |
+| RM-009 | Colagem | Verificar acesso à cola, área de contato e montagem a seco antes da colagem. Aceite: resultado registrado e conferido. | MUST | ES-01 | RF-001 | medição, fatiamento ou ensaio conforme requisito; evidência final PENDING | pendente | G4 |
+| RM-010 | Cores | Mapear cores para cada parte e conferir importação e troca de filamentos. Aceite: resultado registrado e conferido. | MUST | ES-01 | RF-001 | medição, fatiamento ou ensaio conforme requisito; evidência final PENDING | pendente | G4 |
+| RM-011 | Estabilidade | Estimar centro de massa e testar estabilidade física sobre a base. Aceite: resultado registrado e conferido. | MUST | ES-01 | RF-001 | medição, fatiamento ou ensaio conforme requisito; evidência final PENDING | pendente | G4 |
+| RM-012 | Compatibilidade física | Validar volume útil de cada peça e periféricos na Ender-3 V3, SPARKX i7 e AD5X. Aceite: resultado registrado e conferido. | MUST | ES-01 | RF-001 | medição, fatiamento ou ensaio conforme requisito; evidência final PENDING | pendente | G4 |
+| RM-013 | Fatiamento e ensaios | Registrar perfil, bico, camadas, consumo, suportes, purga e resultados dos cupons. Aceite: resultado registrado e conferido. | MUST | ES-01 | RF-001 | medição, fatiamento ou ensaio conforme requisito; evidência final PENDING | pendente | G4 |
+| RM-014 | Arquivos | Exportar STL e 3MF e reimportar em fatiador, conferindo escala e conteúdo. Aceite: resultado registrado e conferido. | MUST | ES-01 | RF-001 | medição, fatiamento ou ensaio conforme requisito; evidência final PENDING | pendente | G4 |
