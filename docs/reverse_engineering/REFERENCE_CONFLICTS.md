@@ -12,7 +12,7 @@ Soluções provisórias são reversíveis e não são configuração final.
 | Diferença | REF-001/002 mostram gancho lateral à esquerda anatômica; REF-003 mostra cauda central atrás e gancho voltado para trás no perfil |
 | Impacto geométrico | Define trajetória, silhueta frontal, folga das pernas, recorte do short e futuro conector |
 | Alternativas | A) manter a V2 (lateral); B) REF-003 (central, gancho para trás); C) raiz central com barriga para trás e ponta girada ~45° para a esquerda, visível de frente e no perfil |
-| Solução provisória | Opção B, decidido pelo usuário em 24/12/2026: seguir a REF-003 |
+| Solução provisória | UD-021, decidida pelo usuário em 24/12/2026: raiz central, descida pelo centro e gancho para o lado esquerdo, com a ponta visível de frente (substitui a opção B) |
 | Precisa de decisão humana | não |
 | Estado | resolvido |
 
@@ -24,7 +24,7 @@ Soluções provisórias são reversíveis e não são configuração final.
 | Diferença | Ponto inferior da cauda ≈24 mm acima das solas na REF-002 e ≈42 mm na REF-003 |
 | Impacto geométrico | Muda o comprimento do arco e a folga para a panturrilha |
 | Alternativas | Seguir a vista da configuração escolhida em C-TAIL-001 |
-| Solução provisória | Altura segue a REF-003 (≈42 mm acima das solas), consequência da decisão de C-TAIL-001 |
+| Solução provisória | Arco inferior segue a REF-002 (≈24 mm acima das solas), consequência da UD-021; o desvio do perfil da REF-003 fica registrado |
 | Precisa de decisão humana | não |
 | Estado | resolvido |
 

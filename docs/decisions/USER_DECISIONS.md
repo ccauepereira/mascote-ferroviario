@@ -25,12 +25,15 @@ Registro das decisões que o usuário tomou em conversa. Ordem de autoridade do 
 | UD-017 | **Base: "FAC" de frente para quem olha**, com a ponta do escudo para trás, por baixo da cauda. | G3-02, G3-03 |
 | UD-018 | **Pintura à mão só na parte preta do olho** (íris e pupila). Todo o resto sai com a cor da impressora: branco do olho, dentes, gengiva, boca, faixas, escudos e estrela. | G2-12, G3-01, G3-03 |
 | UD-019 | **Topo da base com o desenho completo do escudo, com as cores e as letras "FAC" como na foto**, sem a estrela. Nada pintado à mão: as cores saem da impressora (UD-018). | G3-02, G3-03 |
+| UD-020 | **A plaquinha do peito leva as duas estrelas**, como no escudo oficial. A base continua sem estrela (UD-010). | G2-15, G3-03 |
+| UD-021 | **Caminho da cauda que concilia as duas referências**: raiz aprovada no meio, logo abaixo do cós; desce pelo centro das costas (REF-003); o gancho desvia para o lado esquerdo anatômico (X−), para trás e para cima; de frente, a ponta aparece por fora da perna esquerda (REF-002), entre a altura da bainha do short e a do meião. Nada da cauda entre as pernas na vista de frente. Substitui a escolha anterior de seguir só a REF-003. | G2-13 (revisão 2), G2-16, G3-06 |
 
 ## Decisões anteriores já registradas em outros arquivos
 
 - G2-01 aprovada com ressalvas; C-FIN-001 resolvido (nadadeira conforme REF-003).
-- Cauda conforme a REF-003 (descendo pelo centro, gancho para trás).
+- Cauda conforme a REF-003 (descendo pelo centro, gancho para trás). **Substituída pela UD-021.**
 - G2-03 aprovada como etapa intermediária.
 - V5 (G2-11) aprovada como base: contorno aprovado; expressão e detalhes ficam para a G2-12.
 - V6 (G2-12) aprovada visualmente; V6 protegida. Fecha F-001, F-002, F-005, F-007 e F-008.
+- Contorno da V7 (G2-13) aprovado, exceto a cauda; a correção é a revisão 2 (V7.2).
 - Limites PC-002 (ponta do focinho até Y 40) e PC-003 (profundidade da cabeça sem a nadadeira, até 66 mm).

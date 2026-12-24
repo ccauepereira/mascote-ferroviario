@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "status": "Cabeça V6 aprovada; V7 (G2-13) entregue, aguardando aprovação visual do usuário; G2-14 a G2-16 e G2-10 pendentes; G2-02 e G2-04..09 absorvidas.",
+  "status": "Cabeça V6 aprovada; contorno da V7 aprovado, exceto a cauda; V7.2 (G2-13, revisão 2) entregue, aguardando aprovação do usuário; G2-14 a G2-16 e G2-10 pendentes; G2-02 e G2-04..09 absorvidas.",
   "tasks": [
     {
       "task_id": "G2-01",
@@ -1097,7 +1097,43 @@
         "REF-002",
         "REF-003"
       ],
-      "status": "delivered_pending_approval"
+      "status": "delivered_pending_approval",
+      "revision": 2,
+      "revisions": [
+        {
+          "revision": 2,
+          "title": "Correção do caminho da cauda (V7 → V7.2)",
+          "source_branch": "feat/g2-13-body-contour",
+          "source_commit": "3740fdab95ca76cc8fd1b602ba264e9c33025fd7",
+          "decisions": [
+            "UD-020",
+            "UD-021"
+          ],
+          "editable_files": [
+            "blender/blockout/mascote_sculpt_v07_2.blend",
+            "scripts/sculpt_v07_2/",
+            "engineering/interfaces/body_interfaces.json (só tail_segment)"
+          ],
+          "editable_regions": [
+            "TAIL"
+          ],
+          "protected_files": [
+            "blender/blockout/mascote_sculpt_v07.blend"
+          ],
+          "expected_outputs": [
+            "blender/blockout/mascote_sculpt_v07_2.blend",
+            "inspection/sculpt_v07_2/",
+            "reports/sculpt_v07_2_validation.md",
+            "reports/g2_13_2_tail_path.md"
+          ],
+          "required_tests": [
+            "regras medidas da cauda nas vistas ortográficas",
+            "só a cauda difere da V7",
+            "contorno nas quatro vistas contra REF-002/003"
+          ],
+          "status": "delivered_pending_approval"
+        }
+      ]
     },
     {
       "task_id": "G2-14",

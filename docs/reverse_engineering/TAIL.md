@@ -10,20 +10,20 @@ Objetos Blender: Cauda, Shorts • pelve e coxas
 
 Observado nas referências:
 
-- REF-003: cauda central descendente vista de trás e gancho voltado para trás no perfil (configuração escolhida)
-- REF-001/002 mostram gancho lateral, preterido pela decisão do usuário
+- REF-003: cauda central descendente vista de trás e gancho voltado para trás no perfil
+- REF-001/002 mostram gancho lateral à esquerda anatômica; a UD-021 concilia as duas leituras
 - Seção cheia e redonda, afunilando em ponta
 
 | Aspecto | Definição |
 |---|---|
-| Anatomia 3D esperada | Raiz sacral espessa no plano médio, descida central atrás das pernas, barriga arredondada e ponta elevada em gancho voltado para trás. |
+| Anatomia 3D esperada | Raiz sacral espessa no plano médio, descida pelo centro das costas, desvio para o lado esquerdo por trás da perna e gancho para trás e para cima, com a ponta por fora da perna esquerda (UD-021). |
 | Volumes primários | raiz, barriga, ponta |
 | Volumes secundários | sulco ventral visível na REF-003 |
 | Transições | Sai do sacro através do short. |
 | Superfície | Lisa; sulco ventral opcional. |
-| Restrições | eixo no plano sagital (X≈0); alvos estimados: ponta em Z≈88 mm e arco inferior em Z≈54 mm, fora das faixas da V2 (66–73 e 28–39); largura estimada na barriga ≈17 mm; folga cauda–membro inferior ≥ 5 mm |
+| Restrições | eixo no plano sagital (X≈0) só na raiz; desvio para X− abaixo de tail_root (UD-021); ponta em Z 66–73, entre o topo do meião e a bainha do short; arco inferior em Z 28–39; largura estimada na barriga ≈17 mm; folga cauda–membro inferior ≥ 5 mm |
 | Estado na V2 | Gancho lateral conforme REF-001/002; precisa ser refeito para a configuração escolhida. |
-| Critérios de aceitação | de costas: cauda central sem retorno lateral; de perfil: gancho voltado para trás como na REF-003 |
+| Critérios de aceitação | de costas: centrada até o desvio e, depois dele, só do lado esquerdo; de perfil: gancho para trás e para cima; de frente: nada da cauda entre as pernas; ponta por fora da perna esquerda, sem encostar |
 | Evidência exigida | frente, costas e duas laterais |
 
 Proporções (mm; referência estimada por perspectiva, sem calibração):

@@ -56,12 +56,12 @@ alterados, achados `F-…` atendidos e handoff em `agents/CLAUDE/HANDOFF.md`.
 
 ## Atualização DOC-01 — rota de escultura após aprovação da V6
 
-O [ROADMAP](../roadmap/ROADMAP.md) e as [decisões UD-001 a UD-019](../decisions/USER_DECISIONS.md) substituem a sequência histórica G2-04 a G2-09 descrita acima, sem apagar seu histórico:
+O [ROADMAP](../roadmap/ROADMAP.md) e as [decisões UD-001 a UD-021](../decisions/USER_DECISIONS.md) substituem a sequência histórica G2-04 a G2-09 descrita acima, sem apagar seu histórico:
 
 - **G2-13:** contorno do corpo (V6 → V7), com encaixe pescoço/gola e vistas frente/costas/perfis.
 - **G2-14:** musculatura de braços, mãos, tronco e pernas; absorve G2-04, G2-05 e G2-06; usar catálogo `body_details.json` parametrizado após aprovação do contorno.
 - **G2-15:** uniforme, meiões, chuteiras de **sola lisa** e rebaixos para plaquinhas; absorve G2-07 e G2-08. Sem nome/número nas costas.
-- **G2-16:** cauda central com gancho posterior, incluindo sua raiz no short; absorve G2-09.
+- **G2-16:** detalhe da cauda no caminho da UD-021 (raiz central, gancho para o lado esquerdo), incluindo sua raiz no short; absorve G2-09.
 - **G2-10:** integração global após G2-13…16 e aprovação estética humana.
 
 A G2-02 está absorvida pela G2-11. A cabeça V6 continua **protegida** e nenhuma nova escultura é autorizada por este adendo. A dúvida `C-CLEAT-001` está **resolvida pela UD-008**; não solicitar a escolha novamente. `C-MOUTH-001` e a extensão da zona branca da garganta/barriga permanecem abertas para o planejamento de cores.
