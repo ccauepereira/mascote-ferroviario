@@ -7,3 +7,4 @@
 | ES-01 | c995ce6 | 930e412 | docs/requirements/ e docs/architecture/repository_audit.md | 70 requisitos e evidências iniciais; G2–G4 pendentes |
 | ES-02 | 930e412 | HEAD que contém este registro | SKILL.md, AGENTS.md, CLAUDE.md, agents/, docs/architecture/ e scripts/check_agent_architecture.py | Protocolo e verificação documental; ver handoff para testes e limitações |
 | ES-03 (concluída pelo Claude Code a pedido do usuário) | b294e20 | HEAD que contém este registro | engineering/, docs/reverse_engineering/, inspection/reverse_engineering/, scripts/es03/, tests/es03/ | Atlas de 24 regiões, medidas, conflitos e backlog; BLENDs intactos; G2 não iniciado; 4.3.2 pendente |
+| GPT-SYNC-01 (auditoria parcial) | 5fbcfef | HEAD de docs/gpt-sync-01 | reports/gpt_sync_01.md, agents/GPT/ | Merge V6 já existia; ROADMAP/USER_DECISIONS ZIP ausentes, portanto integração DOC-01 e testes não feitos; planejamento G3 documentado sem geometria |
