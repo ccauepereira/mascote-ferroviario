@@ -86,6 +86,14 @@
   {
    "name": "variante futura",
    "value": 180
+  },
+  {
+   "name": "cauda, Z da ponta (estimativa REF-003)",
+   "value": 88
+  },
+  {
+   "name": "cauda, Z do arco inferior (estimativa REF-003)",
+   "value": 54
   }
  ],
  "protected_files": [
@@ -103,6 +111,6 @@
   "Salvar geometria nova em blender/blockout/mascote_sculpt_v03.blend ou posterior; nunca sobre V1 ou V2.",
   "Não executar scripts/correct_blockout_v02.py sem V02_OUT apontando para outro arquivo.",
   "Rodar a validação dimensional e comparar renders das regiões adjacentes.",
-  "Tail: não alterar trajetória antes de C-TAIL-001 ser decidido."
+  "Cauda: seguir a REF-003 (decidido pelo usuário em 24/12/2026: seguir a REF-003). Antes da G2-09, revisar as faixas \"Cauda, Z da ponta\" e \"Cauda, Z do arco inferior\", que descrevem a V2."
  ]
 }

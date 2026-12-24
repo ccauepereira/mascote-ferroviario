@@ -754,7 +754,8 @@
     "validação dimensional",
     "regressão das regiões protegidas",
     "topologia: malhas fechadas, sem túneis",
-    "folga cauda–perna ≥ 5 mm"
+    "folga cauda–perna ≥ 5 mm",
+    "revisar no validador as faixas de Z da cauda para os alvos da REF-003"
    ],
    "required_evidence": [
     "renders com material neutro nas mesmas câmeras",
@@ -765,11 +766,10 @@
    "stop_conditions": [
     "conflito sem decisão que afete a região",
     "dimensão fora de modeling_constraints.json",
-    "alteração em arquivo protegido",
-    "C-TAIL-001 ainda aberto"
+    "alteração em arquivo protegido"
    ],
    "handoff_target": "GPT Work",
-   "objective": "Aplicar a configuração escolhida pelo usuário.",
+   "objective": "Refazer a cauda central com gancho para trás (REF-003) e ajustar a abertura do short.",
    "completion_criteria": [
     "F-021 resolvido"
    ],

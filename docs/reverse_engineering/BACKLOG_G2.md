@@ -160,11 +160,11 @@ Tarefas planejadas; nenhuma foi iniciada. Contrato completo de cada uma em [back
 | Referências | REF-001, REF-002, REF-003, REF-004 |
 | Entradas | blender/blockout/mascote_blockout_v02.blend, engineering/specifications/anatomy_regions.json, engineering/quality/v02_findings.csv |
 | Dependências | G2-07 |
-| Objetivo geométrico | Aplicar a configuração escolhida pelo usuário. |
-| Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis; folga cauda–perna ≥ 5 mm |
+| Objetivo geométrico | Refazer a cauda central com gancho para trás (REF-003) e ajustar a abertura do short. |
+| Testes | validação dimensional; regressão das regiões protegidas; topologia: malhas fechadas, sem túneis; folga cauda–perna ≥ 5 mm; revisar no validador as faixas de Z da cauda para os alvos da REF-003 |
 | Evidências | renders com material neutro nas mesmas câmeras; validação dimensional; lista de vértices ou objetos alterados |
 | Concluída quando | F-021 resolvido |
-| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido; C-TAIL-001 ainda aberto |
+| Parar se | conflito sem decisão que afete a região; dimensão fora de modeling_constraints.json; alteração em arquivo protegido |
 
 ## G2-10 — Integração anatômica
 

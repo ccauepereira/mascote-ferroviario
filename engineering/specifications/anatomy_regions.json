@@ -1192,18 +1192,18 @@
     "RA-017"
    ],
    "references": [
-    "REF-001",
+    "REF-003",
     "REF-002",
-    "REF-003"
+    "REF-001"
    ],
    "modeling_state": "refined_v02",
    "priority": "P1",
    "observed": [
-    "REF-001/002: gancho lateral à esquerda anatômica",
-    "REF-003: cauda central descendente vista de trás e gancho voltado para trás no perfil",
+    "REF-003: cauda central descendente vista de trás e gancho voltado para trás no perfil (configuração escolhida)",
+    "REF-001/002 mostram gancho lateral, preterido pela decisão do usuário",
     "Seção cheia e redonda, afunilando em ponta"
    ],
-   "expected_anatomy": "Raiz sacral espessa, barriga inferior arredondada e ponta elevada. A direção do gancho depende de decisão (C-TAIL-001).",
+   "expected_anatomy": "Raiz sacral espessa no plano médio, descida central atrás das pernas, barriga arredondada e ponta elevada em gancho voltado para trás.",
    "primary_volumes": [
     "raiz",
     "barriga",
@@ -1221,12 +1221,15 @@
     "M-TAIL-REACH"
    ],
    "geometric_constraints": [
-    "folga cauda–membro inferior ≥ 5 mm",
-    "não alterar antes da decisão do usuário"
+    "eixo no plano sagital (X≈0)",
+    "alvos estimados: ponta em Z≈88 mm e arco inferior em Z≈54 mm, fora das faixas da V2 (66–73 e 28–39)",
+    "largura estimada na barriga ≈17 mm",
+    "folga cauda–membro inferior ≥ 5 mm"
    ],
-   "v02_state": "Gancho lateral, coerente com REF-001/002.",
+   "v02_state": "Gancho lateral conforme REF-001/002; precisa ser refeito para a configuração escolhida.",
    "acceptance": [
-    "configuração escolhida pelo usuário e reproduzida nas vistas"
+    "de costas: cauda central sem retorno lateral",
+    "de perfil: gancho voltado para trás como na REF-003"
    ],
    "evidence_required": [
     "frente, costas e duas laterais"

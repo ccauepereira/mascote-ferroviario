@@ -10,7 +10,7 @@ Não altera geometria e não aprova o G2.
 3. Atlas da região em que vai trabalhar: [cabeça](HEAD.md), [face e dentes](FACE_AND_TEETH.md),
    [braços e mãos](ARMS_AND_HANDS.md), [pernas](LEGS.md), [roupa](CLOTHING.md),
    [chuteiras e base](CLEATS.md), [cauda](TAIL.md).
-4. [Conflitos abertos](REFERENCE_CONFLICTS.md).
+4. [Conflitos e decisões](REFERENCE_CONFLICTS.md) e [propostas de mudança](CHANGE_PROPOSALS.md).
 
 ## Rastreabilidade
 

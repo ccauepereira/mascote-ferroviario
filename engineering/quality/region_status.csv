@@ -20,6 +20,6 @@ CLOTH-SHIRT,G2,refined_v02,P2,F-017,MEDIUM,G2-07,,pending
 CLOTH-SHORTS,G2,blockout_v1,P2,F-018,MEDIUM,G2-07,,pending
 CLOTH-SOCKS,G2,blockout_v1,P2,F-019,MEDIUM,G2-08,,pending
 CLEAT,G2,blockout_v1,P1,F-020,HIGH,G2-08,C-CLEAT-001,pending
-TAIL,G2,refined_v02,P1,F-021,HIGH,G2-09,C-TAIL-001;C-TAIL-002,pending
+TAIL,G2,refined_v02,P1,F-021,HIGH,G2-09,,pending
 EMBLEM,G2,not_modeled,P3,F-022,MEDIUM,G2-07,,pending
 BASE,G3,blockout_v1,P3,,,G3,C-FILE-001,pending

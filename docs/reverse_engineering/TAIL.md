@@ -4,26 +4,26 @@
 
 ## TAIL — Cauda
 
-Prioridade P1 · estado na V2: `refined_v02` · tarefa G2-09 · requisitos RA-017 · referências REF-001, REF-002, REF-003
+Prioridade P1 · estado na V2: `refined_v02` · tarefa G2-09 · requisitos RA-017 · referências REF-003, REF-002, REF-001
 
 Objetos Blender: Cauda, Shorts • pelve e coxas
 
 Observado nas referências:
 
-- REF-001/002: gancho lateral à esquerda anatômica
-- REF-003: cauda central descendente vista de trás e gancho voltado para trás no perfil
+- REF-003: cauda central descendente vista de trás e gancho voltado para trás no perfil (configuração escolhida)
+- REF-001/002 mostram gancho lateral, preterido pela decisão do usuário
 - Seção cheia e redonda, afunilando em ponta
 
 | Aspecto | Definição |
 |---|---|
-| Anatomia 3D esperada | Raiz sacral espessa, barriga inferior arredondada e ponta elevada. A direção do gancho depende de decisão (C-TAIL-001). |
+| Anatomia 3D esperada | Raiz sacral espessa no plano médio, descida central atrás das pernas, barriga arredondada e ponta elevada em gancho voltado para trás. |
 | Volumes primários | raiz, barriga, ponta |
 | Volumes secundários | sulco ventral visível na REF-003 |
 | Transições | Sai do sacro através do short. |
 | Superfície | Lisa; sulco ventral opcional. |
-| Restrições | folga cauda–membro inferior ≥ 5 mm; não alterar antes da decisão do usuário |
-| Estado na V2 | Gancho lateral, coerente com REF-001/002. |
-| Critérios de aceitação | configuração escolhida pelo usuário e reproduzida nas vistas |
+| Restrições | eixo no plano sagital (X≈0); alvos estimados: ponta em Z≈88 mm e arco inferior em Z≈54 mm, fora das faixas da V2 (66–73 e 28–39); largura estimada na barriga ≈17 mm; folga cauda–membro inferior ≥ 5 mm |
+| Estado na V2 | Gancho lateral conforme REF-001/002; precisa ser refeito para a configuração escolhida. |
+| Critérios de aceitação | de costas: cauda central sem retorno lateral; de perfil: gancho voltado para trás como na REF-003 |
 | Evidência exigida | frente, costas e duas laterais |
 
 Proporções (mm; referência estimada por perspectiva, sem calibração):
@@ -41,4 +41,4 @@ Divergências da V2:
 
 | ID | Severidade | Desejado | Atual | Ação |
 |---|---|---|---|---|
-| F-021 | HIGH | Configuração aprovada pelo usuário | Gancho lateral conforme REF-001/002 | Aguardar decisão C-TAIL-001 |
+| F-021 | HIGH | Cauda central com gancho para trás (REF-003) | Gancho lateral conforme REF-001/002 | Refazer a trajetória conforme a REF-003 na G2-09 |

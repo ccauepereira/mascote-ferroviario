@@ -221,17 +221,17 @@
   },
   {
    "region_id": "TAIL",
-   "primary": "REF-001",
+   "primary": "REF-003",
    "secondary": [
     "REF-002",
-    "REF-003"
+    "REF-001"
    ],
-   "justification": "Identidade (REF-001/002) e profundidade (REF-003) divergem.",
+   "justification": "Configuração da cauda decidido pelo usuário em 24/12/2026: seguir a REF-003.",
    "conflicts": [
     "C-TAIL-001",
     "C-TAIL-002"
    ],
-   "decision_state": "awaiting_user"
+   "decision_state": "confirmed"
   },
   {
    "region_id": "EMBLEM",

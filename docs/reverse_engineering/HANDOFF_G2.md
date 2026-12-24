@@ -17,7 +17,7 @@ O G2 **não foi iniciado**. Este documento prepara a primeira tarefa para o Clau
 2. **G2-03** mandíbula, gengivas e dentes: requisito obrigatório ausente (F-001).
 3. G2-02 olhos e supercílios.
 4. G2-04 e G2-05 braços e mãos; G2-06 pernas.
-5. G2-07 roupa, G2-08 meiões e chuteiras, G2-09 cauda (após decisão), G2-10 integração.
+5. G2-07 roupa, G2-08 meiões e chuteiras, G2-09 cauda (central, conforme REF-003), G2-10 integração.
 
 Regiões, requisitos, objetos, testes, evidências e critérios de cada tarefa: [BACKLOG_G2.md](BACKLOG_G2.md).
 
@@ -36,7 +36,8 @@ resolução atual. Para G2-03 e G2-07, considerar geometria dedicada unida depoi
 
 ## Precisa de decisão humana
 
-- **C-TAIL-001 e C-TAIL-002**: trajetória da cauda (bloqueia só a G2-09).
+- Atualização da redação de RA-017: ver [proposta PC-001](CHANGE_PROPOSALS.md). A cauda já foi decidida
+  (REF-003: central, gancho para trás).
 - **C-CLEAT-001**: travas reais ou sola plana sobre a base (afeta G2-08 e G3).
 - Aprovação visual de cada região: nenhum teste automático a substitui.
 

@@ -22,7 +22,8 @@ Valores canônicos em [master_spec.json](../../engineering/specifications/master
 
 A prioridade é por característica, região a região, em
 [reference_priority.json](../../engineering/specifications/reference_priority.json).
-Conflitos ficam abertos em [REFERENCE_CONFLICTS.md](REFERENCE_CONFLICTS.md).
+Conflitos e decisões ficam em [REFERENCE_CONFLICTS.md](REFERENCE_CONFLICTS.md). A cauda segue a
+REF-003 por decisão do usuário (24/12/2026); a V2 ainda tem a configuração lateral.
 
 ## Leitura geral da V2
 
