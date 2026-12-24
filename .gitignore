@@ -1,0 +1,24 @@
+# Backups e salvamentos do Blender. O .blend de trabalho pode ser versionado.
+*.blend[0-9]*
+*.blend@
+/.blender/
+/cache/
+/tmp/
+
+# Saídas locais de render, fatiamento e exportação de trabalho.
+/renders/
+/exports/tmp/
+*.gcode
+*.gcode.gz
+*.bgcode
+*.gx
+
+# Cache Python, editor e sistema.
+__pycache__/
+*.py[cod]
+.venv/
+*.swp
+*.tmp
+*~
+.DS_Store
+Thumbs.db
