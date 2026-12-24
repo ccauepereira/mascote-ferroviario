@@ -4,6 +4,7 @@ python3 scripts/sculpt_v07_2/rules.py <malhas.pkl>     (pickle de sculpt_v07/exp
 
 Vistas ortográficas a 4 px/mm. `measure` devolve os números; o validador decide o que passa.
 """
+import json
 import math
 import pickle
 import sys
@@ -66,7 +67,8 @@ def measure(meshes, tip=None):
     outside = [to_mm('front', x, y) for x, y in seen if (x, y) not in set(inside)]
     end = max(line_end(tail), key=lambda v: v[2])
     near_tip = [(x, y) for x, y in front_tail if math.dist(to_mm('front', x, y), (end[0], end[2])) < 5]
-    others = mask('front', meshes, [n for n in body_names if n != 'Escudo'])
+    out_hem = [v[2] for v in meshes[SHORTS][0] if v[0] < -20]                  # bainha do lado esquerdo
+    others = mask('front', meshes, [n for n in body_names if not n.startswith('Escudo')])
     tip_gap = min((math.dist(to_mm('front', *a), to_mm('front', *b)) for a in near_tip for b in others
                    if abs(a[0]-b[0]) < 80 and abs(a[1]-b[1]) < 80), default=99.0)
     zs = [to_mm('front', x, y)[1] for x, y in seen]
@@ -74,6 +76,7 @@ def measure(meshes, tip=None):
            'between_box': [(round(min(c), 1), round(max(c), 1)) for c in zip(*(to_mm('front', *p) for p in inside))] if inside else None,
            'front_outside_x': min((x for x, _ in outside), default=0.0), 'front_outside_z': (min(zs, default=0), max(zs, default=0)),
            'tip_z': end[2], 'tip_x': end[0], 'tip_y': end[1], 'tip_front_gap': tip_gap,
+           'hem_z': min(out_hem), 'sock_top_z': max(v[2] for v in meshes['Meião E'][0]),
            'low_z': min(v[2] for v in tail), 'rear_y': min(v[1] for v in tail), 'left_x': min(v[0] for v in tail)}
     # costas: centro da cauda por altura, de cima para baixo, até começar o desvio
     rows = {}
@@ -85,6 +88,7 @@ def measure(meshes, tip=None):
     turn = next((z for z in range(top, 0, -1) if z in mid and abs(mid[z]) > 1), None)
     out['back_centred_from'] = top
     out['back_turn_z'] = turn
+    out['back_right_of_centre'] = max((mid[z] for z in mid if turn and z <= turn), default=0.0)
     sample = tail[::3]
     out['gap_legs'] = min(nearest3(sample, meshes[n][0][::3]) for n in LOWER if n in meshes)
     out['gap_arms'] = min(nearest3(sample, meshes[n][0][::3]) for n in ('Braço D', 'Braço E'))
@@ -102,5 +106,8 @@ def line_end(tail):
 
 if __name__ == '__main__':
     with open(sys.argv[1], 'rb') as f:
-        for k, v in measure(pickle.load(f)).items():
-            print(f'{k:22} {v}')
+        got = measure(pickle.load(f))
+    if len(sys.argv) > 2:                            # o validador, dentro do Blender, lê o JSON
+        Path(sys.argv[2]).write_text(json.dumps(got), encoding='utf-8')
+    for k, v in got.items():
+        print(f'{k:22} {v}')
