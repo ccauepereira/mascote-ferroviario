@@ -61,3 +61,12 @@ Oito peças continuam um **baseline de comparação**, não um número ótimo de
 - **Não executado:** merge documental (ZIP indisponível), build_docs.py, validate_kit.py, testes completos, Blender, fatiamento, ensaio físico.
 - **Nenhum arquivo BLEND alterado, nenhum modelo ou exportação produzido.**
 - Próxima integração DOC-01 somente após acesso ao ZIP exato e execução dos validadores sobre uma cópia executável do repositório.
+
+## Atualização após recebimento do ZIP — 24/12/2026
+O arquivo `atualizacao_repositorio.zip` foi disponibilizado em seguida e inspecionado. Contém exatamente `ROADMAP.md`, `USER_DECISIONS.md` (UD-001…UD-019) e os dois briefings de rosto/corpo. Os quatro documentos foram publicados **byte a byte**, com blobs Git idênticos aos do ZIP, em `docs/doc-01-roadmap` criada a partir da `main` em `5fbcfef`.
+
+Na branch DOC-01 foram preparados os backlogs G2 e G3/G4, os registros de conflito e as atualizações README/SKILL/plano multipartes, com documentos derivados e extensões do validador/testes. Uma verificação estrutural independente em JavaScript constatou **30 tarefas (16 G2 e 14 G3/G4), 19 decisões, zero IDs de tarefas duplicados, dependências existentes e ausência de ciclos**, com G3-01/02/03/06a marcadas para início independente. A comparação Git confirmou que nenhum BLEND, STL ou 3MF foi alterado.
+
+**Condição de liberação ainda pendente:** não foi possível baixar a árvore integral do GitHub no ambiente Python local (acesso DNS indisponível), portanto não foram executados os comandos originais `python3 scripts/es03/build_docs.py`, `python3 scripts/es03/validate_kit.py`, `python3 -m unittest discover -s tests/es03 -v` e `python3 scripts/check_agent_architecture.py`. A documentação derivada foi sincronizada por reprodução das regras de geração, mas **essa verificação não substitui a execução do gerador Python**. Consequentemente, `docs/doc-01-roadmap` **não foi integrada à main**. A exigência do usuário é testes aprovados antes do merge.
+
+**DOC-01:** implementada na branch, aguardando testes Python completos e eventual correção das diferenças de geração. **GPT-SYNC-01:** relatório e handoff atualizados separadamente, sem merge. Este adendo substitui apenas a informação anterior de que o ZIP ainda não havia sido recebido.
