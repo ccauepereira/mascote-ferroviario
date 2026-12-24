@@ -1,0 +1,36 @@
+# Decisões do usuário
+
+Registro das decisões que o usuário tomou em conversa. Ordem de autoridade do SKILL.md: decisões recentes aprovadas pelo usuário prevalecem sobre a documentação anterior. Cada linha indica onde a decisão deve ser aplicada.
+
+## 24/12/2026
+
+| ID | Decisão | Aplicar em |
+| --- | --- | --- |
+| UD-001 | Modelagem feita pelos agentes do projeto, sem ferramentas pagas de imagem para 3D. | Método geral |
+| UD-002 | Estilo "bravo, mas bonito": mascote marrento que encanta pelos detalhes. Pode exagerar na cara de mau sem virar vilão. Sem cicatriz. | G2-12 |
+| UD-003 | Os detalhes podem ir além da imagem de referência (camada P), desde que aprovados item por item. | G2-12, G2-14, G2-15 |
+| UD-004 | Aprovadas **todas** as propostas do rosto e pescoço (P1–P30). | G2-12 |
+| UD-005 | Inclinação da cabeça de 8° para baixo (mais marrento). A altura total continua 200 mm; a nadadeira compensa. | G2-12 |
+| UD-006 | Sorriso de canto subindo do lado direito anatômico (X+), com o supercílio do mesmo lado um pouco mais baixo. | G2-12 |
+| UD-007 | Aprovado o catálogo do corpo (B1–B20); músculo e pele com o máximo de detalhe imprimível. B9/B10 (nome e número nas costas) foram descartados depois (UD-015). | G2-14, G2-15 |
+| UD-008 | **Chuteira de sola lisa.** Desvio consciente da REF-002/003, que mostram travas. Resolve C-CLEAT-001. Nenhum agente deve "corrigir" para travas. | G2-15, G3-02 |
+| UD-009 | Escudo, estrela, "FAC" e faixas iguais à imagem de referência. | G2-15, G3-03 |
+| UD-010 | **Base em formato idêntico ao escudo do clube, sem a estrela.** As chuteiras ficam coladas na base. | G3-02 |
+| UD-011 | Produto comercial encomendado pelo clube, com licença de imagem por contrato. O custo de produção é requisito. | G3, G4 |
+| UD-012 | Impressão em várias máquinas, com a cor definida por peça e máquina (Ender-3 V3, SPARKX i7, AD5X). | G3-01 |
+| UD-013 | Conectores ganham uma fase própria (G3-06). | G3 |
+| UD-014 | Referências visuais (REF-002, REF-003 e as de apoio) ficam privadas, fora do repositório. | Todas |
+| UD-015 | **Sem nome nem número nas costas da camisa.** B9 e B10 descartados. | G2-15 |
+| UD-016 | **Base sem texto**: nada de "TUBARÃO DA BARRA" nem "1933" na lateral. B13 descartado. A base é só o escudo, sem a estrela (UD-010). | G3-02 |
+| UD-017 | **Base: "FAC" de frente para quem olha**, com a ponta do escudo para trás, por baixo da cauda. | G3-02, G3-03 |
+| UD-018 | **Pintura à mão só na parte preta do olho** (íris e pupila). Todo o resto sai com a cor da impressora: branco do olho, dentes, gengiva, boca, faixas, escudos e estrela. | G2-12, G3-01, G3-03 |
+| UD-019 | **Topo da base com o desenho completo do escudo, com as cores e as letras "FAC" como na foto**, sem a estrela. Nada pintado à mão: as cores saem da impressora (UD-018). | G3-02, G3-03 |
+
+## Decisões anteriores já registradas em outros arquivos
+
+- G2-01 aprovada com ressalvas; C-FIN-001 resolvido (nadadeira conforme REF-003).
+- Cauda conforme a REF-003 (descendo pelo centro, gancho para trás).
+- G2-03 aprovada como etapa intermediária.
+- V5 (G2-11) aprovada como base: contorno aprovado; expressão e detalhes ficam para a G2-12.
+- V6 (G2-12) aprovada visualmente; V6 protegida. Fecha F-001, F-002, F-005, F-007 e F-008.
+- Limites PC-002 (ponta do focinho até Y 40) e PC-003 (profundidade da cabeça sem a nadadeira, até 66 mm).
