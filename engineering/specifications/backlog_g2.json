@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "status": "Cabeça V6 e corpo V7.2 (G2-13, revisão 2) aprovados; contrato de interfaces congelado; G2-14 a G2-16 e G2-10 pendentes; G2-02 e G2-04..09 absorvidas.",
+  "status": "Cabeça V6 e corpo V7.2 (G2-13, revisão 2) aprovados; contrato de interfaces congelado; G2-14 (V8) entregue, aguardando aprovação do usuário; G2-15, G2-16 e G2-10 pendentes; G2-02 e G2-04..09 absorvidas.",
   "tasks": [
     {
       "task_id": "G2-01",
@@ -1237,7 +1237,7 @@
         "REF-002",
         "REF-003"
       ],
-      "status": "in_progress",
+      "status": "delivered_pending_approval",
       "decisions": [
         "UD-022",
         "UD-023",

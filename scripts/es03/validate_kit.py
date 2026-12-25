@@ -21,9 +21,9 @@ import derive_proportions  # noqa: E402
 import validate_interfaces  # noqa: E402
 
 E = 'engineering/'
-SCHEMAS = ['master_spec', 'anatomy_regions', 'reference_priority', 'face_details']
+SCHEMAS = ['master_spec', 'anatomy_regions', 'reference_priority', 'face_details', 'body_details']
 JSONS = ['master_spec', 'anatomy_regions', 'reference_priority', 'region_dependencies',
-         'modeling_constraints', 'backlog_g2', 'backlog_g3_g4', 'face_details', 'schema_version']
+         'modeling_constraints', 'backlog_g2', 'backlog_g3_g4', 'face_details', 'body_details', 'schema_version']
 HEADERS = {
     'measurements/landmarks.csv': 'landmark_id,region_id,coordinate_system,x,y,z,unit,source_type,source_ref,source_commit,method,confidence,evidence',
     'measurements/landmarks_2d.csv': 'landmark_id,region_id,ref_id,view,x_px,y_px,image_width,image_height,source_type,method,confidence,description',
@@ -290,6 +290,22 @@ def validate(root):
         if d['layer'] != d['id'][0]:
             fail('E_DETAIL', f'{d["id"]}: camada {d["layer"]}')
         for key, low in (('target_depth_mm', minimum['relief_mm']), ('target_width_mm', minimum['width_mm'])):
+            if d[key] is not None and d[key] < low:
+                fail('E_DETAIL', f'{d["id"]}: {key} abaixo do mínimo de impressão')
+
+    body = docs['body_details']
+    unique([d['id'] for d in body['details']], 'detalhe do corpo')
+    regions_exist([d['region_id'] for d in body['details']], 'body_details')
+    have = {d['id'] for d in body['details']}
+    for missing in sorted({'R-HAND', 'R-ARM', 'R-LEG', 'R-TORSO'} | {f'B{i}' for i in (1, 4, *range(15, 19), *range(20, 24), *range(25, 31))} - have):
+        if missing not in have:
+            fail('E_DETAIL', f'body_details não traz o detalhe pedido {missing}')
+    if body['task_id'] not in task_ids:
+        fail('E_BACKLOG', f'body_details cita tarefa inexistente {body["task_id"]}')
+    for d in body['details']:
+        if d['layer'] != d['id'][0]:
+            fail('E_DETAIL', f'{d["id"]}: camada {d["layer"]}')
+        for key, low in (('target_depth_mm', body['print_limits']['relief_mm']), ('target_width_mm', body['print_limits']['width_mm'])):
             if d[key] is not None and d[key] < low:
                 fail('E_DETAIL', f'{d["id"]}: {key} abaixo do mínimo de impressão')
 

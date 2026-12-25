@@ -4,37 +4,37 @@
 Claude Code.
 
 ## Tarefa concluída
-G2-13, revisão 2: correção do caminho da cauda (V7 → V7.2), conforme UD-021. O contorno da V7 foi aprovado pelo usuário, exceto a cauda. **A V7.2 foi aprovada pelo usuário em 25/12/2026** (commit a500a86), e `body_interfaces.json` está congelado. O gate G2 continua aberto e a G2-14 não foi iniciada.
+G2-14: musculatura e mãos (V7.2 → V8). Entregue em 25/12/2026, **aguarda aprovação visual do usuário**. O gate G2 continua aberto.
 
 ## Branch e commit de entrega
-feat/g2-13-2-tail-path, criada de feat/g2-13-body-contour em 3740fda. Merge na main autorizado pelo usuário em 25/12/2026, por avanço direto; a main aponta para o HEAD que contém este registro.
+feat/g2-14-musculature, criada da main em 5f73cc4. Um commit por fase. Sem merge.
 
 ## Versão da malha
-blender/blockout/mascote_sculpt_v07_2.blend: a V7 com a malha `Cauda` trocada. O commit da geometria está em `source_geometry_commit` de `tail_segment`.
+blender/blockout/mascote_sculpt_v08.blend, gerada por scripts/sculpt_v08/build.py a partir da V7.2 e de engineering/specifications/body_details.json.
 
 ## Arquivos alterados
-Novos: blender/blockout/mascote_sculpt_v07_2.blend, scripts/sculpt_v07_2/, engineering/measurements/ (v07_2_objects, v07_2_tail_comparison e v07_2_tail_ref002), inspection/sculpt_v07_2/, reports/g2_13_2_tail_path.md e reports/sculpt_v07_2_validation.md. Atualizados: engineering/interfaces/body_interfaces.json (só `tail_segment`), engineering/schemas/body_interfaces.schema.json, scripts/sculpt_v07/ (contrato aceita interface de revisão; câmeras de close), tests/es03/test_interfaces.py, engineering/specifications/ (anatomy_regions e backlog_g2), engineering/quality/unresolved_conflicts.csv, docs/ (decisões, ROADMAP, atlas gerado), README.md e agents/CLAUDE/.
+Novos: o BLEND da V8, scripts/sculpt_v08/, engineering/specifications/body_details.json, engineering/schemas/body_details.schema.json, docs/reverse_engineering/BODY_DETAILS.md (gerado), inspection/sculpt_v08/, reports/g2_14_musculature.md e reports/sculpt_v08_validation.md. Atualizados: scripts/sculpt_v07/render.py (closes 50–61), scripts/es03/ (kit passa a validar o catálogo do corpo), tests/es03/test_kit.py, decisões, backlog, README, ROADMAP e agents/CLAUDE/.
 
 ## Regiões modificadas
-TAIL.
+HAND, ARM-SHOULDER, ARM-UPPER, ARM-FOREARM, TORSO-CHEST, LEG-THIGH, LEG-KNEE, LEG-CALF e CLOTH-SHIRT. O short não mudou.
 
 ## Regiões protegidas
-Todos os outros objetos são idênticos aos da V7 (SHA-256 de malha, transformação e materiais), e a raiz da cauda acima de `tail_root` também. V1 a V7 não foram alteradas. Nenhum arquivo da CAD-00 foi tocado.
+Cabeça, pescoço, cauda, meiões, chuteiras, short, base e escudos idênticos à V7.2 (SHA-256). V1 a V7.2 e body_interfaces.json não mudaram; as interfaces foram medidas de novo na V8 e continuam dentro de 0,1 mm, 0,5° e 0,1 mm.
 
 ## Requisitos envolvidos
-RA-017, RM-003, RM-008 e RM-010.
+RA-008 a RA-012.
 
 ## Testes executados
-scripts/sculpt_v07_2/validate.py em Blender 4.0.2, sem pendência; scripts/sculpt_v07_2/sabotage.py; scripts/sculpt_v07/validate.py e sabotage.py, para a V7 continuar passando; scripts/sculpt_v07/validate_interfaces.py; scripts/es03/validate_kit.py; tests/es03; scripts/check_agent_architecture.py.
+scripts/sculpt_v08/validate.py e sabotage.py em Blender 4.0.2; scripts/es03/validate_kit.py; tests/es03; scripts/check_agent_architecture.py.
 
 ## Evidências disponíveis
-reports/g2_13_2_tail_path.md, reports/sculpt_v07_2_validation.md, inspection/sculpt_v07_2/ e engineering/measurements/v07_2_tail_comparison.csv.
+reports/g2_14_musculature.md, reports/sculpt_v08_validation.md e inspection/sculpt_v08/.
 
 ## Problemas pendentes
-A descida central da cauda é curta (Z 107 a 89) por causa da fenda do short. A folga entre a cauda e o short logo abaixo da raiz é de 1,3 mm, a conferir no G3. Dedos e polegar (G2-14), detalhe fino de músculos, uniforme, chuteira e cauda (G2-14 a G2-16). C-MOUTH-001 continua aberto para o G3.
+Aprovação visual. As mãos viraram peças próprias (Mão D e Mão E), que entram 3 mm no antebraço: o G3 precisa unir ou dividir. Perto das interfaces congeladas (3 mm) não há relevo, o que limita o alto do braço e a B26. Quadríceps, panturrilha e faixa lateral aparecem pouco porque o short e o meião cobrem quase toda a perna. C-MOUTH-001 continua aberto.
 
 ## Próxima tarefa recomendada
-G2-14 (musculatura), a partir da V7.2 e sem alterar as interfaces congeladas.
+Aprovação da V8 pelo usuário; depois G2-15 (roupa, chuteiras e plaquinhas).
 
 ### Para o GPT Work: interfaces G2→G3
 - **Contrato:** engineering/interfaces/body_interfaces.json, situação `frozen` (25/12/2026). Só o Claude Code o altera. Validar com `python3 scripts/sculpt_v07/validate_interfaces.py`.
