@@ -22,7 +22,7 @@ Registro das decisões que o usuário tomou em conversa. Ordem de autoridade do 
 | UD-014 | Referências visuais (REF-002, REF-003 e as de apoio) ficam privadas, fora do repositório. | Todas |
 | UD-015 | **Sem nome nem número nas costas da camisa.** B9 e B10 descartados. | G2-15 |
 | UD-016 | **Base sem texto**: nada de "TUBARÃO DA BARRA" nem "1933" na lateral. B13 descartado. A base é só o escudo, sem a estrela (UD-010). | G3-02 |
-| UD-017 | **Base: "FAC" de frente para quem olha**, com a ponta do escudo para trás, por baixo da cauda. | G3-02, G3-03 |
+| UD-017 | **Base: "FAC" de frente para quem olha**, com a ponta do escudo para trás, por baixo da cauda. **Substituída pela UD-025.** | G3-02, G3-03 |
 | UD-018 | **Pintura à mão só na parte preta do olho** (íris e pupila). Todo o resto sai com a cor da impressora: branco do olho, dentes, gengiva, boca, faixas, escudos e estrela. | G2-12, G3-01, G3-03 |
 | UD-019 | **Topo da base com o desenho completo do escudo, com as cores e as letras "FAC" como na foto**, sem a estrela. Nada pintado à mão: as cores saem da impressora (UD-018). | G3-02, G3-03 |
 | UD-020 | **A plaquinha do peito leva as duas estrelas**, como no escudo oficial. A base continua sem estrela (UD-010). | G2-15, G3-03 |
@@ -30,6 +30,9 @@ Registro das decisões que o usuário tomou em conversa. Ordem de autoridade do 
 | UD-022 | **Palmas na mesma cor do braço** (B3 descartado); o braço continua peça de uma cor. | G2-14, G3-01 |
 | UD-023 | **Nadadeira do antebraço (B4) marcante, mas robusta para impressão.** | G2-14, G3 |
 | UD-024 | **Veias no nível de fisiculturista.** | G2-14 |
+| UD-025 | **Base: o mascote fica de costas para o "FAC"**: faixa atrás dos calcanhares e ponta do escudo para a frente. O escudo não é alterado; de frente, ele aparece em pé. **Substitui a UD-017.** | G3-02, G3-03 |
+| UD-026 | **Base compacta**, de 145,1 × 135,5 mm: as solas ficam a 3 mm do fim da base e podem cobrir a borda branca do escudo. | G3-02 |
+| UD-027 | **Meião liso**, sem canelado e sem rugas; punho dobrado e listras continuam. | G2-15 |
 
 ## Decisões anteriores já registradas em outros arquivos
 

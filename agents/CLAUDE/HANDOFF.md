@@ -33,8 +33,15 @@ reports/g2_14_musculature.md, reports/sculpt_v08_validation.md e inspection/scul
 ## Problemas pendentes
 As mãos viraram peças próprias (Mão D e Mão E), que entram 3 mm no antebraço: o G3 precisa unir ou dividir. Perto das interfaces congeladas (3 mm) não há relevo, o que limita o alto do braço e a B26. Quadríceps, panturrilha e faixa lateral aparecem pouco porque o short e o meião cobrem quase toda a perna. C-MOUTH-001 continua aberto.
 
+### PARTS-01, concluída em paralelo
+Chuteiras, meiões e base em escudo, feitas nas interfaces congeladas e conferidas na V8. Relatório: reports/parts_01.md; medidas e verificações: engineering/specifications/parts_01.json. Decisões do usuário: UD-025 (mascote de costas para o "FAC", substitui a UD-017), UD-026 (base compacta) e UD-027 (meião liso).
+- **Malhas:** blender/parts/parts_01/parts_01.blend e fabrication/parts_01/ (STL e 3MF por cor). Os objetos Meião e Chuteira da V8 são substituídos por elas; o BLEND da V8 não mudou.
+- **Base:** deriva do escudo do clube e fica só em references/private/parts_01/, até o usuário autorizar; o script é público.
+- **Montagem:** scripts/parts_01/assemble.py junta V8, peças e base e corta a perna no plano de `sock_top`.
+- **Para o G3:** folgas nominais zero, nenhum conector; dois pinos sugeridos por pé no JSON.
+
 ## Próxima tarefa recomendada
-G2-15 (roupa, chuteiras e plaquinhas), a partir da V8.
+G2-15, a partir da V8: camisa, short e rebaixos das plaquinhas. Meiões e chuteiras já estão na PARTS-01.
 
 ### Para o GPT Work: interfaces G2→G3
 - **Contrato:** engineering/interfaces/body_interfaces.json, situação `frozen` (25/12/2026). Só o Claude Code o altera. Validar com `python3 scripts/sculpt_v07/validate_interfaces.py`.

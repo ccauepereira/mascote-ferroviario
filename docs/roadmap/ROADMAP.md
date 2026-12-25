@@ -27,7 +27,8 @@ Este é o mapa geral das fases. O detalhe de cada tarefa fica em `engineering/sp
 | G2-12 (expressão e detalhes do rosto, V6) | aprovada e protegida |
 | G2-13 (contorno do corpo, V7.2) | aprovada e protegida; interfaces congeladas |
 | G2-14 (musculatura e mãos, V8) | aprovada; V8 é a base atual e está protegida |
-| G2-15 em diante | pendentes |
+| PARTS-01 (chuteiras, meiões e base) | peças feitas e conferidas na V8; [relatório](../../reports/parts_01.md). Conectores e folgas são do G3 |
+| G2-15 em diante | pendentes; da G2-15 faltam camisa, short e rebaixos dos escudos |
 
 ## Fase G2: escultura (Claude Code)
 
@@ -49,7 +50,7 @@ O que não depende da escultura final pode começar já (marcado com ⚡).
 | ID | Tarefa | Depende de | Observação |
 | --- | --- | --- | --- |
 | G3-01 ⚡ | Mapa de cores × peças × máquinas e estimativa de custo | — | Só a íris e a pupila são pintadas à mão (UD-018); todo o resto é cor de impressora. Gramas, purga, trocas de cor e tempo por peça; custo por unidade. Estratégia para reduzir trocas de cor. |
-| G3-02 ⚡ | Base em formato de escudo | — | Contorno idêntico ao escudo do clube, **sem a estrela e sem texto na lateral**, com o "FAC" de frente e a ponta para trás (UD-017), e o topo com o desenho e as cores completos do escudo (UD-019). Assentos das duas chuteiras, que ficam coladas. Estabilidade (margem de 8 mm do centro de massa) e cabimento na mesa. |
+| G3-02 ⚡ | Base em formato de escudo | — | Contorno idêntico ao escudo do clube, **sem a estrela e sem texto na lateral**, com o mascote de costas para o "FAC" e a ponta para a frente (UD-025), no tamanho compacto (UD-026), e o topo com o desenho e as cores completos do escudo (UD-019). Assentos das duas chuteiras, que ficam coladas. Estabilidade (margem de 8 mm do centro de massa) e cabimento na mesa. |
 | G3-03 ⚡ | Plaquinhas de escudo (peito, short, topo da base) | — | Placas planas multicoloridas, impressas deitadas, encaixadas em rebaixo. Desenho igual ao da imagem; a do peito leva as duas estrelas do escudo oficial (UD-020). |
 | G3-04 | Linhas de corte | G2-10 | Cortes nas trocas naturais de cor e material (barra da manga, barra da camisa e cós, borda do meião, boca da chuteira, gola). Ponto de partida: 8 peças de `docs/multipart_plan.md`. |
 | G3-05 | Montagem virtual | G3-04, G3-06 | Interferência, ordem e trajetória de montagem, centro de massa e tombamento. |
