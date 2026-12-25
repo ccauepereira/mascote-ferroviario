@@ -38,7 +38,7 @@ if abs(total-st['massa_total_g']) > .5:
     raise SystemExit(f'soma das mesas {total:.1f} g, estabilidade {st["massa_total_g"]} g')
 TODO = 'a fatiar pelo operador'
 out = ['# G3-07 e G3-08 · Ajustes, massa e 3MF mestre (g3_v02)', '',
-       f'**Situação:** {"todas as verificações passaram; aguarda aprovação do usuário" if not fails else "COM FALHAS, ver o fim"}. Nada foi fatiado nem impresso.', '',
+       f'**Situação:** {"todas as verificações passaram; **aprovada pelo usuário em 25/12/2026**" if not fails else "COM FALHAS, ver o fim"}. Nada foi fatiado nem impresso.', '',
        '## Ajustes', '',
        f'**Escudo do short (UD-036): {n(crest["largura_mm"])} mm de largura**, na mesma proporção e inclinação. Contorno preto {n(crest["tracos_mm"]["filete preto"], 2)} mm e letras {n(crest["tracos_mm"]["letras"], 2)} mm.', '',
        '- Só aumentar não bastava: a 13,5 mm o contorno preto ficaria com 0,30 mm e as barras do F com 0,34 mm. Os dois foram engrossados, só neste escudo.',

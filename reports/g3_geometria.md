@@ -1,6 +1,6 @@
 # G3 · Geometria de produção (G3-02 a G3-06)
 
-**Situação:** todas as verificações passaram; aguarda aprovação do usuário. Feita da V9.1 e da PARTS-01, que não mudaram. Especificação: [G3-01](../docs/g3/G3-01_LISTA_DE_PECAS.md).
+**Situação:** todas as verificações passaram; substituída pela g3_v02, [aprovada pelo usuário em 25/12/2026](g3_07_08.md). Feita da V9.1 e da PARTS-01, que não mudaram. Especificação: [G3-01](../docs/g3/G3-01_LISTA_DE_PECAS.md).
 
 - **Peças:** 27 mais 12 pinos soltos e 3 cupons. Todas fechadas, até 4 cores, maior lado 145,1 mm.
 - **Aparência:** 228258 pontos à vista comparados com a V9.1 em 14 direções. Desvio de 0,000 mm (até 0,0005) em todos, menos 5, que ficam entre 0,001 e 0,003 mm. 449 pontos caem na folga de 0,1 mm das juntas.

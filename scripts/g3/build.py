@@ -523,6 +523,10 @@ def assemble():
 
 if __name__ == '__main__':
     step = sys.argv[sys.argv.index('--')+1]
+    if step in ('juntar', 'stl'):                          # versão aprovada não se regrava: mude OUT e STL para a próxima
+        sys.path.append(str(ROOT/'scripts'))
+        from protected_blend import safe_output
+        safe_output(OUT)
     {'malhas': meshes, 'escudo': short_crest, 'tronco': torso, 'membro_D': lambda: limb('D'), 'membro_E': lambda: limb('E'), 'short': shorts, 'cabeca': head, 'garganta': throat,
      'arcada_sup': lambda: gums('arcada_superior', 'Gengiva superior', 'Dentes superiores', 1),
      'arcada_inf': lambda: gums('arcada_inferior', 'Gengiva inferior', 'Dentes inferiores', -1),

@@ -4,7 +4,7 @@
 Claude Code.
 
 ## Tarefa concluída
-Ajustes do G3, G3-07 (massa) e G3-08 (3MF mestre e manual), sobre a g3_v02. **Aguarda aprovação do usuário; sem merge.** A V9.1 (G2-15.2) continua sendo a última versão aprovada da escultura. O gate G2 continua aberto.
+Ajustes do G3, G3-07 (massa) e G3-08 (3MF mestre e manual), sobre a g3_v02. **Aprovada pelo usuário em 25/12/2026; sem merge.** A V9.1 (G2-15.2) continua sendo a última versão aprovada da escultura. O gate G2 continua aberto.
 
 ## Branch e commit de entrega
 feat/g3-geometria, criada da main em 79bfa2c. Sem merge.
@@ -19,7 +19,7 @@ Novos: blender/production/g3_v02.blend, fabrication/g3/stl_v02/, engineering/spe
 Escudo do short e o assento dele (UD-036); trilho e base escondida das pontas da arcada de baixo, com o canal da cabeça. Nada mais à vista mudou.
 
 ## Regiões protegidas
-V1 a V9.1, g3_v01, os STLs da v01, PARTS-01 e body_interfaces.json não mudaram. Os desvios medidos em relação à V9.1 estão no relatório.
+V1 a V9.1, g3_v01 e g3_v02 estão em `protected_files`; a geometria de produção nova começa na g3_v03. V1 a V9.1, g3_v01, os STLs da v01, PARTS-01 e body_interfaces.json não mudaram. Os desvios medidos em relação à V9.1 estão no relatório.
 
 ## Requisitos envolvidos
 Decisões D1 a D8 da G3-01; UD-018, 019, 020, 025, 026, 027, 033, 034, 035 e 036.
@@ -31,7 +31,7 @@ scripts/g3/run.sh conferir e sabotar em Blender 4.0.2; scripts/g3/project.py con
 reports/g3_07_08.md, inspection/g3_v02/, engineering/specifications/g3_plates.json. Da v01: reports/g3_geometria.md e inspection/g3_v01/.
 
 ## Problemas pendentes
-Aprovação do usuário. O 3MF ainda não foi aberto num fatiador. Suporte, purga e tempo a fatiar pelo operador; o teto de 300 g só se declara depois. Folgas são hipóteses até o teste dos cupons. Cubo de purga fora do repositório. Resistência do topo da base só no teste físico. Listras do punho vistas de perfil continuam em aberto.
+Autorização do merge. O 3MF ainda não foi aberto num fatiador. Suporte, purga e tempo a fatiar pelo operador; o teto de 300 g só se declara depois. Folgas são hipóteses até o teste dos cupons. Cubo de purga fora do repositório. Resistência do topo da base só no teste físico. Listras do punho vistas de perfil continuam em aberto.
 
 ### PARTS-01, concluída em paralelo
 Chuteiras, meiões e base em escudo, feitas nas interfaces congeladas e conferidas na V8. Relatório: reports/parts_01.md; medidas e verificações: engineering/specifications/parts_01.json. Decisões do usuário: UD-025 (mascote de costas para o "FAC", substitui a UD-017), UD-026 (base compacta) e UD-027 (meião liso).

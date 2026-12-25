@@ -47,7 +47,7 @@ A G2-02 foi absorvida pela G2-11.
 
 ## Fase G3: engenharia de multipartes (GPT Work, com revisão do Claude)
 
-> **Situação:** G3-02 a G3-06c e G3-05 entregues na branch `feat/g3-geometria`, aguardando aprovação do usuário ([relatório](../../reports/g3_geometria.md)). Ajustes (`g3_v02`), massa (G3-07) e 3MF mestre com manual (G3-08) entregues na mesma branch, também aguardando aprovação ([relatório](../../reports/g3_07_08.md)); suporte, purga e tempo dependem do fatiamento pelo operador. G3-06d (teste a seco) fica para a impressão de teste.
+> **Situação:** G3-02 a G3-06c e G3-05 entregues na branch `feat/g3-geometria` ([relatório](../../reports/g3_geometria.md)). Ajustes (`g3_v02`), massa (G3-07) e 3MF mestre com manual (G3-08) entregues na mesma branch ([relatório](../../reports/g3_07_08.md)); suporte, purga e tempo dependem do fatiamento pelo operador. **A `g3_v02` foi aprovada pelo usuário em 25/12/2026**; ainda sem merge. G3-06d (teste a seco) fica para a impressão de teste.
 
 O que não depende da escultura final pode começar já (marcado com ⚡).
 

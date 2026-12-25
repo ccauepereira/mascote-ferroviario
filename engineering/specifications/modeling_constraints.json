@@ -140,11 +140,20 @@
   {
    "path": "blender/blockout/mascote_sculpt_v09_1.blend",
    "git_blob": "4508db10ee36060be3ba782f6a80d7af186b432d"
+  },
+  {
+   "path": "blender/production/g3_v01.blend",
+   "git_blob": "174f6ed17c2be24673f007305f17a8ed4bc6c53d"
+  },
+  {
+   "path": "blender/production/g3_v02.blend",
+   "git_blob": "57f8a9e0f769bf3a6244ac00d8b4c3e020fbf46a"
   }
  ],
  "regression_rules": [
   "Cada tarefa edita só as regiões do backlog; as demais são protegidas.",
   "Salvar geometria nova em um arquivo posterior à V9.1 (mascote_sculpt_v10.blend em diante); nunca sobre V1, V2, V3, V4, V5, V6, V7, V7.2, V8, V9 ou V9.1.",
+  "Geometria de produção (G3): salvar em blender/production/g3_v03.blend em diante; nunca sobre g3_v01 ou g3_v02.",
   "Não executar scripts/correct_blockout_v02.py sem V02_OUT apontando para outro arquivo.",
   "Rodar a validação dimensional e comparar renders das regiões adjacentes.",
   "Cauda: retirada na V9.1 (UD-034, PC-004). As faixas e os alvos de cauda deste arquivo valem só para V1 a V9, como histórico; não se aplicam a partir da V9.1."
