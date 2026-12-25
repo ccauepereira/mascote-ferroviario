@@ -13,9 +13,10 @@ Fonte: [backlog_g3_g4.json](../../engineering/specifications/backlog_g3_g4.json)
 | Pode iniciar | sim ⚡ |
 | Dependências | nenhuma |
 | Requisitos | RM-005, RM-010, RM-012, RM-013 |
-| Objetivo | Mapear filamentos por peça/máquina, suportes, purga, trocas, tempo e custo por unidade; alternativas C-MOUTH-001 e zona branca. |
+| Objetivo | Mapear cores/estratégias por peça e máquina; estudar garganta branca modular UD-022, face inferior da cauda clara B5 UD-023, módulos de dentes/olhos UD-025 e ~20 peças como cenário não obrigatório UD-024. Comparar custo total de alternativas com menos/cerca de/mais de 20 peças e orientação real de fatiamento. C-MOUTH-001 permanece pendente apenas no que não tenha decisão humana expressa. |
 | Estado | planned |
 | Parar se | alteração indevida de V1–V6; decisão humana bloqueadora; ausência de medição essencial para afirmar aprovação |
+
 
 ## G3-02 — Base em formato de escudo
 
@@ -52,9 +53,10 @@ Fonte: [backlog_g3_g4.json](../../engineering/specifications/backlog_g3_g4.json)
 | Pode iniciar | não |
 | Dependências | G2-10 |
 | Requisitos | RM-003, RM-004, RM-005, RM-006 |
-| Objetivo | Comparar baseline de 8 peças com cortes naturais em gola, mangas, camisa/cós, meião e entrada da chuteira; custo, suporte e juntas. |
+| Objetivo | Comparar cortes a partir da escultura aprovada e das interfaces congeladas V7.2, incluindo garganta, olhos, módulos dentários, face inferior clara da cauda, bainhas de roupa e base. ~20 peças é cenário, não limite; nenhum corte na V6 sem proposta de alteração e aprovação em versão nova. |
 | Estado | planned |
-| Parar se | alteração indevida de V1–V6; decisão humana bloqueadora; ausência de medição essencial para afirmar aprovação |
+| Parar se | alteração indevida de V1–V6; decisão humana bloqueadora; ausência de medição essencial para afirmar aprovação; proposta de alteração à cabeça V6 ou interface V7.2 frozen sem autorização formal |
+
 
 ## G3-06a — Cupons de calibração de conectores
 
@@ -78,9 +80,10 @@ Fonte: [backlog_g3_g4.json](../../engineering/specifications/backlog_g3_g4.json)
 | Pode iniciar | não |
 | Dependências | G3-04 |
 | Requisitos | RM-006, RM-007, RM-009 |
-| Objetivo | Juntas cabeça/corpo, braços, pernas, cauda, chuteiras/base e plaquinhas; anti-rotação, superfícies e alívio de cola. |
+| Objetivo | Catalogar juntas existentes e candidatas para braços, pernas, cabeça, cauda, chuteira/base, plaquinhas e módulos de garganta, olhos e dentes, mantendo interfaces de V6/V7.2 protegidas; não interpretar propostas como geometria já executada. |
 | Estado | planned |
 | Parar se | alteração indevida de V1–V6; decisão humana bloqueadora; ausência de medição essencial para afirmar aprovação |
+
 
 ## G3-06c — Conectores parametrizados
 
@@ -91,9 +94,10 @@ Fonte: [backlog_g3_g4.json](../../engineering/specifications/backlog_g3_g4.json)
 | Pode iniciar | não |
 | Dependências | G3-06a, G3-06b |
 | Requisitos | RM-003, RM-007, RM-008 |
-| Objetivo | Gerar conectores por script com folgas medidas nos cupons por máquina/material. |
+| Objetivo | Gerar conectores por script a partir de folgas efetivamente medidas nos cupons, em geometrias autorizadas e versões novas; incluir opções modulares de garganta, olhos e dentes somente após aprovação da alteração geométrica, sem editar V6 nem descongelar V7.2. |
 | Estado | planned |
-| Parar se | alteração indevida de V1–V6; decisão humana bloqueadora; ausência de medição essencial para afirmar aprovação |
+| Parar se | alteração indevida de V1–V6; decisão humana bloqueadora; ausência de medição essencial para afirmar aprovação; alteração de geometria V6 ou interfaces frozen V7.2 sem revisão e aprovação |
+
 
 ## G3-06d — Teste de montagem a seco
 
@@ -117,9 +121,10 @@ Fonte: [backlog_g3_g4.json](../../engineering/specifications/backlog_g3_g4.json)
 | Pode iniciar | não |
 | Dependências | G3-04, G3-06d |
 | Requisitos | RM-004, RM-006, RM-007, RM-009, RM-011 |
-| Objetivo | Percurso de inserção, interferências e estabilidade do conjunto completo. |
+| Objetivo | Validar montagem virtual, interferências, acessibilidade da cola, visibilidade das emendas, direção de inserção e estabilidade para os cenários de quantidade de peças, incluindo garganta branca, olhos/dentes modulares e face inferior clara da cauda. |
 | Estado | planned |
 | Parar se | alteração indevida de V1–V6; decisão humana bloqueadora; ausência de medição essencial para afirmar aprovação |
+
 
 ## G4-01 — Malhas de produção
 
@@ -143,9 +148,10 @@ Fonte: [backlog_g3_g4.json](../../engineering/specifications/backlog_g3_g4.json)
 | Pode iniciar | não |
 | Dependências | G4-01 |
 | Requisitos | RM-005, RM-010, RM-012, RM-013 |
-| Objetivo | Tempos, gramas, purga, suportes, trocas e custo real por perfil e máquina. |
+| Objetivo | Fatiar os cenários autorizados por máquina, aferir massa útil, suportes, purga, tempo, custo e trabalho de montagem; selecionar a menor solução de custo total que mantenha identidade e montagem aceitáveis, sem presumir vinte peças fixas. |
 | Estado | planned |
 | Parar se | alteração indevida de V1–V6; decisão humana bloqueadora; ausência de medição essencial para afirmar aprovação |
+
 
 ## G4-03 — Impressões de teste
 
