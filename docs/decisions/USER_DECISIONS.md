@@ -26,7 +26,7 @@ Registro das decisões que o usuário tomou em conversa. Ordem de autoridade do 
 | UD-018 | **Pintura à mão só na parte preta do olho** (íris e pupila). Todo o resto sai com a cor da impressora: branco do olho, dentes, gengiva, boca, faixas, escudos e estrela. | G2-12, G3-01, G3-03 |
 | UD-019 | **Topo da base com o desenho completo do escudo, com as cores e as letras "FAC" como na foto**, sem a estrela. Nada pintado à mão: as cores saem da impressora (UD-018). | G3-02, G3-03 |
 | UD-020 | **A plaquinha do peito leva as duas estrelas**, como no escudo oficial. A base continua sem estrela (UD-010). | G2-15, G3-03 |
-| UD-021 | **Caminho da cauda que concilia as duas referências**: raiz aprovada no meio, logo abaixo do cós; desce pelo centro das costas (REF-003); o gancho desvia para o lado esquerdo anatômico (X−), para trás e para cima; de frente, a ponta aparece por fora da perna esquerda (REF-002), entre a altura da bainha do short e a do meião. Nada da cauda entre as pernas na vista de frente. Substitui a escolha anterior de seguir só a REF-003. | G2-13 (revisão 2), G2-16, G3-06 |
+| UD-021 | **Caminho da cauda que concilia as duas referências**: raiz aprovada no meio, logo abaixo do cós; desce pelo centro das costas (REF-003); o gancho desvia para o lado esquerdo anatômico (X−), para trás e para cima; de frente, a ponta aparece por fora da perna esquerda (REF-002), entre a altura da bainha do short e a do meião. Nada da cauda entre as pernas na vista de frente. Substitui a escolha anterior de seguir só a REF-003. **Substituída pela UD-034.** | G2-13 (revisão 2), G2-16, G3-06 |
 | UD-022 | **Palmas na mesma cor do braço** (B3 descartado); o braço continua peça de uma cor. | G2-14, G3-01 |
 | UD-023 | **Nadadeira do antebraço (B4) marcante, mas robusta para impressão.** | G2-14, G3 |
 | UD-024 | **Veias no nível de fisiculturista.** | G2-14 |
@@ -34,6 +34,8 @@ Registro das decisões que o usuário tomou em conversa. Ordem de autoridade do 
 | UD-026 | **Base compacta**, de 145,1 × 135,5 mm: as solas ficam a 3 mm do fim da base e podem cobrir a borda branca do escudo. | G3-02 |
 | UD-027 | **Meião liso**, sem canelado e sem rugas; punho dobrado e listras continuam. | G2-15 |
 | UD-033 | **Short: duas estrelas, como no peito, e escudo um pouco mais alto, todo acima da linha da bainha.** A referência mostra uma estrela e o escudo sobre a linha; a divergência é consciente. | G2-15, G3-03 |
+| UD-034 | **Mascote sem cauda.** O cliente não aprovou a cauda comprida da V9; o usuário chegou a pedir uma cauda de tubarão curta e, ao ver o andamento, mandou retirar a cauda inteira. As referências mostram uma cauda; a divergência é consciente. **Substitui a UD-021.** | G2-15, G2-16, G3 |
+| UD-035 | **Escudo do peito 20% menor, com as duas estrelas juntas, no mesmo centro.** Rebaixo e plaquinha acompanham; o escudo do short não muda. | G2-15, G3-03 |
 
 ## Decisões anteriores já registradas em outros arquivos
 

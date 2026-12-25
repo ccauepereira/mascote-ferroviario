@@ -4,7 +4,7 @@
  "owner": "Claude Code",
  "status": "pending_user_approval",
  "unit": "mm",
- "geometry_file": "blender/blockout/mascote_sculpt_v09.blend",
+ "geometry_file": "blender/blockout/mascote_sculpt_v09_1.blend",
  "coordinate_system": "global do projeto (docs/geometry_spec.md): X+ direita anatômica, Y+ frente, Z+ para cima",
  "strategies": {
   "A": "corte na borda da roupa",
@@ -334,10 +334,10 @@
    "object_id": "Camisa • caixa torácica",
    "shape": "escudo",
    "front_xz_mm": [
-    0,
+    0.0,
     122.55
    ],
-   "scale_mm_per_unit": 0.165,
+   "scale_mm_per_unit": 0.132,
    "roll_deg": 0,
    "seat_degree": 4,
    "blend_mm": 2.0,
@@ -350,18 +350,20 @@
    ],
    "source_decision": [
     "UD-009",
-    "UD-020"
-   ]
+    "UD-020",
+    "UD-035"
+   ],
+   "scaled_from_reference": 0.8
   },
   {
    "emblem_id": "estrela_peito_D",
    "object_id": "Camisa • caixa torácica",
    "shape": "estrela",
    "front_xz_mm": [
-    4.11,
-    139.17
+    3.29,
+    135.85
    ],
-   "scale_mm_per_unit": 0.165,
+   "scale_mm_per_unit": 0.132,
    "roll_deg": 0,
    "seat_degree": 2,
    "blend_mm": 0.9,
@@ -373,20 +375,22 @@
     "REF-002"
    ],
    "source_decision": [
-    "UD-020"
+    "UD-020",
+    "UD-035"
    ],
    "star_radius_units": 16.6,
-   "star_inner_ratio": 0.45
+   "star_inner_ratio": 0.45,
+   "scaled_from_reference": 0.8
   },
   {
    "emblem_id": "estrela_peito_E",
    "object_id": "Camisa • caixa torácica",
    "shape": "estrela",
    "front_xz_mm": [
-    -4.11,
-    139.17
+    -3.29,
+    135.85
    ],
-   "scale_mm_per_unit": 0.165,
+   "scale_mm_per_unit": 0.132,
    "roll_deg": 0,
    "seat_degree": 2,
    "blend_mm": 0.9,
@@ -398,10 +402,12 @@
     "REF-002"
    ],
    "source_decision": [
-    "UD-020"
+    "UD-020",
+    "UD-035"
    ],
    "star_radius_units": 16.6,
-   "star_inner_ratio": 0.45
+   "star_inner_ratio": 0.45,
+   "scaled_from_reference": 0.8
   },
   {
    "emblem_id": "escudo_short",
@@ -1330,7 +1336,8 @@
    ],
    "source_decision": [
     "UD-009",
-    "UD-020"
+    "UD-020",
+    "UD-035"
    ],
    "object_id": "escudo_peito_preto",
    "material_color": "preto",
@@ -1340,8 +1347,8 @@
    "strategy_status": "proposta",
    "interface_id": null,
    "reference_deviation": {
-    "max_mm": 0.29,
-    "note": "desenho do SVG oficial reconstruído; aguarda aprovação do clube"
+    "max_mm": null,
+    "note": "20% menor que a referência por decisão do usuário (UD-035)"
    },
    "reference_visibility": "visível",
    "protected_region": false
@@ -1354,7 +1361,8 @@
    ],
    "source_decision": [
     "UD-009",
-    "UD-020"
+    "UD-020",
+    "UD-035"
    ],
    "object_id": "escudo_peito_branco",
    "material_color": "branco",
@@ -1364,8 +1372,8 @@
    "strategy_status": "proposta",
    "interface_id": null,
    "reference_deviation": {
-    "max_mm": 0.29,
-    "note": "desenho do SVG oficial reconstruído; aguarda aprovação do clube"
+    "max_mm": null,
+    "note": "20% menor que a referência por decisão do usuário (UD-035)"
    },
    "reference_visibility": "visível",
    "protected_region": false
@@ -1378,7 +1386,8 @@
    ],
    "source_decision": [
     "UD-009",
-    "UD-020"
+    "UD-020",
+    "UD-035"
    ],
    "object_id": "escudo_peito_vermelho",
    "material_color": "vermelho",
@@ -1388,8 +1397,8 @@
    "strategy_status": "proposta",
    "interface_id": null,
    "reference_deviation": {
-    "max_mm": 0.29,
-    "note": "desenho do SVG oficial reconstruído; aguarda aprovação do clube"
+    "max_mm": null,
+    "note": "20% menor que a referência por decisão do usuário (UD-035)"
    },
    "reference_visibility": "visível",
    "protected_region": false
@@ -1401,7 +1410,8 @@
     "REF-002"
    ],
    "source_decision": [
-    "UD-020"
+    "UD-020",
+    "UD-035"
    ],
    "object_id": "estrela_peito_D_dourado",
    "material_color": "dourado",
@@ -1412,7 +1422,7 @@
    "interface_id": null,
    "reference_deviation": {
     "max_mm": null,
-    "note": "duas estrelas por decisão do usuário; a referência mostra uma"
+    "note": "20% menor que a referência por decisão do usuário (UD-035)"
    },
    "reference_visibility": "visível",
    "protected_region": false
@@ -1424,7 +1434,8 @@
     "REF-002"
    ],
    "source_decision": [
-    "UD-020"
+    "UD-020",
+    "UD-035"
    ],
    "object_id": "estrela_peito_E_dourado",
    "material_color": "dourado",
@@ -1435,7 +1446,7 @@
    "interface_id": null,
    "reference_deviation": {
     "max_mm": null,
-    "note": "duas estrelas por decisão do usuário; a referência mostra uma"
+    "note": "20% menor que a referência por decisão do usuário (UD-035)"
    },
    "reference_visibility": "visível",
    "protected_region": false
@@ -1969,30 +1980,6 @@
    "protected_region": false
   },
   {
-   "region_id": "corpo.cauda",
-   "description": "Cauda",
-   "source_reference": [
-    "REF-002",
-    "REF-003"
-   ],
-   "source_decision": [
-    "UD-021"
-   ],
-   "object_id": "Cauda",
-   "material_color": "cinza",
-   "color_boundary": [],
-   "boundary_geometry": "nenhuma",
-   "manufacturing_strategy": "A",
-   "strategy_status": "proposta",
-   "interface_id": "tail_root",
-   "reference_deviation": {
-    "max_mm": null,
-    "note": null
-   },
-   "reference_visibility": "visível",
-   "protected_region": false
-  },
-  {
    "region_id": "parts01.chuteira_D",
    "description": "Chuteira toda preta",
    "source_reference": [
@@ -2291,6 +2278,22 @@
   {
    "decision": "UD-027",
    "what": "meião liso; a referência mostra canelado"
+  },
+  {
+   "decision": "UD-034",
+   "what": "mascote sem cauda; a referência mostra uma"
+  },
+  {
+   "decision": "UD-035",
+   "what": "escudo do peito e estrelas 20% menores que na referência, no mesmo centro"
+  }
+ ],
+ "geometry_changes": [
+  {
+   "object_id": "Cauda",
+   "change": "removido",
+   "decision": "UD-034",
+   "checked_by": "scripts/sculpt_v09_1/validate.py"
   }
  ]
 }

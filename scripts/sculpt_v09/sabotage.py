@@ -71,12 +71,13 @@ def protected():
     old, _, _ = C.load(C.V8)
     new, _, _ = C.load(source)
     extra = {r['object_id'] for r in cmap['regions'] if r['region_id'].startswith(('escudo_', 'estrela_'))}
-    clean = C.protected(old, new, extra)
+    changed = [g['object_id'] for g in cmap.get('geometry_changes', [])]
+    clean = C.protected(old, new, extra, changed=changed)
 
     # 5. um vértice da cabeça 0,01 mm fora
     verts, faces = new[C.HEAD[0]]
     x, y, z = verts[100]
-    expect('um vértice da cabeça 0,01 mm fora', C.protected(old, {**new, C.HEAD[0]: ([*verts[:100], (x+.01, y, z), *verts[101:]], faces)}, extra), clean)
+    expect('um vértice da cabeça 0,01 mm fora', C.protected(old, {**new, C.HEAD[0]: ([*verts[:100], (x+.01, y, z), *verts[101:]], faces)}, extra, changed=changed), clean)
 
     # 6. interfaces: o contrato editado, o contrato deslocado e a barra da manga deslocada na malha
     doc = json.loads(C.CONTRACT.read_text(encoding='utf-8'))
@@ -84,7 +85,7 @@ def protected():
     path = Path(tempfile.mkdtemp(prefix='v09s_'))/'body_interfaces.json'
     path.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
     same = C.contract(new, old)
-    expect('contrato de interfaces editado', C.protected(old, new, extra, path), clean)
+    expect('contrato de interfaces editado', C.protected(old, new, extra, path, changed), clean)
     expect('interface do braço 0,5 mm fora no contrato', C.contract(new, old, path), same)
     arm = C.edges.plane('right_arm')
     v, f = new[C.SHIRT]

@@ -45,3 +45,4 @@
 | DCLAUDE-041 | Faixas passam por trás do escudo do peito | Continuam escondidas no fundo do rebaixo, para não somar trocas em cerca de 125 camadas; à vista, nenhuma divisa atravessa escudo | EMBLEM, CLOTH-SHIRT | Claude Code; no relatório da G2-15 |
 | DCLAUDE-042 | Plano dos braços girava 0,6° na V9 sem a superfície se mover | O ajuste da interface conta vértices e o corte de cor acrescentou alguns na barra; o validador mede nos pontos da V8 levados à superfície da V9 | ARM-UPPER, CLOTH-SHIRT | Claude Code |
 | DCLAUDE-043 | Listras do punho não acertam todas as vistas da referência | Paralelas à barra da manga, que é interface congelada; de perfil ficam marcadas para o usuário | CLOTH-SHIRT | Claude Code; aguarda o usuário |
+| DCLAUDE-044 | Contrato de interfaces cita uma cauda que não existe mais | O contrato congelado não muda; os verificadores tratam `tail_root` como sem uso e a retirada fica na PC-004 | TAIL | Claude Code; aguarda o usuário |

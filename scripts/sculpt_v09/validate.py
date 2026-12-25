@@ -34,7 +34,7 @@ def part(name, out):
         old, _, _ = C.load(C.V8)
         new, _, _ = C.load(source)
         extra = {r['object_id'] for r in cmap['regions'] if r['region_id'].startswith(('escudo_', 'estrela_'))}
-        table('Geometria protegida', ['Item', 'Situação'], C.protected(old, new, extra))
+        table('Geometria protegida', ['Item', 'Situação'], C.protected(old, new, extra, changed=[g['object_id'] for g in cmap.get('geometry_changes', [])]))
         table('Interfaces congeladas, medidas de novo na V9', ['Interface', 'Posição (mm)', 'Normal (°)', 'Seção (mm)'], C.contract(new, old),
               'Diferença para o contrato. Limites: 0,1 mm, 0,5° e 0,1 mm. O plano dos braços é medido nos pontos da V8 levados à superfície da V9: '
               'ele é um ajuste por vértices, e o corte de cor acrescenta 65 vértices na barra da manga sem mover a superfície (na malha direta o ajuste gira 0,6°).')
@@ -100,7 +100,7 @@ def main():
                 tables[t['title']] = t
     bad, marked = ([b for t in tables.values() for b in t[k]] for k in ('bad', 'marked'))
     bad += [f'a parte "{n}" do validador não terminou' for n in crashed]
-    cmap = json.loads((ROOT/'engineering/specifications/color_map.json').read_text(encoding='utf-8'))
+    cmap = json.loads(Path(os.environ.get('V09_MAP', ROOT/'engineering/specifications/color_map.json')).read_text(encoding='utf-8'))
     out = ['# Validação da V9 (cores, short e escudos, G2-15)', '',
            'Medições em mm no BLEND salvo e reaberto; a V8 foi medida na mesma execução. **Aprovação técnica não significa aprovação visual.**', '',
            f'**{len(bad)} falha(s) e {len(marked)} ponto(s) marcado(s) para o usuário decidir.**']

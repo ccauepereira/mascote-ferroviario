@@ -6,6 +6,7 @@ de impressão:
 blender -b blender/blockout/mascote_sculpt_v09.blend --python-exit-code 1 -P scripts/sculpt_v09/generator.py -- <pasta fora do git>
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -18,7 +19,7 @@ sys.path[:0] = [str(HERE)]
 import cells  # noqa: E402
 
 ROOT = HERE.parents[1]
-MAP = ROOT/'engineering/specifications/color_map.json'
+MAP = Path(os.environ.get('V09_MAP', ROOT/'engineering/specifications/color_map.json'))      # V09_MAP: o mapa de uma versão anterior
 PARTS = ROOT/'blender/parts/parts_01/parts_01.blend'
 HIDDEN = '08 · V8 substituída pela PARTS-01'
 PLAQUES, PIECES, SOLIDS = '07 · Escudos e estrelas', '04b · PARTS-01 (vínculo)', '09 · Sólidos de cor'

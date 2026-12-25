@@ -4,34 +4,34 @@
 Claude Code.
 
 ## Tarefa concluída
-G2-15: cores, short e escudos (V8 → V9). **Aguarda aprovação visual do usuário.** O gate G2 continua aberto.
+G2-15.2: ajuste do cliente (V9 → V9.1): **sem cauda** (UD-034) e escudo do peito 20% menor com as estrelas (UD-035). A V9 não foi aprovada pelo cliente. **Aguarda aprovação visual do usuário.** O gate G2 continua aberto.
 
 ## Branch e commit de entrega
 feat/g2-15-cores-v9, criada da main em 74f356a. Sem merge.
 
 ## Versão da malha
-blender/blockout/mascote_sculpt_v09.blend, gerada por scripts/sculpt_v09/build.py a partir da V8 e de engineering/specifications/color_map.json. A V8 continua sendo a última versão aprovada.
+blender/blockout/mascote_sculpt_v09_1.blend, gerada por scripts/sculpt_v09_1/build.py a partir da V9, que por sua vez é gerada por scripts/sculpt_v09/build.py a partir da V8 e de engineering/specifications/color_map.json. A V8 continua sendo a última versão aprovada.
 
 ## Arquivos alterados
-Novos: o BLEND da V9, scripts/sculpt_v09/, engineering/specifications/color_map.json, engineering/schemas/color_map.schema.json, engineering/measurements/color_boundaries_2d.csv e color_emblems_2d.csv, inspection/sculpt_v09/, reports/g2_15_colors.md e reports/sculpt_v09_validation.md. Atualizados: scripts/es03/validate_kit.py, tests/es03/test_kit.py, decisões, backlog, README, ROADMAP e agents/CLAUDE/.
+Na V9.1: o BLEND, scripts/sculpt_v09_1/, inspection/sculpt_v09_1/, reports/g2_15_2_client_adjustment.md, reports/sculpt_v09_1_validation.md, o color_map.json (passa a descrever a V9.1) e pequenos ajustes nos verificadores da V9. Na V9, novos: o BLEND da V9, scripts/sculpt_v09/, engineering/specifications/color_map.json, engineering/schemas/color_map.schema.json, engineering/measurements/color_boundaries_2d.csv e color_emblems_2d.csv, inspection/sculpt_v09/, reports/g2_15_colors.md e reports/sculpt_v09_validation.md. Atualizados: scripts/es03/validate_kit.py, tests/es03/test_kit.py, decisões, backlog, README, ROADMAP e agents/CLAUDE/.
 
 ## Regiões modificadas
-CLOTH-SHIRT, CLOTH-SHORTS e EMBLEM, só nas bordas da roupa e nos assentos dos escudos.
+CLOTH-SHIRT, CLOTH-SHORTS e EMBLEM, só nas bordas da roupa e nos assentos dos escudos. TAIL: retirada na V9.1.
 
 ## Regiões protegidas
-Cabeça, braços, mãos, pernas e cauda idênticos à V8, vértice a vértice. Camisa e short a 0,000 mm da V8 fora das zonas editadas. V1 a V8, PARTS-01 e body_interfaces.json com o mesmo hash.
+Cabeça, braços, mãos e pernas idênticos à V8, vértice a vértice. Na V9.1, tudo fora da cauda e do escudo do peito está a 0,000 mm da V9. Camisa e short a 0,000 mm da V8 fora das zonas editadas. V1 a V8, PARTS-01 e body_interfaces.json com o mesmo hash.
 
 ## Requisitos envolvidos
-RA-013 e RA-014; UD-008, 009, 014, 015, 018, 020, 027 e 033.
+RA-013 e RA-014; UD-008, 009, 014, 015, 018, 020, 027, 033, 034 e 035.
 
 ## Testes executados
-scripts/sculpt_v09/validate.py e sabotage.py em Blender 4.0.2; scripts/es03/validate_kit.py; tests/es03; scripts/check_agent_architecture.py.
+scripts/sculpt_v09_1/validate.py (inclui o da V9) e scripts/sculpt_v09/sabotage.py em Blender 4.0.2; scripts/es03/validate_kit.py; tests/es03; scripts/check_agent_architecture.py.
 
 ## Evidências disponíveis
-reports/g2_15_colors.md, reports/sculpt_v09_validation.md e inspection/sculpt_v09/.
+reports/g2_15_2_client_adjustment.md, reports/sculpt_v09_1_validation.md e inspection/sculpt_v09_1/; da V9, reports/g2_15_colors.md, reports/sculpt_v09_validation.md e inspection/sculpt_v09/.
 
 ## Problemas pendentes
-O usuário decide o tamanho do escudo do short (8,8 mm de altura, letras em risco), a cor da boca (C-MOUTH-001) e as listras do punho vistas de perfil. A base precisa ser aliviada para o teto de 45 g. As peças ainda se sobrepõem entre si; cortes e folgas são do G3. O color_map.json é do Claude Code; o GPT só lê.
+PC-004 (retirar `tail_root` e `tail_segment` do contrato) aguarda o usuário; até lá o GPT não deve criar conector nem divisão de cauda. O usuário decide o tamanho do escudo do short (8,8 mm de altura, letras em risco), a cor da boca (C-MOUTH-001) e as listras do punho vistas de perfil. A base precisa ser aliviada para o teto de 45 g. As peças ainda se sobrepõem entre si; cortes e folgas são do G3. O color_map.json é do Claude Code; o GPT só lê.
 
 ### PARTS-01, concluída em paralelo
 Chuteiras, meiões e base em escudo, feitas nas interfaces congeladas e conferidas na V8. Relatório: reports/parts_01.md; medidas e verificações: engineering/specifications/parts_01.json. Decisões do usuário: UD-025 (mascote de costas para o "FAC", substitui a UD-017), UD-026 (base compacta) e UD-027 (meião liso).
@@ -41,7 +41,7 @@ Chuteiras, meiões e base em escudo, feitas nas interfaces congeladas e conferid
 - **Para o G3:** folgas nominais zero, nenhum conector; dois pinos sugeridos por pé no JSON.
 
 ## Próxima tarefa recomendada
-Aprovação visual da V9 pelo usuário; depois, G2-16 (cauda) e G2-10 (integração).
+Aprovação visual da V9.1 pelo usuário; depois, G2-10 (integração). A G2-16 (cauda) perde o objeto.
 
 ### Para o GPT Work: interfaces G2→G3
 - **Contrato:** engineering/interfaces/body_interfaces.json, situação `frozen` (25/12/2026). Só o Claude Code o altera. Validar com `python3 scripts/sculpt_v07/validate_interfaces.py`.

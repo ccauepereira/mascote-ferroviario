@@ -327,7 +327,7 @@ def validate(root):
     if colors['parameters']['boundary_groove']['enabled']:
         fail('E_COLOR', 'o sulco de divisa tem de ficar desligado até o usuário decidir')
     seen = {d['decision'] for d in colors['conscious_deviations']}
-    if missing := {'UD-008', 'UD-015', 'UD-020', 'UD-027', 'UD-033'} - seen:
+    if missing := {'UD-008', 'UD-015', 'UD-020', 'UD-027', 'UD-033', 'UD-034', 'UD-035'} - seen:
         fail('E_COLOR', f'divergência consciente sem registro: {sorted(missing)}')
 
     for code, message in validate_interfaces.check(root):

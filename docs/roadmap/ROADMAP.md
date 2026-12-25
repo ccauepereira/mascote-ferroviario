@@ -28,7 +28,7 @@ Este é o mapa geral das fases. O detalhe de cada tarefa fica em `engineering/sp
 | G2-13 (contorno do corpo, V7.2) | aprovada e protegida; interfaces congeladas |
 | G2-14 (musculatura e mãos, V8) | aprovada; V8 é a base atual e está protegida |
 | PARTS-01 (chuteiras, meiões e base) | peças feitas e conferidas na V8; [relatório](../../reports/parts_01.md). Conectores e folgas são do G3 |
-| G2-15 (cores, short e escudos, V9) | feita, aguarda aprovação visual; [relatório](../../reports/g2_15_colors.md) |
+| G2-15 (cores, short e escudos, V9.1) | V9 recusada pelo cliente; V9.1, sem cauda e com o escudo do peito menor, aguarda aprovação visual; [relatório](../../reports/g2_15_2_client_adjustment.md) |
 | G2-16 e G2-10 | pendentes |
 
 ## Fase G2: escultura (Claude Code)
@@ -39,7 +39,7 @@ Este é o mapa geral das fases. O detalhe de cada tarefa fica em `engineering/sp
 | G2-13 | Contorno do corpo (V6 → V7) | G2-12 | Silhueta de tronco, braços, pernas e cauda contra a REF-002/003; encaixe cabeça–pescoço–gola. Substitui o ponto de partida das antigas G2-04 a G2-09. |
 | G2-14 | Musculatura | G2-13 | Braços, mãos, tronco e pernas com o máximo de detalhe muscular imprimível. Absorve as G2-04, G2-05 e G2-06. Briefing: [briefing_body_details.md](../decisions/briefing_body_details.md). |
 | G2-15 | Roupa e chuteiras | G2-14 | Camisa, short, meião e chuteira de sola lisa. Rebaixos para as plaquinhas dos escudos. Absorve G2-07 e G2-08. |
-| G2-16 | Cauda | G2-15 | Raiz no short, curva e gancho. Absorve a G2-09. |
+| G2-16 | Cauda | G2-15 | Sem objeto se a V9.1 for aprovada: o mascote ficou sem cauda (UD-034). Absorve a G2-09. |
 | G2-10 | Integração e aprovação do G2 | todas | Personagem inteiro, coerência entre regiões, aprovação visual do usuário. |
 
 A G2-02 foi absorvida pela G2-11.

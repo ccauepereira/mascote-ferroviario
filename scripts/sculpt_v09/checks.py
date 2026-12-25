@@ -66,13 +66,14 @@ def tree(mesh):
 
 
 # ------------------------------------------------------------------ geometria protegida
-def protected(before, after, new_objects, contract=CONTRACT):
+def protected(before, after, new_objects, contract=CONTRACT, changed=()):
+    """`changed`: objetos que uma decisão do usuário mandou trocar depois da V9 (geometry_changes no color_map)."""
     r = Result()
     head = [n for n in HEAD if before.get(n) != after.get(n)]
     r.check(not head, ('Cabeça V6 (8 objetos)', '0,000 mm: malhas idênticas, vértice a vértice' if not head else 'mudou: '+', '.join(head)), f'cabeça mudou: {head}')
-    body = [n for n in before if n not in HEAD and n not in (SHIRT, SHORTS)]
+    body = [n for n in before if n not in HEAD and n not in (SHIRT, SHORTS) and n not in changed]
     moved = [n for n in body if before[n] != after.get(n)]
-    r.check(not moved, (f'Braços, mãos, pernas, cauda e peças simples da V8 ({len(body)})', '0,000 mm: malhas idênticas' if not moved else 'mudou: '+', '.join(moved)),
+    r.check(not moved, (f'Demais objetos da V8 ({len(body)}): braços, mãos, pernas, peças simples'+('' if 'Cauda' in changed else ' e cauda'), '0,000 mm: malhas idênticas' if not moved else 'mudou: '+', '.join(moved)),
             f'corpo mudou: {moved}')
     extra = sorted(set(after)-set(before)-new_objects)
     r.check(not extra, ('Objetos novos', ', '.join(sorted(new_objects))), f'objetos inesperados: {extra}')
@@ -99,6 +100,8 @@ def contract(scene, old, path=CONTRACT):
     """
     r = Result()
     pure = {n: m for n, m in scene.items() if not n.startswith(('Escudo', 'escudo', 'estrela'))}
+    if 'Cauda' not in pure:                               # retirada (UD-034): a medição só precisa dela para as interfaces dela
+        pure['Cauda'] = old['Cauda']
     even, body = {**pure, SHIRT: resampled(old[SHIRT], scene[SHIRT])}, interfaces.body
     same = {f'{side}_arm': interfaces.on_rim(even, (f'{side}_arm', 'ARM-UPPER', ['CLOTH-SHIRT'], 'plano da barra da manga'), SHIRT, (s*.37, 0, -.93),
                                              lambda x, y, z, s=s: s*x > 30 and z < 136, f'Braço {tag}', True) for side, (tag, s) in interfaces.SIDES.items()}
@@ -108,6 +111,9 @@ def contract(scene, old, path=CONTRACT):
     for item in doc['interfaces']:
         got = now.get(item['interface_id'])
         if 'source_geometry_file' in item or got is None:
+            continue
+        if item['source_object'] not in scene:
+            r.rows.append([item['interface_id'], '—', '—', f'sem uso: {item["source_object"]} foi retirada', 'ok'])
             continue
         move = math.dist(item['position_mm'], got['position_mm'])
         turn = math.degrees(math.acos(max(-1, min(1, sum(a*b for a, b in zip(item['normal_vector'], got['normal_vector']))))))
@@ -356,12 +362,16 @@ def emblem_marks(scene, cmap, tolerance=1.5):
         for row in csv.DictReader(f):
             want.setdefault(row['emblem'], {})[row['point']] = P.to_mm('front', float(row['x_px']), float(row['y_px']))
     shift = {e['emblem_id'].split('_')[1]: e.get('moved_from_reference_mm', (0, 0)) for e in cmap['emblems'] if e['shape'] == 'escudo'}
+    scale = {e['emblem_id']: (e['front_xz_mm'], e.get('scaled_from_reference', 1)) for e in cmap['emblems']}
     hem, seam = edges.plane('left_shorts_hem'), cmap['garment_edges']['bainhas']
     clear = min(-hem(p) for p in scene['escudo_short_preto'][0])-seam['from_interface_mm']-seam['width_mm']
     r.check(clear > 0, ('escudo_short', 'acima da costura da bainha (UD-033)', '—', '—', f'{clear:.2f} de folga'), f'escudo_short: encosta na costura da bainha ({clear:.2f} mm)')
     for name, points in want.items():
         for point, (u, z) in points.items():
             u, z = u+shift[name.split('_')[1]][0], z+shift[name.split('_')[1]][1]
+            if name in scale:                              # reduzido pelo usuário em torno do próprio centro
+                (cu, cz), k = scale[name]
+                u, z = cu+(u-cu)*k, cz+(z-cz)*k
             if point.startswith('centro'):
                 own = [v for n, m in scene.items() if n.startswith(name) and n.endswith('dourado') for v in m[0]]
                 xs, zs = [v[0] for v in own], [v[2] for v in own]

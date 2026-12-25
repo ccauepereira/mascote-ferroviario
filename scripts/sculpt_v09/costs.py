@@ -149,6 +149,7 @@ def main(out):
     # volumes sem contagem dupla
     solid = {**{n: m for n, m in scene.items() if not n.startswith(('Meião', 'Chuteira', 'Escudo'))}, **parts}
     order = [*parts, *[n for n in solid if n.startswith(('escudo_', 'estrela_'))], C.SHIRT, C.SHORTS, *C.HEAD[1:], C.HEAD[0], 'Mão D', 'Mão E', 'Braço D', 'Braço E', 'Perna D', 'Perna E', 'Cauda']
+    order = [n for n in order if n in solid]               # a V9.1 não tem cauda (UD-034)
     unique = owned(solid, order)
     color = {}
     for r in cmap['regions']:

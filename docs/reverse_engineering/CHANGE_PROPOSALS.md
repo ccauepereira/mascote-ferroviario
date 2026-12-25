@@ -34,3 +34,19 @@ Origem: decisão do usuário em 24/12/2026. Aprovada e aplicada na mesma data.
 
 A lâmina é excluída ignorando os vértices com |X| ≤ 5,5 mm e Z ≥ 170. A tabela de envelopes de
 `docs/geometry_spec.md` não foi alterada.
+
+## PC-004 — interfaces e requisitos da cauda sem uso (proposta, aguarda o usuário)
+
+Origem: UD-034, de 25/12/2026: o mascote não tem mais cauda. **Nada abaixo foi aplicado**; o contrato
+`engineering/interfaces/body_interfaces.json` continua com o mesmo hash.
+
+| Onde | Texto atual | Proposta |
+|---|---|---|
+| `engineering/interfaces/body_interfaces.json`, `tail_root` | interface congelada entre cauda e short | retirar em nova versão do contrato |
+| `engineering/interfaces/body_interfaces.json`, `tail_segment` | candidato a divisão da cauda | retirar em nova versão do contrato |
+| `docs/requirements/anatomical.md`, RA-017 | descreve a cauda | "Sem cauda (UD-034)" |
+| `engineering/specifications/anatomy_regions.json`, TAIL | caminho da UD-021 | região sem geometria |
+| `engineering/specifications/modeling_constraints.json` | três faixas e uma nota sobre a cauda | não se aplicam a partir da V9.1 |
+
+Impacto: a cauda deixa de ser peça do G3, sem conector nem divisão. Componentes afetados: cauda e short (o short já é
+fechado atrás). Revalidação: `scripts/sculpt_v07/validate_interfaces.py` exige hoje `tail_segment` e mudaria junto.

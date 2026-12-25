@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "status": "Cabeça V6 e corpo V7.2 (G2-13, revisão 2) aprovados; contrato de interfaces congelado; G2-14 (V8) aprovada; G2-15 (V9) aguarda aprovação visual; G2-16 e G2-10 pendentes; G2-02 e G2-04..09 absorvidas.",
+  "status": "Cabeça V6 e corpo V7.2 (G2-13, revisão 2) aprovados; contrato de interfaces congelado; G2-14 (V8) aprovada; G2-15 (V9.1, revisão 2) aguarda aprovação visual; G2-16 cancelada pela UD-034 se a V9.1 for aprovada; G2-10 pendente; G2-02 e G2-04..09 absorvidas.",
   "tasks": [
     {
       "task_id": "G2-01",
@@ -1357,6 +1357,43 @@
         "UD-020",
         "UD-027",
         "UD-033"
+      ],
+      "revision": 2,
+      "revisions": [
+        {
+          "revision": 2,
+          "title": "Ajuste do cliente: sem cauda e escudo do peito 20% menor (V9 → V9.1)",
+          "source_branch": "feat/g2-15-cores-v9",
+          "source_commit": "38817c0",
+          "decisions": [
+            "UD-034",
+            "UD-035"
+          ],
+          "editable_files": [
+            "blender/blockout/mascote_sculpt_v09_1.blend",
+            "scripts/sculpt_v09_1/",
+            "engineering/specifications/color_map.json"
+          ],
+          "editable_regions": [
+            "TAIL",
+            "EMBLEM",
+            "CLOTH-SHIRT"
+          ],
+          "protected_files": [
+            "blender/blockout/mascote_sculpt_v09.blend"
+          ],
+          "expected_outputs": [
+            "blender/blockout/mascote_sculpt_v09_1.blend",
+            "inspection/sculpt_v09_1/",
+            "reports/sculpt_v09_1_validation.md",
+            "reports/g2_15_2_client_adjustment.md"
+          ],
+          "required_tests": [
+            "V9.1 contra a V9 a 0,000 mm fora do que mudou",
+            "validador da V9 sobre a V9.1",
+            "sabotagens"
+          ]
+        }
       ]
     },
     {

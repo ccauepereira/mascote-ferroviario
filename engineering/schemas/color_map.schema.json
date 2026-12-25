@@ -427,7 +427,9 @@
        "UD-015",
        "UD-020",
        "UD-027",
-       "UD-033"
+       "UD-033",
+       "UD-034",
+       "UD-035"
       ]
      },
      "what": {
@@ -437,7 +439,39 @@
     },
     "additionalProperties": true
    },
-   "minItems": 5
+   "minItems": 7
+  },
+  "geometry_changes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "object_id",
+     "decision",
+     "checked_by",
+     "change"
+    ],
+    "properties": {
+     "object_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "decision": {
+      "type": "string",
+      "minLength": 1
+     },
+     "checked_by": {
+      "type": "string",
+      "minLength": 1
+     },
+     "change": {
+      "enum": [
+       "removido",
+       "trocado"
+      ]
+     }
+    }
+   }
   }
  }
 }
