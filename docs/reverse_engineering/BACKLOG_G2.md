@@ -263,7 +263,6 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Concluída quando | UD-008, UD-009, UD-015 e UD-018 respeitadas; substitui G2-07/08; instruções UD-022 e UD-025 registradas como propostas de interfaces sem modificação em regiões protegidas; montagem ainda sujeita a ensaios.; Iniciar só após G2-14 concluída; usar sua última versão aprovada como base, preservando V7.2 e seu contrato frozen. |
 | Parar se | alteração da cabeça V6 aprovada; conflito de decisão do usuário; região protegida modificada; falha geométrica crítica; mudança na cabeça/pescoço V6 ou contrato V7.2 congelado sem autorização formal |
 
-
 ## G2-16 — Cauda
 
 | Campo | Conteúdo |
@@ -281,7 +280,6 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Evidências | renders da malha real mesmas câmeras; resultado de comparação de silhueta; lista de objetos e alterações; hashes protegidos |
 | Concluída quando | cauda aprovada em frente/trás/perfis, folgas revalidadas; substitui G2-09; B5 mantido e opções de fabricação documentadas, com decisão de interface/custo reservada a G3.; Iniciar só após G2-14 concluída; usar sua última versão aprovada como base, preservando V7.2 e seu contrato frozen. |
 | Parar se | alteração da cabeça V6 aprovada; conflito de decisão do usuário; região protegida modificada; falha geométrica crítica |
-
 
 ## G2-10 — Integração anatômica
 
