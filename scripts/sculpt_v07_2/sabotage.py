@@ -65,8 +65,8 @@ for case, (_, change, _) in CASES.items():
 for case, text, part, edit in (
         ('contrato_segmento', 'tail_segment 1 mm mais alto só no contrato', 'contrato difere',
          lambda d, i: i['tail_segment']['position_mm'].__setitem__(2, i['tail_segment']['position_mm'][2]+1)),
-        ('contrato_congelado', 'contrato marcado como frozen sem aprovação', 'só congela',
-         lambda d, i: d.__setitem__('status', 'frozen'))):
+        ('contrato_reaberto', 'contrato aprovado devolvido a pending_approval', 'continuar congelado',
+         lambda d, i: [x.__setitem__(k, 'pending_approval') for x, k in [(d, 'status'), *((v, 'approval_status') for v in i.values())]])):
     if only and case not in only:
         continue
     doc = json.loads(CONTRACT.read_text(encoding='utf-8'))

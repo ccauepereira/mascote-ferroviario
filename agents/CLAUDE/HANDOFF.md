@@ -4,7 +4,7 @@
 Claude Code.
 
 ## Tarefa concluída
-G2-13, revisão 2: correção do caminho da cauda (V7 → V7.2), conforme UD-021. O contorno da V7 foi aprovado pelo usuário, exceto a cauda. **A V7.2 aguarda a aprovação do usuário.** O gate G2 continua aberto e a G2-14 não foi iniciada.
+G2-13, revisão 2: correção do caminho da cauda (V7 → V7.2), conforme UD-021. O contorno da V7 foi aprovado pelo usuário, exceto a cauda. **A V7.2 foi aprovada pelo usuário em 25/12/2026** (commit a500a86), e `body_interfaces.json` está congelado. O gate G2 continua aberto e a G2-14 não foi iniciada.
 
 ## Branch e commit de entrega
 feat/g2-13-2-tail-path, criada de feat/g2-13-body-contour em 3740fda. A entrega é o HEAD que contém este registro. Sem merge.
@@ -31,18 +31,18 @@ scripts/sculpt_v07_2/validate.py em Blender 4.0.2, sem pendência; scripts/sculp
 reports/g2_13_2_tail_path.md, reports/sculpt_v07_2_validation.md, inspection/sculpt_v07_2/ e engineering/measurements/v07_2_tail_comparison.csv.
 
 ## Problemas pendentes
-Aprovação da cauda pelo usuário; só depois body_interfaces.json passa a `frozen`. A descida central da cauda é curta (Z 107 a 89) por causa da fenda do short. A folga entre a cauda e o short logo abaixo da raiz é de 1,3 mm, a conferir no G3. Dedos e polegar (G2-14), detalhe fino de músculos, uniforme, chuteira e cauda (G2-14 a G2-16). C-MOUTH-001 continua aberto para o G3.
+Merge na main não autorizado até aqui. A descida central da cauda é curta (Z 107 a 89) por causa da fenda do short. A folga entre a cauda e o short logo abaixo da raiz é de 1,3 mm, a conferir no G3. Dedos e polegar (G2-14), detalhe fino de músculos, uniforme, chuteira e cauda (G2-14 a G2-16). C-MOUTH-001 continua aberto para o G3.
 
 ## Próxima tarefa recomendada
-Aprovação da V7.2 pelo usuário. Depois dela, congelar o contrato e seguir para a G2-14, a partir da V7.2.
+Merge da branch, se o usuário autorizar. Depois, G2-14 (musculatura), a partir da V7.2 e sem alterar as interfaces congeladas.
 
 ### Para o GPT Work: interfaces G2→G3
-- **Contrato:** engineering/interfaces/body_interfaces.json, situação `pending_approval`. Só o Claude Code o altera. Validar com `python3 scripts/sculpt_v07/validate_interfaces.py`.
-- **Medidas:** 14 interfaces foram medidas na V7 e `tail_segment` na V7.2 (campos `source_geometry_*` no item), agora do lado esquerdo e fora do plano médio. Posição, normal, eixos e seção são medidos; todos continuam provisórios até o usuário aprovar a V7.2. `tail_segment` é só um candidato a divisão.
+- **Contrato:** engineering/interfaces/body_interfaces.json, situação `frozen` (25/12/2026). Só o Claude Code o altera. Validar com `python3 scripts/sculpt_v07/validate_interfaces.py`.
+- **Medidas:** 14 interfaces foram medidas na V7 e `tail_segment` na V7.2 (campos `source_geometry_*` no item), agora do lado esquerdo e fora do plano médio. Posição, normal, eixos e seção são medidos; a geometria está aprovada; folga de fabricação e tolerância de projeto seguem pendentes. `tail_segment` é só um candidato a divisão.
 - **Coordenadas:** global do BLEND, 1 unidade = 1 mm, sistema à direita. X+ é o lado direito anatômico (esquerda da imagem de frente), Y+ é a frente, Z+ é para cima. A origem é o ponto médio entre os contatos das solas, projetado no fundo da base; solas em Z 12. A normal sai da peça de `source_object` para a que se encaixa nela. A fórmula local→global está em `coordinate_system.global_from_local`.
 - **Campos pedidos no relatório da CAD-00:** source_commit = `geometry_source_commit`; position = `position_mm`; orientation = `normal_vector` + `tangent_reference`; contact_geometry = `cross_section`; nominal_dimensions = `nominal_dimensions_mm`; clearance_policy = `manufacturing_clearance_status`; approval = `approval_status`; dependencies = `dependent_components`.
 - **Regiões proibidas:** cabeça e pescoço aprovados; faixa de 3 mm de cada lado de cada interface (proposta); superfícies visíveis das mãos, dos joelhos e do gancho da cauda. Não cortar a malha nem criar conectores definitivos.
-- **Pode avançar em paralelo:** base e plaquinhas (G3-01 a G3-03), cupons (G3-06a) e estudo paramétrico de encaixe usando seções provisórias, sem congelar medida.
+- **Pode avançar em paralelo:** base e plaquinhas (G3-01 a G3-03), cupons (G3-06a) e estudo paramétrico de encaixe usando as seções congeladas; folgas seguem pendentes.
 - **Limitações:** peças sólidas e sobrepostas, sem parede, folga ou divisão; short e camisa sobrepostos; incertezas são de medição, não de impressão. Medido em Blender 4.0.2; a CAD-00 usa 4.3.2, sem verificação cruzada.
 - **Mudança de interface exige:** 1) solicitação; 2) justificativa; 3) impacto; 4) componentes afetados; 5) nova versão do contrato; 6) revalidação; 7) aprovação do usuário. Vale para posição, normal, seção, lado, objeto de origem, unidade e sistema de coordenadas.
 

@@ -29,3 +29,4 @@
 | DCLAUDE-025 | A fenda entre as pernas do short sobe até Z 79 | Regra lida no sentido estrito: nenhum pixel da cauda em nenhum ponto da fenda. Por isso a descida central vai só de Z 107 a 89 e o desvio começa logo abaixo da raiz | TAIL | Claude Code |
 | DCLAUDE-026 | Altura do arco e da ponta quando as referências discordam | Arco em Z 35,5, conforme a REF-002 e a faixa 28–39; ponta em Z 66,4, na altura da bainha, como pede a UD-021 (na REF-002 ela está em Z 75). Desvio registrado em `v07_2_tail_comparison.csv` | TAIL | Claude Code |
 | DCLAUDE-027 | Uma só interface mudou de geometria | `tail_segment` declara o próprio arquivo, commit e hash; as outras 14 continuam medidas na V7, idêntica fora da cauda | TAIL | Claude Code |
+| DCLAUDE-028 | Contrato congelado não pode ser regravado sem querer | `interfaces.py` e `interface.py` recusam um contrato `frozen`; a V7 e a V7.2 entraram em `protected_files` | Todas | Claude Code |

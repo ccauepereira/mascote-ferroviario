@@ -16,6 +16,8 @@ Cada objeto é comparado por SHA-256 de transformação, coordenadas de todos os
 - `blender/blockout/mascote_sculpt_v04.blend` igual ao aprovado (hash do git): Sim.
 - `blender/blockout/mascote_sculpt_v05.blend` igual ao aprovado (hash do git): Sim.
 - `blender/blockout/mascote_sculpt_v06.blend` igual ao aprovado (hash do git): Sim.
+- `blender/blockout/mascote_sculpt_v07.blend` igual ao aprovado (hash do git): Sim.
+- `blender/blockout/mascote_sculpt_v07_2.blend` igual ao aprovado (hash do git): Sim.
 - Raiz aprovada: acima do plano de `tail_root` a superfície difere no máximo 0.001 mm da V7: Sim.
 
 ## Regras da cauda
@@ -71,7 +73,7 @@ Registro do desvio da cauda nas quatro vistas (`scripts/sculpt_v07_2/compare.py`
 - Estrutura e semântica (`scripts/sculpt_v07/validate_interfaces.py`): válidas.
 - Todas as 15 interfaces refeitas na malha da V7.2 (0,1 mm e 0,5°): 15 iguais: Sim.
 - Interfaces com origem na V7.2: tail_segment: Sim.
-- Situação: `pending_approval`: Sim.
+- Situação: `frozen`: Sim.
 
 ## Pendências
 

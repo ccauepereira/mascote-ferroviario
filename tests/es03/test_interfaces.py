@@ -38,9 +38,10 @@ class InterfaceTest(unittest.TestCase):
     def test_canonical_contract_is_valid(self):
         self.assertEqual(I.check(ROOT), [])
 
-    def test_status_is_not_frozen(self):
+    def test_approved_contract_is_frozen(self):
         doc = json.loads((ROOT/I.CONTRACT).read_text(encoding='utf-8'))
-        self.assertEqual(doc['status'], 'pending_approval')
+        self.assertEqual(doc['status'], 'frozen')
+        self.assertEqual({i['approval_status'] for i in doc['interfaces']}, {'frozen'})
         self.assertEqual({i['manufacturing_clearance_status'] for i in doc['interfaces']}, {'pending'})
 
     def test_missing_interface(self):

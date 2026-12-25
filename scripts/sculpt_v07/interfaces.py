@@ -132,6 +132,12 @@ def measure(meshes):
     return sorted(out, key=lambda i: i['interface_id'])
 
 
+def refuse_frozen(path):
+    """Contrato congelado só muda por solicitação, nova versão e aprovação do usuário (ver o handoff)."""
+    if path.is_file() and json.loads(path.read_text(encoding='utf-8')).get('status') == 'frozen':
+        raise SystemExit(f'{path.name} está congelado: não será regravado.')
+
+
 def contract(meshes, commit):
     return {
         'schema_version': json.loads((ROOT/'engineering/specifications/schema_version.json').read_text(encoding='utf-8'))['schema_version'],
@@ -172,6 +178,7 @@ if __name__ == '__main__':
         meshes = pickle.load(f)
     doc = contract(meshes, sys.argv[2])
     target = Path(sys.argv[3]) if len(sys.argv) > 3 else ROOT/CONTRACT
+    refuse_frozen(target)
     if target.is_file():                     # interface medida numa revisão posterior não é trocada pela da V7
         later = {i['interface_id']: i for i in json.loads(target.read_text(encoding='utf-8'))['interfaces'] if 'source_geometry_file' in i}
         doc['interfaces'] = [later.get(i['interface_id'], i) for i in doc['interfaces']]

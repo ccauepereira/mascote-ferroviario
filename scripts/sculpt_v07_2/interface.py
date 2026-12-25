@@ -36,6 +36,7 @@ if __name__ == '__main__':
     with open(sys.argv[1], 'rb') as f:
         meshes = pickle.load(f)
     path = I.ROOT/I.CONTRACT
+    I.refuse_frozen(path)
     doc = json.loads(path.read_text(encoding='utf-8'))
     item = {**measure(meshes), 'source_geometry_file': BLEND, 'source_geometry_commit': sys.argv[2]}
     doc['interfaces'] = [item if i['interface_id'] == 'tail_segment' else i for i in doc['interfaces']]

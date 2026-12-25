@@ -1,6 +1,6 @@
 # G2-13, revisão 2: caminho da cauda (V7 → V7.2)
 
-Situação: **entregue, aguardando a aprovação do usuário**. O contrato de interfaces continua `pending_approval`.
+Situação: **aprovada pelo usuário em 25/12/2026** (commit aprovado: a500a86). O contrato de interfaces passou a `frozen` e a V7.2 é versão protegida.
 
 ## O que o usuário pediu
 
@@ -56,7 +56,7 @@ Validador da V7.2 sem pendência; seis defeitos injetados; validador e sabotagen
 ## Como reproduzir
 
 ```bash
-V072_OUT=$PWD/blender/blockout/mascote_sculpt_v07_2.blend blender -b blender/blockout/mascote_sculpt_v07.blend --python-exit-code 1 -P scripts/sculpt_v07_2/build.py
+V072_OUT=/tmp/v072.blend blender -b blender/blockout/mascote_sculpt_v07.blend --python-exit-code 1 -P scripts/sculpt_v07_2/build.py
 ```
 
 ```bash

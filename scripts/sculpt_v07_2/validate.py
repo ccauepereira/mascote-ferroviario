@@ -178,7 +178,7 @@ later = [i['interface_id'] for i in doc['interfaces'] if 'source_geometry_file' 
 out += [f'- Todas as {len(doc["interfaces"])} interfaces refeitas na malha da V7.2 (0,1 mm e 0,5°): {len(doc["interfaces"])-len(far)} iguais: '
         f'{check(not far, "contrato difere da malha: "+"; ".join(far))}.',
         f'- Interfaces com origem na V7.2: {", ".join(later)}: {check(later == ["tail_segment"], f"origens de revisão: {later}")}.',
-        f'- Situação: `{doc["status"]}`: {check(doc["status"] == "pending_approval", "o contrato só congela depois da aprovação do usuário")}.']
+        f'- Situação: `{doc["status"]}`: {check(doc["status"] == "frozen", "o contrato aprovado pelo usuário precisa continuar congelado")}.']
 
 out += ['', '## Pendências', '', *([f'- {b}' for b in bad] or ['Nenhuma pendência técnica.']), '',
         'Fabricação, espessuras finais, divisão, conectores e folgas não foram aprovados nem avaliados aqui.', '']

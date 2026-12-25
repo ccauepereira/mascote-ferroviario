@@ -24,8 +24,9 @@ Este é o mapa geral das fases. O detalhe de cada tarefa fica em `engineering/sp
 | ES-01 a ES-03 (requisitos, arquitetura, engenharia reversa) | concluídas |
 | G1 (silhueta e volumes primários) | aprovado com ressalvas |
 | G2-01, G2-03, G2-11 (cabeça) | aprovadas |
-| G2-12 (expressão e detalhes do rosto, V6) | aprovada; V6 é a base atual e está protegida |
-| G2-13 em diante | pendentes |
+| G2-12 (expressão e detalhes do rosto, V6) | aprovada e protegida |
+| G2-13 (contorno do corpo, V7.2) | aprovada; V7.2 é a base atual e está protegida; interfaces congeladas |
+| G2-14 em diante | pendentes |
 
 ## Fase G2: escultura (Claude Code)
 

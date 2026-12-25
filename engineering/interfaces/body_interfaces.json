@@ -8,7 +8,7 @@
  "interface_commit": null,
  "interface_commit_note": "Preenchido fora deste arquivo, no relatório da G2-13: o contrato não pode conter o hash do próprio commit.",
  "unit": "mm",
- "status": "pending_approval",
+ "status": "frozen",
  "author": "Claude Code",
  "coordinate_system": {
   "name": "global",
@@ -303,7 +303,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Meião E",
    "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
-   "approval_status": "pending_approval"
+   "approval_status": "frozen"
   },
   {
    "interface_id": "left_arm",
@@ -543,7 +543,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Braço E",
    "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
-   "approval_status": "pending_approval"
+   "approval_status": "frozen"
   },
   {
    "interface_id": "left_shorts_hem",
@@ -783,7 +783,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Shorts • pelve e coxas",
    "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
-   "approval_status": "pending_approval"
+   "approval_status": "frozen"
   },
   {
    "interface_id": "left_sock_top",
@@ -1024,7 +1024,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Meião E",
    "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
-   "approval_status": "pending_approval"
+   "approval_status": "frozen"
   },
   {
    "interface_id": "left_sole",
@@ -1264,7 +1264,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Chuteira E",
    "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
-   "approval_status": "pending_approval"
+   "approval_status": "frozen"
   },
   {
    "interface_id": "neck",
@@ -1553,7 +1553,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Cabeça • focinho e mandíbula",
    "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
-   "approval_status": "pending_approval"
+   "approval_status": "frozen"
   },
   {
    "interface_id": "right_ankle",
@@ -1794,7 +1794,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Meião D",
    "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
-   "approval_status": "pending_approval"
+   "approval_status": "frozen"
   },
   {
    "interface_id": "right_arm",
@@ -2034,7 +2034,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Braço D",
    "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
-   "approval_status": "pending_approval"
+   "approval_status": "frozen"
   },
   {
    "interface_id": "right_shorts_hem",
@@ -2274,7 +2274,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Shorts • pelve e coxas",
    "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
-   "approval_status": "pending_approval"
+   "approval_status": "frozen"
   },
   {
    "interface_id": "right_sock_top",
@@ -2515,7 +2515,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Meião D",
    "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
-   "approval_status": "pending_approval"
+   "approval_status": "frozen"
   },
   {
    "interface_id": "right_sole",
@@ -2755,7 +2755,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Chuteira D",
    "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
-   "approval_status": "pending_approval"
+   "approval_status": "frozen"
   },
   {
    "interface_id": "shirt_hem",
@@ -2996,7 +2996,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Camisa • caixa torácica",
    "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
-   "approval_status": "pending_approval"
+   "approval_status": "frozen"
   },
   {
    "interface_id": "shorts_waist",
@@ -3237,7 +3237,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Shorts • pelve e coxas",
    "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
-   "approval_status": "pending_approval"
+   "approval_status": "frozen"
   },
   {
    "interface_id": "tail_root",
@@ -3477,7 +3477,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Cauda",
    "source_geometry_blob": "66d5f9fc7dfc32e12e79dedfdd2af93a632319df",
-   "approval_status": "pending_approval"
+   "approval_status": "frozen"
   },
   {
    "interface_id": "tail_segment",
@@ -3717,7 +3717,7 @@
    "manufacturing_clearance_status": "pending",
    "source_object": "Cauda",
    "source_geometry_blob": "a9ad6bb4c845711099bb94e620b32cbed874cd59",
-   "approval_status": "pending_approval",
+   "approval_status": "frozen",
    "source_geometry_file": "blender/blockout/mascote_sculpt_v07_2.blend",
    "source_geometry_commit": "b74c8cb517e13c26cb81bc35ddd46b82aa41904e"
   }
