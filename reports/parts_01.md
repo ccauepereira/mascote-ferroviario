@@ -10,7 +10,7 @@ Branch `feat/parts-01`, criada de `feat/g2-13-2-tail-path` (`5f73cc4`, V7.2 apro
 
 ## Decisões que tomei e precisam do seu aval
 
-1. **Letras da base giradas.** Com a faixa na frente e a ponta para trás, o escudo inteiro fica de cabeça para baixo para quem olha de frente. Como a UD-017 pede "FAC de frente para quem olha", só as letras foram giradas para ficarem legíveis. O vermelho ficou à esquerda de quem olha, como no escudo do peito. A versão com o escudo rígido, sem mexer nas letras, também está pronta (`base_letras_escudo.blend`, privada).
+1. **Letras da base giradas.** Com a faixa na frente e a ponta para trás, o escudo inteiro fica de cabeça para baixo para quem olha de frente. Como a UD-017 pede "FAC de frente para quem olha", girei as letras para ficarem legíveis e pus a metade vermelha à esquerda de quem olha, como no escudo do peito. O contorno e as demais áreas são os do SVG. A versão com o escudo rígido, igual ao original, também está pronta (`base_letras_escudo.blend`, privada).
 2. **A sola entra 0,6 mm na base.** Um rebaixo de 0,6 mm com a sola parando em Z 12 deixaria a chuteira suspensa. A sola desce até Z 11,4, dentro do rebaixo. O plano de contato do contrato continua em Z 12 e a altura total continua 200 mm.
 3. **Listras paralelas à borda do meião.** Os planos de corte são perpendiculares à normal de `sock_top` (inclinada 8,8°), como nas referências, e não ao eixo tornozelo–joelho.
 
