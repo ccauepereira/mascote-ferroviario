@@ -31,6 +31,14 @@ Registro das decisões que o usuário tomou em conversa. Ordem de autoridade do 
 | UD-023 | **Nadadeira do antebraço (B4) marcante, mas robusta para impressão.** | G2-14, G3 |
 | UD-024 | **Veias no nível de fisiculturista.** | G2-14 |
 
+## 25/12/2026 — orçamento obrigatório de material
+
+| ID | Decisão | Aplicar em |
+| --- | --- | --- |
+| UD-029 | **Teto de PLA consumido por mascote: até 300 g**, incluindo peças do mascote, base, suportes e purga. **Alvo operacional: 280 g.** Orçamento preliminar: mascote 165 g, base 45 g, suporte 20 g, purga 50 g, reserva 20 g (total 300 g). Valores são limites de planejamento, não pesagens ou massa fatiada comprovada. Desde G2-15, novas soluções geométricas devem registrar risco de ultrapassar o teto. G3 verifica por fatiamento real e pesagem sem dupla contagem de resíduos; não modificar V6/V7.2/V8 aprovadas. | G2-15, G3-01/G3-04, proposta G3-07, G4 |
+
+**Rastreabilidade:** UD-025 a UD-028 estão propostas em PR documental separado, ainda não incorporadas à main de origem desta branch. Reservou-se UD-029 para evitar colisão de identificadores. Caso alguma outra decisão use este número antes da integração, reconciliar os IDs antes do merge.
+
 ## Decisões anteriores já registradas em outros arquivos
 
 - G2-01 aprovada com ressalvas; C-FIN-001 resolvido (nadadeira conforme REF-003).
