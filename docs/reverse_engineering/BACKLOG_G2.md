@@ -232,14 +232,14 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Campo | Conteúdo |
 |---|---|
 | Agente sugerido | Claude Code |
-| Regiões editáveis | TORSO-CHEST, ARM-SHOULDER, ARM-UPPER, ARM-FOREARM, HAND, LEG-THIGH, LEG-KNEE, LEG-CALF |
+| Regiões editáveis | TORSO-CHEST, ARM-SHOULDER, ARM-UPPER, ARM-FOREARM, HAND, LEG-THIGH, LEG-KNEE, LEG-CALF, CLOTH-SHIRT, CLOTH-SHORTS |
 | Objetos Blender | Braço D, Braço E, Camisa • caixa torácica, Meião D, Meião E, Perna D, Perna E, Punho fechado D, Punho fechado E, Shorts • pelve e coxas |
 | Regiões protegidas | todas as demais do atlas |
 | Requisitos | RA-008, RA-009, RA-010, RA-011, RA-012 |
 | Referências | REF-002, REF-003 |
-| Entradas | blender/blockout/mascote_sculpt_v06.blend, engineering/specifications/anatomy_regions.json, engineering/specifications/face_details.json, docs/decisions/USER_DECISIONS.md, docs/decisions/briefing_body_details.md |
+| Entradas | blender/blockout/mascote_sculpt_v07_2.blend, engineering/specifications/anatomy_regions.json, engineering/specifications/face_details.json, docs/decisions/USER_DECISIONS.md, docs/decisions/briefing_body_details.md |
 | Dependências | G2-13 |
-| Objetivo geométrico | Braços, mãos, tronco e pernas com anatomia volumétrica e detalhe máximo imprimível; script lê body_details.json com R/P, enabled e intensity. |
+| Objetivo geométrico | Braços, mãos, tronco e pernas com anatomia volumétrica e detalhe máximo imprimível; script lê body_details.json com R/P, enabled e intensity. Camisa e short: o volume muda só onde o músculo precisa aparecer. |
 | Testes | contorno frente/costas/perfis sobre REF-002/003; regressão dos objetos protegidos; dimensões e forma além de envelopes; topologia e marcos; regiões de interface G2→G3 |
 | Evidências | renders da malha real mesmas câmeras; resultado de comparação de silhueta; lista de objetos e alterações; hashes protegidos |
 | Concluída quando | substituir G2-04/05/06; volumes primários e secundários legíveis |
@@ -275,7 +275,7 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Referências | REF-003 |
 | Entradas | blender/blockout/mascote_sculpt_v06.blend, engineering/specifications/anatomy_regions.json, engineering/specifications/face_details.json, docs/decisions/USER_DECISIONS.md, docs/decisions/briefing_body_details.md |
 | Dependências | G2-15 |
-| Objetivo geométrico | Raiz no short, descida central na vista traseira e gancho para trás e cima no perfil; sem alterar cabeça V6. |
+| Objetivo geométrico | Raiz no short, descida central na vista traseira e gancho para trás e cima no perfil; sem alterar cabeça V6. Registrado na aprovação da V7.2: de perfil, o gancho da cauda perdeu um pouco da leitura em lua da REF-003. |
 | Testes | contorno frente/costas/perfis sobre REF-002/003; regressão dos objetos protegidos; dimensões e forma além de envelopes; topologia e marcos; regiões de interface G2→G3 |
 | Evidências | renders da malha real mesmas câmeras; resultado de comparação de silhueta; lista de objetos e alterações; hashes protegidos |
 | Concluída quando | cauda aprovada em frente/trás/perfis, folgas revalidadas; substitui G2-09 |

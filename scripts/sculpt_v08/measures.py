@@ -37,13 +37,14 @@ def relief(surface, stroke, ridge, gain):
         along = Vector(pts[min(i+2, len(pts)-1)])-Vector(pts[max(i-2, 0)])
         side = n.cross(along).normalized()
         profile = []
-        for s in hands_check.steps(-1.8*w, 1.8*w, .06):
+        for s in hands_check.steps(-1.7*w, 1.7*w, .06):
             start = p+side*s+n*3
             hit = surface.ray(start, -n)
             if hit and (hit[0]-start).length < 7:
                 profile.append((s, 3-(hit[0]-start).length))
-        flanks = [q for q in profile if abs(q[0]) >= 1.0*w]
-        if len(flanks) < 8:
+        # base: parábola pelos dois lados, fora da curva (acompanha o músculo redondo por baixo)
+        flanks = [q for q in profile if abs(q[0]) >= 1.2*w]
+        if min(sum(q[0]*k > 0 for q in flanks) for k in (-1, 1)) < 4:
             continue
         base = fit(flanks)
         res = [(s, (h-base(s))*(1 if ridge else -1)) for s, h in profile]
@@ -82,14 +83,19 @@ def reliefs(cat, piece, verts, faces, center, names):
 
 
 # ------------------------------------------------------------------ listras
-def stripes(verts, faces, center, z0, z1, skip):
-    """Ondulação periódica ao longo do membro (período de 0,8 a 2 mm), em mm: percentil 90 das janelas.
+RIPPLE_MM = .01          # amplitude periódica que já marca a luz
+RIPPLE_SHARE = .04       # parcela das janelas que pode passar disso (a V7.2 listrada tem 8 %)
 
-    Em 72 direções em torno do eixo, o raio é lido a cada 0,2 mm, tira-se a parábola local (±1,5 mm) e
-    mede-se a amplitude periódica do que sobra. `skip(ponto)` exclui os relevos intencionais.
+
+def stripes(verts, faces, center, z0, z1, skip=lambda p: False):
+    """Parcela das janelas com ondulação periódica ao longo do membro (período de 0,8 a 1,5 mm).
+
+    Em 72 direções em torno do eixo, o raio é lido a cada 0,2 mm e tira-se a parábola local (±1,4 mm).
+    Cada janela de 6 mm só conta como listra se um seno explica a maior parte do que sobra (um vinco
+    isolado entre dois músculos não passa nesse filtro). `skip(ponto)` exclui os relevos intencionais.
     """
     surface = refine.Surface(verts, faces)
-    step, half = .2, 7
+    step, half, n = .2, 7, 30
     zs = hands_check.steps(z0, z1, step)
     windows = []
     for k in range(72):
@@ -107,20 +113,20 @@ def stripes(verts, faces, center, z0, z1, skip):
                 res.append(None)
                 continue
             res.append(radius[i]-fit(span)(0))
-        n = 30                                          # janelas de 6 mm
         for start in range(0, len(res)-n, n//2):
             part = res[start:start+n]
             if any(v is None for v in part):
                 continue
+            rms = math.sqrt(sum(v*v for v in part)/n)
             best = 0.0
-            for period in (.8, 1.0, 1.2, 1.5, 2.0):
+            for period in (.8, 1.0, 1.2, 1.5):
                 w = 2*math.pi*step/period
                 c = sum(v*math.cos(w*i) for i, v in enumerate(part))
                 s = sum(v*math.sin(w*i) for i, v in enumerate(part))
                 best = max(best, 2*math.hypot(c, s)/n)
-            windows.append(best)
-    windows.sort()
-    return (windows[int(.9*(len(windows)-1))], len(windows)) if windows else (None, 0)
+            windows.append(best if rms and best > .7*math.sqrt(2)*rms else 0.0)
+    share = sum(v > RIPPLE_MM for v in windows)/len(windows) if windows else 1.0
+    return share, len(windows)
 
 
 def zones(cat, piece, verts, faces, center, margin=.6):

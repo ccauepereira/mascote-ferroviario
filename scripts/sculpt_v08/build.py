@@ -29,7 +29,10 @@ SHIRT = 'Camisa • caixa torácica'
 OUT = safe_output(os.environ.get('V08_OUT'))
 SCALE = float(os.environ.get('V08_H', 1))
 WORKERS = int(os.environ.get('V08_WORKERS', 6))
-if Path(bpy.data.filepath).name != 'mascote_sculpt_v07_2.blend':
+# V08_ONLY=hand,arm,leg,shirt reconstrói só essas peças num rascunho já montado (para iterar)
+ONLY = set(filter(None, os.environ.get('V08_ONLY', '').split(',')))
+want = lambda piece: not ONLY or piece in ONLY
+if not ONLY and Path(bpy.data.filepath).name != 'mascote_sculpt_v07_2.blend':
     raise SystemExit('Abra blender/blockout/mascote_sculpt_v07_2.blend antes de rodar.')
 CAT = details.Catalog()
 START = time.time()
@@ -99,18 +102,24 @@ cut = params['wrist']['cut_z']
 center = pieces.axis(pieces.ARM)
 
 # mãos: malha de 0,16 mm, sem alisamento, e nenhuma aresta acima de 0,2 mm
-verts, faces = polygonize(hand.Hand(params, arm_field, body.ell), (26, -12, 73), (58, 19, 106), .16*SCALE, relax=0, workers=WORKERS)
-verts, faces, _ = refine.apply(verts, faces, list(CAT.operations('hand', True)), None, [], everywhere=.19*SCALE)
-create('Mão D', 'Braço D', verts, faces)
-create('Mão E', 'Braço D', *left(verts, faces))
+if want('hand'):
+    verts, faces = polygonize(hand.Hand(params, arm_field, body.ell), (26, -12, 73), (58, 19, 106), .16*SCALE, relax=0, workers=WORKERS)
+    verts, faces, _ = refine.apply(verts, faces, list(CAT.operations('hand', True)), None, [], everywhere=.19*SCALE)
+    if 'Mão D' in bpy.data.objects:
+        replace('Mão D', verts, faces)
+        replace('Mão E', *left(verts, faces))
+    else:
+        create('Mão D', 'Braço D', verts, faces)
+        create('Mão E', 'Braço D', *left(verts, faces))
 
 # braços: cortados no pulso; a mão entra 3 mm por dentro
-verts, faces = polygonize(Above(arm_field, cut-.4), (25, -28, cut-2), (57, 17, 142), .35*SCALE, relax=2, workers=WORKERS)
-verts, faces, _ = refine.apply(verts, faces, list(CAT.operations('arm', True)), center, ['right_arm'])
-replace('Braço D', verts, faces)
-replace('Braço E', *left(verts, faces))
+if want('arm'):
+    verts, faces = polygonize(Above(arm_field, cut-.4), (25, -28, cut-2), (57, 17, 142), .35*SCALE, relax=2, workers=WORKERS)
+    verts, faces, _ = refine.apply(verts, faces, list(CAT.operations('arm', True)), center, ['right_arm'])
+    replace('Braço D', verts, faces)
+    replace('Braço E', *left(verts, faces))
 
-if CAT.reached('C'):
+if CAT.reached('C') and want('leg'):
     verts, faces = polygonize(pieces.leg(CAT), (3, -21, 22), (35, 14, 84), .35*SCALE, relax=2, workers=WORKERS)
     verts, faces, _ = refine.apply(verts, faces, list(CAT.operations('leg', True)), pieces.axis([(r[0], r[1], r[2], r[3], r[4]) for r in body.LEG]),
                                    ['right_sock_top', 'right_shorts_hem'])
@@ -118,7 +127,7 @@ if CAT.reached('C'):
     replace('Perna E', *left(verts, faces))
 
 ops = list(CAT.operations('shirt', True))
-if ops:
+if ops and want('shirt'):
     if CAT.reached('D'):
         verts, faces = polygonize(pieces.shirt(CAT), (-51, -35, 96), (51, 25, 164), .55*SCALE, relax=3, workers=WORKERS)
     else:

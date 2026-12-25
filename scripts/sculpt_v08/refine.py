@@ -200,7 +200,7 @@ def displace(verts, tris, strokes, gain):
         near = index.at(v)
         if not near:
             continue
-        up, down = 0.0, 0.0
+        up, down, vein = 0.0, 0.0, 0.0
         for key, (d, i, t) in near.items():
             s = strokes[key]
             sn = s['normals'][i]
@@ -211,7 +211,9 @@ def displace(verts, tris, strokes, gain):
             e = e*e*(3-2*e)
             h = s['depth']*e*math.exp(-(d/(s['sigma']*(.55+.45*e)))**2)    # afina nas pontas
             up, down = max(up, h), min(down, h)
-        h = (up+down)*gain(v)
+            if s['key'] in ('B1', 'B29'):
+                vein = max(vein, h)
+        h = (up+down*max(0.0, 1.0-vein/.35))*gain(v)      # a veia passa por cima do sulco, sem se partir
         if h:
             for k in range(3):
                 v[k] += n[k]*h

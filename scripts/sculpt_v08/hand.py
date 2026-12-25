@@ -93,6 +93,7 @@ class Hand:
         self.thumb, self.thumb_k = sdf.tube(p['thumb'], 14), p['thumb_blend']
         self.arm = arm
         self.webs = webs(p)                                  # fundo dos vãos entre os dedos
+        self.core = sdf.tube([tuple(q) for q in p['core']], 1)   # miolo do punho: não se vê através dele
         self.cut, self.stub, self.inset = (p['wrist'][k] for k in ('cut_z', 'stub_mm', 'inset_mm'))
 
     def __call__(self, x, y, z, ops=None):
@@ -105,6 +106,7 @@ class Hand:
             b = sdf.soft(b, g(x, y, z), self.bone_k)
         d = sdf.soft(d, b, .5)                              # perto dos nós o vão continua aberto
         d = sdf.soft(d, self.palm(x, y, z), .6)
+        d = min(d, self.core(x, y, z))
         d = sdf.soft(d, thumb(x, y, z), self.thumb_k)
         cut = self.cut
         d = sdf.cap(d, z-(cut-.8), 1.2)

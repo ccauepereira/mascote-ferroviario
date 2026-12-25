@@ -39,10 +39,11 @@
     "metacarpal": {"x": 46.6, "y_scale": 0.45, "y_shift": 0.6, "z": 95.6, "radius": 2.1, "blend": 1.3},
     "dorsum": {"center": [45.6, 3.0, 90.8], "radii": [4.0, 8.4, 7.4]},
     "palm": {"center": [42.6, 2.8, 89.6], "radii": [4.4, 7.6, 5.6]},
-    "thumb": [[44.2, 8.0, 94.4, 3.0], [39.6, 12.2, 92.4, 2.85], [35.2, 10.8, 88.6, 2.45], [34.8, 5.2, 86.6, 2.0]],
+    "thumb": [[44.6, 8, 94.6, 3.5], [40.8, 11.8, 92.6, 3.3], [37.4, 10.6, 88.8, 2.8], [37.0, 5.4, 86.8, 2.25]],
     "thumb_blend": 0.3,
-    "wrist": {"cut_z": 99.0, "stub_mm": 3.0, "inset_mm": 0.35},
-    "groove": 1.3
+    "wrist": {"cut_z": 99.0, "stub_mm": 3.0, "inset_mm": 0.2},
+    "groove": 1.3,
+    "core": [[43.6, -3.8, 86.4, 2.6], [43.4, 1.0, 86.0, 3.2], [43.2, 6.4, 86.6, 3.2], [42.8, 9.4, 88.0, 2.6]]
    },
    "operations": [
     {
@@ -121,7 +122,7 @@
      "op": "groove",
      "piece": "hand",
      "frame": "xyz",
-     "path": [[33.2, 11.6, 89.8], [34.0, 13.2, 88.0], [36.4, 12.6, 86.4], [37.4, 10.6, 86.2]],
+     "path": [[35.2, 11.8, 90.4], [36.4, 13.8, 88.8], [38.8, 12.8, 87.0], [39.8, 11.0, 86.6]],
      "depth": 0.6,
      "width": 0.9,
      "fade": 1.6
@@ -130,7 +131,7 @@
      "op": "groove",
      "piece": "hand",
      "frame": "xyz",
-     "path": [[36.4, 11.6, 86.2], [36.7, 10.0, 85.1], [36.7, 7.6, 84.5], [36.6, 5.2, 84.0], [36.9, 3.6, 84.3]],
+     "path": [[37.0, 11.8, 86.6], [36.8, 10.0, 85.3], [36.8, 7.6, 84.7], [36.7, 5.2, 84.2], [37.0, 3.6, 84.4]],
      "depth": 0.85,
      "width": 1.0,
      "fade": 1.0
@@ -197,8 +198,8 @@
      "frame": "xyz",
      "path": [[49.0, 5.1, 97.2], [50.0, 7.9, 92.0], [50.8, 9.5, 87.39999999999999]],
      "depth": 0.5,
-     "width": 1.0,
-     "fade": 1.6
+     "width": 1.5,
+     "fade": 3.0
     },
     {
      "op": "ridge",
@@ -206,8 +207,8 @@
      "frame": "xyz",
      "path": [[49.0, 2.9400000000000004, 97.2], [50.0, 4.54, 92.0], [50.8, 4.9399999999999995, 86.0]],
      "depth": 0.5,
-     "width": 1.0,
-     "fade": 1.6
+     "width": 1.5,
+     "fade": 3.0
     },
     {
      "op": "ridge",
@@ -215,8 +216,8 @@
      "frame": "xyz",
      "path": [[49.0, 0.78, 97.2], [50.0, 1.18, 92.0], [50.8, 0.38, 85.8]],
      "depth": 0.5,
-     "width": 1.0,
-     "fade": 1.6
+     "width": 1.5,
+     "fade": 3.0
     },
     {
      "op": "ridge",
@@ -224,8 +225,8 @@
      "frame": "xyz",
      "path": [[49.0, -1.3800000000000003, 97.2], [50.0, -2.18, 92.0], [50.8, -4.18, 86.8]],
      "depth": 0.5,
-     "width": 1.0,
-     "fade": 1.6
+     "width": 1.5,
+     "fade": 3.0
     }
    ]
   },
@@ -285,72 +286,54 @@
    "by_design_asymmetry": false,
    "parameters": {},
    "operations": [
-    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [36.0, -4.4, 125.4], "radii": [7.6, 8.2, 8.6], "rotation": [0, -6, 0], "k": 0.5},
-    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [35.3, -3.6, 123.8], "radii": [5.2, 5.4, 5.0], "rotation": [0, 0, 0], "k": 0.8},
-    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [41.6, -16.0, 122.4], "radii": [4.4, 6.2, 7.6], "rotation": [8, 6, 0], "k": 0.6},
-    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [35.6, -14.4, 123.6], "radii": [6.2, 8.4, 7.8], "rotation": [6, -4, 0], "k": 0.6},
-    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [46.0, -10.0, 124.2], "radii": [3.5, 5.4, 7.2], "rotation": [0, -8, 0], "k": 0.6},
-    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [43.4, -4.6, 128.0], "radii": [3.4, 3.6, 6.0], "rotation": [0, 0, 0], "k": 0.7},
-    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [43.8, -15.4, 127.6], "radii": [3.4, 3.6, 6.0], "rotation": [0, 0, 0], "k": 0.7},
-    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [40.8, -17.0, 113.6], "radii": [2.8, 3.0, 3.8], "rotation": [0, 0, 0], "k": 1.4},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [36.0, -4.4, 125.4], "radii": [7.6, 8.2, 8.6], "rotation": [0, -6, 0], "k": 0.8},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [35.3, -3.6, 123.8], "radii": [5.2, 5.4, 5.0], "rotation": [0, 0, 0], "k": 1.0},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [41.6, -16.0, 122.4], "radii": [4.4, 6.2, 7.6], "rotation": [8, 6, 0], "k": 1.2},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [35.6, -14.4, 123.6], "radii": [6.2, 8.4, 7.8], "rotation": [6, -4, 0], "k": 1.2},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [46.0, -10.0, 124.2], "radii": [3.5, 5.4, 7.2], "rotation": [0, -8, 0], "k": 1.1},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [43.4, -4.6, 128.0], "radii": [3.4, 3.6, 6.0], "rotation": [0, 0, 0], "k": 1.1},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [43.8, -15.4, 127.6], "radii": [3.4, 3.6, 6.0], "rotation": [0, 0, 0], "k": 1.4},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [40.8, -16.2, 113.6], "radii": [2.8, 2.4, 3.8], "rotation": [0, 0, 0], "k": 3.0},
     {
      "op": "add",
      "piece": "arm",
      "shape": "chain",
      "points": [[46.6, -8, 121.4, 3.0], [47.6, -4.2, 116.6, 5.1], [47.4, -1.8, 111.4, 5.0], [46.8, 0.2, 106, 3.4], [46.6, 0.8, 101, 1.9]],
-     "k": 0.55
+     "k": 1.1
     },
     {
      "op": "add",
      "piece": "arm",
      "shape": "chain",
      "points": [[37.4, -5.6, 116, 3.4], [36.8, -4.6, 110.6, 4.5], [38.8, -2.6, 105, 3.5], [41.6, -0.4, 100.5, 1.9]],
-     "k": 0.7
+     "k": 1.1
     },
     {
      "op": "add",
      "piece": "arm",
      "shape": "chain",
      "points": [[47, -13.4, 116, 2.8], [49, -12, 110, 4.2], [48.6, -8.8, 104, 3.8], [48.0, -5.6, 100, 2.2]],
-     "k": 0.55
+     "k": 1.1
     },
     {
      "op": "add",
      "piece": "arm",
      "shape": "chain",
      "points": [[37.4, -13.4, 114.6, 3.2], [37.4, -12.4, 108.6, 4.3], [40.8, -8.8, 102.6, 3.0], [42.4, -6.4, 100, 1.9]],
-     "k": 0.7
+     "k": 1.1
     },
-    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[127, 68], [121, 62], [117, 70], [113.5, 88]], "depth": 0.9, "width": 1.6, "fade": 2.0},
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[126, 66], [120, 64], [114.5, 82]], "depth": 0.7, "width": 2.4, "fade": 3.0},
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[123, 190], [117, 180], [111.5, 162]], "depth": 0.7, "width": 2.6, "fade": 3.0},
     {
      "op": "groove",
      "piece": "arm",
      "frame": "arm",
-     "path": [[123, 188], [118, 180], [114, 168], [111, 160]],
-     "depth": 1.0,
-     "width": 1.8,
-     "fade": 2.0
+     "path": [[124.5, 238], [119.5, 250], [117.8, 265], [119.5, 282], [124.5, 298]],
+     "depth": 0.7,
+     "width": 2.4,
+     "fade": 3.0
     },
-    {
-     "op": "groove",
-     "piece": "arm",
-     "frame": "arm",
-     "path": [[126, 318], [121, 312], [117, 320], [114.5, 338]],
-     "depth": 0.8,
-     "width": 1.5,
-     "fade": 2.0
-    },
-    {
-     "op": "groove",
-     "piece": "arm",
-     "frame": "arm",
-     "path": [[124, 236], [120.5, 246], [118, 262], [118.4, 278], [121, 292], [125, 302]],
-     "depth": 1.2,
-     "width": 2.0,
-     "fade": 2.0
-    },
-    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[126, 266], [122, 263], [119.5, 264]], "depth": 0.6, "width": 1.2, "fade": 2.0},
-    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[115.6, 70], [114.2, 105], [115.2, 145]], "depth": 0.7, "width": 1.2, "fade": 2.0}
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[115.4, 75], [114.2, 108], [115.0, 142]], "depth": 0.6, "width": 1.6, "fade": 3.0}
    ]
   },
   {
@@ -371,26 +354,9 @@
    "by_design_asymmetry": false,
    "parameters": {},
    "operations": [
-    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[116, 78], [111, 92], [106, 100], [101, 92]], "depth": 0.9, "width": 1.5, "fade": 2.0},
-    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[118, 18], [112, 6], [107, 358], [102, 10]], "depth": 0.9, "width": 1.5, "fade": 2.0},
-    {
-     "op": "groove",
-     "piece": "arm",
-     "frame": "arm",
-     "path": [[113, 282], [108, 272], [104, 280], [100.5, 292]],
-     "depth": 0.75,
-     "width": 1.4,
-     "fade": 2.0
-    },
-    {
-     "op": "groove",
-     "piece": "arm",
-     "frame": "arm",
-     "path": [[113, 190], [108, 182], [103, 190], [100.5, 196]],
-     "depth": 0.6,
-     "width": 1.3,
-     "fade": 2.0
-    }
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[116, 82], [109, 97], [101.5, 94]], "depth": 0.7, "width": 2.8, "fade": 3.0},
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[117, 14], [110, 2], [102, 8]], "depth": 0.7, "width": 2.8, "fade": 3.0},
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[113, 278], [106, 272], [101, 286]], "depth": 0.7, "width": 2.8, "fade": 3.0}
    ]
   },
   {
@@ -410,7 +376,7 @@
    "verification": "fundura medida na malha",
    "by_design_asymmetry": false,
    "parameters": {},
-   "operations": [{"op": "groove", "piece": "arm", "frame": "arm", "path": [[117, 142], [121, 134], [125, 130]], "depth": 0.55, "width": 1.2, "fade": 2.0}]
+   "operations": [{"op": "groove", "piece": "arm", "frame": "arm", "path": [[116.8, 138], [119.6, 132], [122.6, 127]], "depth": 0.55, "width": 2.0, "fade": 3.0}]
   },
   {
    "id": "B20",
@@ -430,17 +396,17 @@
    "by_design_asymmetry": false,
    "parameters": {},
    "operations": [
-    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[129, 48], [124, 34], [119.6, 8]], "depth": 0.85, "width": 1.4, "fade": 1.5},
-    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[129, 312], [124, 330], [119.6, 6]], "depth": 0.85, "width": 1.4, "fade": 1.5},
-    {"op": "groove", "piece": "shirt", "frame": "arm", "path": [[146, 30], [138, 36], [131, 28], [128, 18]], "depth": 0.55, "width": 1.8, "fade": 3.0},
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[129, 46], [124, 30], [119.8, 9]], "depth": 0.65, "width": 2.2, "fade": 2.0},
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[129, 314], [124, 332], [119.8, 7]], "depth": 0.65, "width": 2.2, "fade": 2.0},
+    {"op": "groove", "piece": "shirt", "frame": "arm", "path": [[149, 44], [140, 30], [132, 14], [128, 5]], "depth": 0.55, "width": 3.6, "fade": 6.0},
     {
      "op": "groove",
      "piece": "shirt",
      "frame": "arm",
-     "path": [[146, 330], [138, 322], [131, 330], [128, 340]],
+     "path": [[149, 316], [140, 330], [132, 346], [128, 355]],
      "depth": 0.55,
-     "width": 1.8,
-     "fade": 3.0
+     "width": 3.6,
+     "fade": 6.0
     }
    ]
   },
@@ -466,50 +432,41 @@
      "op": "ridge",
      "piece": "arm",
      "frame": "arm",
-     "path": [[100.2, 68], [103, 58], [105.5, 69], [108, 52], [110.6, 63], [113, 50], [116.5, 68]],
-     "depth": 0.85,
-     "width": 1.3,
-     "fade": 3.0
+     "path": [[101.5, 62], [106, 53], [110, 55], [114, 46], [117.5, 43]],
+     "depth": 0.75,
+     "width": 1.2,
+     "fade": 1.5
     },
+    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[110, 55], [112.5, 64], [115, 67]], "depth": 0.65, "width": 1.05, "fade": 1.5},
     {
      "op": "ridge",
      "piece": "arm",
      "frame": "arm",
-     "path": [[108, 52], [109.8, 34], [112.4, 30], [114.6, 16]],
+     "path": [[101.5, 128], [106, 123], [110, 127], [114, 118], [117.5, 113]],
+     "depth": 0.75,
+     "width": 1.2,
+     "fade": 1.5
+    },
+    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[110, 127], [112.8, 135], [115, 137]], "depth": 0.65, "width": 1.05, "fade": 1.5},
+    {
+     "op": "ridge",
+     "piece": "arm",
+     "frame": "arm",
+     "path": [[101.5, 345], [106, 338], [110, 341], [114.5, 333]],
      "depth": 0.7,
-     "width": 1.05,
-     "fade": 1.8
-    },
-    {
-     "op": "ridge",
-     "piece": "arm",
-     "frame": "arm",
-     "path": [[100.6, 126], [103.4, 139], [106, 119], [109.2, 129], [112, 113], [115.4, 120]],
-     "depth": 0.8,
-     "width": 1.2,
-     "fade": 3.0
-    },
-    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[106, 119], [108.6, 101], [111.6, 97]], "depth": 0.65, "width": 1.0, "fade": 1.8},
-    {
-     "op": "ridge",
-     "piece": "arm",
-     "frame": "arm",
-     "path": [[101, 340], [104, 333], [106.8, 343], [109.8, 332], [112.8, 340]],
-     "depth": 0.75,
      "width": 1.15,
-     "fade": 2.6
+     "fade": 1.5
     },
-    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[104, 333], [106.4, 348], [109.2, 353]], "depth": 0.6, "width": 1.0, "fade": 1.6},
     {
      "op": "ridge",
      "piece": "arm",
      "frame": "arm",
-     "path": [[114.8, 110], [117.4, 122], [119.6, 111], [121.8, 127], [123.4, 119], [125.2, 131]],
-     "depth": 0.75,
-     "width": 1.2,
-     "fade": 2.6
+     "path": [[116.4, 90], [119, 96], [121.5, 99], [124.5, 106]],
+     "depth": 0.8,
+     "width": 1.25,
+     "fade": 1.5
     },
-    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[119.6, 111], [121.2, 96], [123.4, 90]], "depth": 0.6, "width": 1.0, "fade": 1.6}
+    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[119, 96], [121.5, 89], [124, 87]], "depth": 0.65, "width": 1.05, "fade": 1.5}
    ]
   },
   {
@@ -530,9 +487,8 @@
    "by_design_asymmetry": false,
    "parameters": {},
    "operations": [
-    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[99.6, 112], [102.5, 109], [106, 104]], "depth": 0.55, "width": 0.95, "fade": 1.6},
-    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[99.6, 136], [102.5, 133], [106, 128]], "depth": 0.55, "width": 0.95, "fade": 1.6},
-    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[99.6, 160], [102.5, 157], [106, 152]], "depth": 0.55, "width": 0.95, "fade": 1.6}
+    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[99.2, 110], [101.2, 109], [103.4, 107]], "depth": 0.55, "width": 0.95, "fade": 1.4},
+    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[99.2, 150], [101.2, 149], [103.4, 147]], "depth": 0.55, "width": 0.95, "fade": 1.4}
    ]
   },
   {
@@ -552,10 +508,7 @@
    "verification": "fundura medida na malha",
    "by_design_asymmetry": false,
    "parameters": {},
-   "operations": [
-    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[114.8, 246], [115.8, 268], [114.6, 292]], "depth": 0.55, "width": 0.9, "fade": 1.5},
-    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[111.8, 252], [111.0, 270], [111.8, 288]], "depth": 0.55, "width": 0.9, "fade": 1.5}
-   ]
+   "operations": [{"op": "groove", "piece": "arm", "frame": "arm", "path": [[114.6, 250], [115.4, 269], [114.4, 288]], "depth": 0.55, "width": 1.1, "fade": 2.0}]
   },
   {
    "id": "B4",
@@ -574,13 +527,13 @@
    "verification": "espessura na base e na borda, saliência e distância ao corpo",
    "by_design_asymmetry": false,
    "parameters": {
-    "angle_deg": 305,
-    "base_z": [101.8, 111.8],
-    "tip": {"z": 115.2, "out": 6.0},
-    "sink": 1.8,
-    "thickness": {"base": 1.9, "edge": 1.45},
-    "round": 0.8,
-    "blend": 1.0
+    "angle_deg": 300,
+    "base_z": [101.5, 113.0],
+    "tip": {"z": 117.5, "out": 7.2},
+    "sink": 2.0,
+    "thickness": {"base": 2.3, "edge": 1.55},
+    "round": 1.0,
+    "blend": 1.2
    },
    "operations": []
   },
@@ -603,11 +556,9 @@
    "parameters": {},
    "operations": [
     {"op": "add", "piece": "leg", "shape": "ellipsoid", "center": [25.2, 1.8, 69.4], "radii": [3.9, 7.6, 8.4], "rotation": [0, 8, 0], "k": 1.2},
-    {"op": "add", "piece": "leg", "shape": "chain", "points": [[14.4, 4.0, 69.6, 4.6], [15.4, 6.0, 64.6, 4.1], [17.4, 6.4, 60.8, 2.3]], "k": 0.6},
-    {"op": "add", "piece": "leg", "shape": "chain", "points": [[20.8, 5.4, 73.0, 4.8], [21.2, 6.4, 66.6, 3.9], [21.4, 5.8, 62.8, 2.6]], "k": 0.6},
-    {"op": "add", "piece": "leg", "shape": "chain", "points": [[26.0, 2.4, 72.0, 4.3], [26.0, 3.8, 65.4, 3.7], [24.8, 5.0, 61.4, 2.0]], "k": 0.6},
-    {"op": "add", "piece": "leg", "shape": "ellipsoid", "center": [21.4, 5.6, 59.4], "radii": [3.7, 3.0, 3.9], "rotation": [-10, 0, 0], "k": 0.5},
-    {"op": "add", "piece": "leg", "shape": "chain", "points": [[21.4, 5.6, 56.6, 1.9], [21.4, 3.4, 52.6, 2.3], [21.8, 2, 44, 2.2]], "k": 0.8},
+    {"op": "add", "piece": "leg", "shape": "chain", "points": [[14.4, 4.0, 69.6, 4.6], [15.4, 6.0, 64.6, 4.1], [17.4, 6.4, 60.8, 2.3]], "k": 1.0},
+    {"op": "add", "piece": "leg", "shape": "ellipsoid", "center": [21.4, 5.1, 59.4], "radii": [3.7, 3.0, 3.9], "rotation": [-10, 0, 0], "k": 0.5},
+    {"op": "add", "piece": "leg", "shape": "chain", "points": [[21.4, 5.6, 56.6, 1.9], [21.4, 3.4, 52.6, 2.3], [21.8, 2, 44, 2.2]], "k": 1.0},
     {"op": "cut", "piece": "leg", "shape": "chain", "points": [[14.9, 9.4, 58.8, 0.7], [15.6, 8.4, 55.6, 1.0], [17.4, 8, 53, 0.8]], "k": 2.0},
     {"op": "cut", "piece": "leg", "shape": "chain", "points": [[27.6, 8.4, 60.5, 0.6], [27.4, 7.8, 57, 0.8], [25.8, 7.7, 53.4, 0.7]], "k": 2.0},
     {"op": "add", "piece": "leg", "shape": "chain", "points": [[13.6, -8.6, 73, 3.8], [13, -9, 65, 3.4], [13.4, -8.6, 60, 2.6]], "k": 1.4},
@@ -638,18 +589,7 @@
    "verification": "fundura medida na malha",
    "by_design_asymmetry": false,
    "parameters": {},
-   "operations": [
-    {
-     "op": "groove",
-     "piece": "leg",
-     "frame": "leg",
-     "path": [[62.6, 122], [59.4, 108], [57.2, 96], [56.6, 90], [57.2, 84], [59.4, 72], [62.6, 58]],
-     "depth": 0.7,
-     "width": 1.1,
-     "fade": 1.5
-    },
-    {"op": "groove", "piece": "leg", "frame": "leg", "path": [[63.0, 108], [64.0, 92], [63.0, 76]], "depth": 0.55, "width": 1.0, "fade": 1.2}
-   ]
+   "operations": [{"op": "groove", "piece": "leg", "frame": "leg", "path": [[63.6, 108], [61, 102], [59, 94], [58.4, 86]], "depth": 0.6, "width": 1.8, "fade": 2.5}]
   },
   {
    "id": "B26",
@@ -658,19 +598,19 @@
    "layer": "B",
    "tier": "secondary",
    "phase": "C",
-   "description": "Sulcos entre o reto e os vastos.",
+   "description": "Sulcos entre o reto e os vastos. Feita pelos volumes das cabeças: um sulco cairia na faixa de 3 mm junto da bainha do short, reservada à interface.",
    "source": "proposta aprovada",
    "parameter": "curvas na coxa",
    "enabled": true,
    "intensity": 1.0,
-   "target_depth_mm": 0.8,
-   "target_width_mm": 1.3,
-   "verification": "fundura medida na malha",
+   "target_depth_mm": null,
+   "target_width_mm": null,
+   "verification": "Volumes visíveis abaixo da bainha; sem curva de sulco para medir.",
    "by_design_asymmetry": false,
    "parameters": {},
    "operations": [
-    {"op": "groove", "piece": "leg", "frame": "leg", "path": [[66, 104], [62.5, 112], [59.6, 128]], "depth": 0.85, "width": 1.3, "fade": 1.5},
-    {"op": "groove", "piece": "leg", "frame": "leg", "path": [[66, 70], [63, 66], [60, 54]], "depth": 0.85, "width": 1.3, "fade": 1.5}
+    {"op": "add", "piece": "leg", "shape": "chain", "points": [[20.8, 5.4, 73.0, 4.8], [21.2, 6.4, 66.6, 3.9], [21.4, 5.8, 62.8, 2.6]], "k": 0.7},
+    {"op": "add", "piece": "leg", "shape": "chain", "points": [[26.0, 2.4, 72.0, 4.3], [26.0, 3.8, 65.4, 3.7], [24.8, 5.0, 61.4, 2.0]], "k": 0.7}
    ]
   },
   {
@@ -691,11 +631,9 @@
    "by_design_asymmetry": false,
    "parameters": {},
    "operations": [
-    {"op": "add", "piece": "leg", "shape": "ellipsoid", "center": [17.6, -10.4, 57.2], "radii": [4.1, 5.7, 6.0], "rotation": [0, 0, 0], "k": 0.5},
-    {"op": "add", "piece": "leg", "shape": "ellipsoid", "center": [24.8, -10.4, 57.6], "radii": [3.9, 5.5, 5.6], "rotation": [0, 0, 0], "k": 0.5},
-    {"op": "groove", "piece": "leg", "frame": "leg", "path": [[54, 270], [57.5, 269], [61, 270]], "depth": 0.9, "width": 1.4, "fade": 1.5},
-    {"op": "groove", "piece": "leg", "frame": "leg", "path": [[65, 292], [62, 281], [60.2, 270]], "depth": 0.6, "width": 1.2, "fade": 1.2},
-    {"op": "groove", "piece": "leg", "frame": "leg", "path": [[65, 248], [62, 259], [60.2, 270]], "depth": 0.6, "width": 1.2, "fade": 1.2}
+    {"op": "add", "piece": "leg", "shape": "ellipsoid", "center": [17.6, -10.4, 57.2], "radii": [4.1, 5.7, 6.0], "rotation": [0, 0, 0], "k": 0.8},
+    {"op": "add", "piece": "leg", "shape": "ellipsoid", "center": [24.8, -10.4, 57.6], "radii": [3.9, 5.5, 5.6], "rotation": [0, 0, 0], "k": 0.8},
+    {"op": "groove", "piece": "leg", "frame": "leg", "path": [[54.2, 270], [57.5, 270], [60, 270]], "depth": 0.55, "width": 1.6, "fade": 1.5}
    ]
   },
   {
@@ -715,7 +653,7 @@
    "verification": "fundura medida na malha",
    "by_design_asymmetry": false,
    "parameters": {},
-   "operations": [{"op": "groove", "piece": "leg", "frame": "leg", "path": [[66, 8], [61, 2], [57, 354]], "depth": 0.6, "width": 1.6, "fade": 1.5}]
+   "operations": [{"op": "groove", "piece": "leg", "frame": "leg", "path": [[63.6, 8], [60, 2], [56, 354]], "depth": 0.55, "width": 1.8, "fade": 2.0}]
   },
   {
    "id": "B29",
@@ -739,19 +677,10 @@
      "op": "ridge",
      "piece": "leg",
      "frame": "leg",
-     "path": [[56.6, 243], [58.4, 235], [60.2, 247], [62.6, 238]],
+     "path": [[54.6, 284], [57.4, 294], [60, 289], [62.6, 297]],
      "depth": 0.65,
-     "width": 1.05,
-     "fade": 1.6
-    },
-    {
-     "op": "ridge",
-     "piece": "leg",
-     "frame": "leg",
-     "path": [[56.8, 304], [58.8, 294], [60.6, 301], [62.4, 295]],
-     "depth": 0.6,
-     "width": 1.0,
-     "fade": 1.6
+     "width": 1.1,
+     "fade": 1.2
     }
    ]
   },
