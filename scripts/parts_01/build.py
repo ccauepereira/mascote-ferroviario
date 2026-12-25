@@ -74,11 +74,8 @@ def finish(name, bm, color):
 def make_sock():
     verts, faces = load('sock')
     top, n = Vector(F.TOP['position_mm']), Vector(F.TOP['normal_vector']).normalized()
-    for v in verts:                          # a face de cima fica exatamente no plano do contrato
-        d = (Vector(v)-top).dot(n)
-        if abs(d) < .06:
-            v[:] = Vector(v)-d*n
     bm = to_bm(verts, faces)
+    slice_at(bm, top, n, -1)                 # topo reto, onde a perna assenta
     slice_at(bm, (0, 0, F.ANKLE['position_mm'][2]), (0, 0, 1), 1)
     planes = [s+e for s in F.STRIPES for e in (-F.GROOVE/2, 0, F.GROOVE/2)]
     for v in bm.verts:                       # vértice quase no plano passa para o plano, senão o corte o ignora

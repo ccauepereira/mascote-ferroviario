@@ -279,5 +279,5 @@ def sock():
         d = below_top(x, y, z)
         return CUFF_UP*step(1.0, 1.9, d)*step(CUFF+.4, CUFF-.4, d)
     s.bump(relief)
-    s.keep(lambda x, y, z: -below_top(x, y, z), .5)
+    s.keep(lambda x, y, z: -below_top(x, y, z)-1.2, .2)   # sobra 1,2 mm; build.py corta reto no plano do contrato
     return s

@@ -6,7 +6,7 @@
  "unit": "mm",
  "coordinate_system": "global do projeto (docs/geometry_spec.md): X+ direita anatômica, Y+ frente, Z+ para cima; exportação sem transformação",
  "body_reference": {
-  "geometry_file": "blender/blockout/mascote_sculpt_v07_2.blend",
+  "geometry_file": "blender/blockout/mascote_sculpt_v08.blend",
   "contract": "engineering/interfaces/body_interfaces.json",
   "contract_status": "frozen",
   "interfaces": [
@@ -54,13 +54,13 @@
   "faixa_comeca_y_mm": -17.77,
   "centro_de_massa_conjunto_mm": [
    -0.79,
-   -6.46,
-   79.66
+   -6.45,
+   79.54
   ],
   "centro_de_massa_mascote_mm": [
    -1.13,
-   -5.51,
-   111.05
+   -5.49,
+   110.97
   ],
   "cauda_passa_do_contorno_mm": -8.9,
   "alternativas": {
@@ -194,14 +194,14 @@
    "3mf": "meiao_D.3mf",
    "solidos": {
     "meiao_D_branco": {
-     "triangulos": 89484,
+     "triangulos": 73440,
      "cascas": 3,
-     "volume_mm3": 6267.7,
-     "massa_pla_g": 7.77,
+     "volume_mm3": 6270.9,
+     "massa_pla_g": 7.78,
      "caixa_mm": [
       23.99,
       26.45,
-      28.33
+      28.36
      ]
     },
     "meiao_D_preto": {
@@ -233,14 +233,14 @@
    "3mf": "meiao_E.3mf",
    "solidos": {
     "meiao_E_branco": {
-     "triangulos": 89484,
+     "triangulos": 73440,
      "cascas": 3,
-     "volume_mm3": 6267.7,
-     "massa_pla_g": 7.77,
+     "volume_mm3": 6270.9,
+     "massa_pla_g": 7.78,
      "caixa_mm": [
       23.99,
       26.45,
-      28.33
+      28.36
      ]
     },
     "meiao_E_preto": {
@@ -772,11 +772,60 @@
     "limite": "199,5 a 200,5 mm",
     "ok": true
    }
+  ],
+  "encaixe": [
+   {
+    "item": "D: perna para fora do topo do meião",
+    "valor": 0.053,
+    "limite": "≤ 0,1 mm",
+    "ok": true
+   },
+   {
+    "item": "D: perna cortada fechada",
+    "valor": 0,
+    "limite": "0 arestas sem par",
+    "ok": true
+   },
+   {
+    "item": "D: penetração perna–meião",
+    "valor": 0.0,
+    "limite": "< 0,02 mm",
+    "ok": true
+   },
+   {
+    "item": "E: perna para fora do topo do meião",
+    "valor": 0.053,
+    "limite": "≤ 0,1 mm",
+    "ok": true
+   },
+   {
+    "item": "E: perna cortada fechada",
+    "valor": 0,
+    "limite": "0 arestas sem par",
+    "ok": true
+   },
+   {
+    "item": "E: penetração perna–meião",
+    "valor": 0.0007,
+    "limite": "< 0,02 mm",
+    "ok": true
+   },
+   {
+    "item": "folga entre a cauda e as peças",
+    "valor": 7.46,
+    "limite": "≥ 2 mm",
+    "ok": true
+   },
+   {
+    "item": "outras partes do corpo na altura das peças",
+    "valor": [],
+    "limite": "nenhuma",
+    "ok": true
+   }
   ]
  },
  "pendencias": [
   "letras FAC do escudo aguardam aprovação do clube",
-  "UD-017 (faixa na frente) foi substituída pelo usuário em 25/12/2026: mascote de costas para o FAC; registrar em USER_DECISIONS na integração (G2-10)",
   "conectores, folgas e pinos: G3",
   "fatiamento e impressão não ensaiados"
  ]

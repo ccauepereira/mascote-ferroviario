@@ -1,7 +1,8 @@
-"""Mede e confere as peças da PARTS-01. Só leitura dos .blend; a V7.2 é aberta apenas para medir.
+"""Mede e confere as peças da PARTS-01. Só leitura dos .blend; o corpo (V8) é aberto apenas para medir.
 
 blender -b --factory-startup --python-exit-code 1 -P scripts/parts_01/validate.py -- pecas <resultado.json>
 blender -b --factory-startup --python-exit-code 1 -P scripts/parts_01/validate.py -- base <resultado.json>
+blender -b --factory-startup --python-exit-code 1 -P scripts/parts_01/validate.py -- encaixe <resultado.json>
 """
 import json
 import math
@@ -227,7 +228,7 @@ def clip_top(mesh, item):
 
 
 def base():
-    P, M, body = load(C.BLEND), load(C.PRIVATE/'base.blend'), load(C.V72)
+    P, M, body = load(C.BLEND), load(C.PRIVATE/'base.blend'), load(C.BODY)
     I, svg, feet = C.interfaces(), B.paths(), B.soles()
     solids(M)
     xs = [p[0] for v, _ in M.values() for p in v]
@@ -321,9 +322,34 @@ def base():
             'cauda_passa_do_contorno_mm': round(over, 1), 'pinos_sugeridos': pins, 'alternativas': options}
 
 
+def fit():
+    """Encaixe das peças no corpo aprovado: perna no topo do meião e folgas com o resto."""
+    P, body, I = load(C.BLEND), load(C.BODY), C.interfaces()
+    for t, (side, _) in C.SIDES.items():
+        item, sock = I[f'{side}_sock_top'], P[f'meiao_{t}_branco']
+        o, n = Vector(item['position_mm']), Vector(item['normal_vector']).normalized()
+        u = n.orthogonal().normalized()
+        w = n.cross(u)
+        flat = lambda mesh, d: [((Vector(p)-o).dot(u), (Vector(p)-o).dot(w)) for p in C.S.section(*mesh, tuple(o+d*n), tuple(n))]
+        rim = flat(sock, -.02)
+        out = max(B.edge_dist(p, rim)*(-1 if B.inside(p, rim) else 1) for p in flat(body[f'Perna {t}'], .02))
+        check(f'{t}: perna para fora do topo do meião', round(max(out, 0), 3), out <= .1, '≤ 0,1 mm')
+        leg = clip_top(body[f'Perna {t}'], item)
+        check(f'{t}: perna cortada fechada', C.closed(leg[1]), C.closed(leg[1]) == 0, '0 arestas sem par')
+        v = overlap(leg, sock)
+        check(f'{t}: penetração perna–meião', round(v, 4), v < .02, '< 0,02 mm')
+    tail = BVHTree.FromPolygons(*body['Cauda'])
+    d = min(tail.find_nearest(p)[3] for m in P.values() for p in m[0])
+    check('folga entre a cauda e as peças', round(d, 2), d >= 2, '≥ 2 mm')
+    high = max(p[2] for m in P.values() for p in m[0])
+    near = sorted(n for n, m in body.items() if min(p[2] for p in m[0]) < high and not n.startswith(('Perna', 'Meião', 'Chuteira', 'Escudo', 'Cauda')))
+    check('outras partes do corpo na altura das peças', near, not near, 'nenhuma')
+    return {'corpo': str(C.BODY.relative_to(C.ROOT)), 'folga_cauda_mm': round(d, 2)}
+
+
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o)
-data = {'pecas': pieces, 'base': base}[ARGS[0]]()
+data = {'pecas': pieces, 'base': base, 'encaixe': fit}[ARGS[0]]()
 Path(ARGS[1]).write_text(json.dumps({'verificacoes': rows, 'medidas': data, 'pendencias': failed}, ensure_ascii=False, indent=1)+'\n', encoding='utf-8')
 print(len(rows), 'verificações;', len(failed), 'pendência(s)', failed)
 sys.exit(1 if failed else 0)

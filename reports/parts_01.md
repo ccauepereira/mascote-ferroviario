@@ -1,16 +1,16 @@
 # PARTS-01 · Chuteiras, meiões e base em escudo
 
-As três peças estão modeladas, exportadas e conferidas: 69 verificações, nenhuma pendência de medida. **Falta a aprovação visual do usuário.** Fatiamento, encaixe e impressão não foram testados.
+As três peças estão modeladas, exportadas e conferidas: 77 verificações, nenhuma pendência de medida. **Falta a aprovação visual do usuário.** Fatiamento, encaixe e impressão não foram testados.
 
-Branch `feat/parts-01`, criada de `feat/g2-13-2-tail-path` (`5f73cc4`, V7.2 aprovada). Nenhum `.blend` do corpo, contrato, backlog ou handoff foi alterado; o registro no backlog fica para a integração (G2-10).
+Branch `feat/parts-01`, criada de `feat/g2-13-2-tail-path` (`5f73cc4`, V7.2) e conferida na **V8 aprovada**. Nenhum `.blend` do corpo nem o contrato de interfaces foi alterado.
 
 ![Chuteira e meião](../fabrication/parts_01/renders/prancha_pecas.png)
 
-![Peças montadas na V7.2, sem a base](../fabrication/parts_01/renders/prancha_conjunto_sem_base.png)
+![Peças montadas na V8, sem a base](../fabrication/parts_01/renders/prancha_conjunto_sem_base.png)
 
 ## Revisão de 25/12/2026, pedida pelo usuário
 
-- **Base virada.** O mascote fica de costas para o "FAC": faixa atrás dos calcanhares, ponta do escudo para a frente. O escudo é o do SVG, só girado; de frente ele aparece em pé, com as letras legíveis e o vermelho à esquerda. Isso **substitui a UD-017** e a frase do pedido original ("faixa na frente, ponta para trás"). O registro em USER_DECISIONS fica para a integração (G2-10).
+- **Base virada.** O mascote fica de costas para o "FAC": faixa atrás dos calcanhares, ponta do escudo para a frente. O escudo é o do SVG, só girado; de frente ele aparece em pé, com as letras legíveis e o vermelho à esquerda. Isso **substitui a UD-017** e a frase do pedido original ("faixa na frente, ponta para trás"). Registrado como UD-025; a base compacta é a UD-026 e o meião liso, a UD-027.
 - **Base compacta.** Escolhida pelo usuário depois de ver os dois tamanhos: 145,1 mm em vez de 153,6 mm. Ela abre mão da regra "solas dentro da área branca com 3 mm"; os 3 mm passam a contar até o fim da base.
 - **Meião liso.** Saíram o canelado e as rugas. Formato, punho dobrado e listras continuam.
 
@@ -45,7 +45,7 @@ Branch `feat/parts-01`, criada de `feat/g2-13-2-tail-path` (`5f73cc4`, V7.2 apro
 | Superfície lisa: maior ondulação (perna / tornozelo / punho) | 0,009 / 0,002 / 0,035 mm | ≤ 0,1 |
 
 - Punho dobrado de 9,5 mm de altura, 0,72 mm mais grosso que a perna.
-- O meião é maciço e termina num plano em `sock_top`. A perna da G2-14 precisa ser cortada nesse plano na integração.
+- O meião é maciço e termina reto no plano de `sock_top`, onde a perna assenta.
 
 ## Base
 
@@ -74,14 +74,28 @@ A base passa da estimativa inicial da `geometry_spec` (104 a 116 mm). As opçõe
 - A soma dos três sólidos é igual ao volume da base inteira (diferença de 0,01 mm³).
 - Vistas bem de frente, na altura dos olhos, as letras quase não aparecem, porque estão deitadas; vistas de cima, aparecem entre e ao lado das pernas.
 
+## Encaixe na V8
+
+| Item | Medida | Limite |
+| --- | --- | --- |
+| Perna para fora do topo do meião | 0,053 mm | ≤ 0,1 |
+| Penetração perna–meião | 0,0007 mm | < 0,02 |
+| Cauda até a peça mais próxima | 7,46 mm | ≥ 2 |
+| Outras partes do corpo na altura das peças | nenhuma | nenhuma |
+
+- Na V8 mudaram pernas, braços, mãos e camisa; cauda, short e interfaces são os da V7.2.
+- A perna da V8 continua por dentro do meião. Na montagem ela é cortada no plano de `sock_top`; o BLEND da V8 não muda. A divisão definitiva é do G3-04.
+- O topo do meião tinha a borda arredondada e a perna sobrava até 0,39 mm ali. Agora o corte é reto.
+- Os objetos Meião, Chuteira e Escudo da V8 dão lugar às peças novas.
+
 ## Massas (PLA maciço, 1,24 g/cm³)
 
 | Peça | Volume (mm³) | Massa (g) |
 | --- | ---: | ---: |
 | Chuteira, cada | 7.757 | 9,6 |
-| Meião, cada (branco 7,8 · preto 1,4 · vermelho 1,2) | 8.338 | 10,3 |
+| Meião, cada (branco 7,8 · preto 1,4 · vermelho 1,2) | 8.341 | 10,3 |
 | Base (preto 179,5 · branco 6,5 · vermelho 2,2) | 151.803 | 188,2 |
-| **Total** | **183.994** | **228,2** |
+| **Total** | **184.000** | **228,2** |
 
 São valores de peça maciça; com preenchimento parcial, a base cai bastante. Purga e suportes só saem no fatiador.
 
@@ -91,7 +105,7 @@ São valores de peça maciça; com preenchimento parcial, a base cai bastante. P
 - `fabrication/parts_01/`: `chuteira_D`, `chuteira_E`, `meiao_D` e `meiao_E` em 3MF (cada cor é um objeto, `peça_cor`) e um STL por sólido de cor.
 - `engineering/specifications/parts_01.json`: parâmetros, medidas, pinos sugeridos (dois por pé) e todas as verificações.
 - `scripts/parts_01/`: forma, construção, base, exportação, validação e renders.
-- **Fora do git**, em `references/private/parts_01/`: base em BLEND, STL e 3MF, montagem com a V7.2, renders e a comparação com a REF-002/003.
+- **Fora do git**, em `references/private/parts_01/`: base em BLEND, STL e 3MF, montagem com a V8, renders e a comparação com a REF-002/003.
 
 Os arquivos exportados usam as coordenadas do projeto. No fatiador, abra o 3MF como **um só objeto com várias partes**; soltas, as listras do meião cairiam na mesa.
 
@@ -100,7 +114,7 @@ Os arquivos exportados usam as coordenadas do projeto. No fatiador, abra o 3MF c
 - STL e 3MF foram relidos: mesmos triângulos, caixas, volumes, nomes e cores, todos fechados. O 3MF segue o caminho da CAD-00, mas a `lib3mf` não existe nesta máquina, então a releitura foi feita só com leitor próprio.
 - O validador acusou os erros provocados: listra 0,2 mm fora do lugar, chuteira deslocada 0,3 mm, pegada deslocada 0,15 mm e face removida. O meião canelado da versão anterior também é reprovado na conferência de superfície lisa.
 - A sobreposição entre as listras passou a ser medida pelo lado do plano de corte, que é exata; o teste anterior dava leituras falsas em pontos sobre a divisa. Na base, faces idênticas compartilhadas por dois sólidos contam como contato; com o vermelho deslocado 0,05 mm o teste acusa.
-- `validate_kit.py`, `check_agent_architecture.py` e os 49 testes de `tests/es03` passaram. V1 a V7.2 têm os mesmos hashes da `main`.
+- `validate_kit.py`, `check_agent_architecture.py` e os 49 testes de `tests/es03` passaram. V1 a V8 têm os mesmos hashes da `main`.
 - Medido em Blender 4.0.2; não verificado no 4.3.2.
 
 ## Pendências
@@ -108,8 +122,7 @@ Os arquivos exportados usam as coordenadas do projeto. No fatiador, abra o 3MF c
 - Letras "FAC": aprovação do clube.
 - G3: conectores e folgas. Hoje a folga é zero nos dois encaixes (meião na chuteira e chuteira na base); impressas assim, as peças não entram. A parede da boca da chuteira tem 1,3 mm no ponto mais fino medido.
 - G3/G4: imprimir o meião com o plano das listras paralelo à mesa reduz as trocas de cor.
-- G2-10: registrar em USER_DECISIONS a troca da UD-017.
-- G2-14: cortar a perna no plano de `sock_top`.
+- G2-15: camisa, short e rebaixos dos escudos continuam por fazer.
 
 ## Como reproduzir
 
@@ -135,6 +148,10 @@ blender -b --factory-startup --python-exit-code 1 -P scripts/parts_01/validate.p
 
 ```bash
 blender -b --factory-startup --python-exit-code 1 -P scripts/parts_01/validate.py -- base /tmp/parts01/base.json
+```
+
+```bash
+blender -b --factory-startup --python-exit-code 1 -P scripts/parts_01/validate.py -- encaixe /tmp/parts01/encaixe.json
 ```
 
 O `base.py` precisa do `escudo_limpo.svg` em `references/private/`. O `--largura 153.6 --nome base_grande` gera a opção maior.

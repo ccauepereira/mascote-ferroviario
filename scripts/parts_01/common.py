@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT/'scripts/sculpt_v07'), str(ROOT/'scripts/sculpt_v06'), str(ROOT/'scripts')]
 import sections as S  # noqa: E402
 
-V72 = ROOT/'blender/blockout/mascote_sculpt_v07_2.blend'
+BODY = ROOT/'blender/blockout/mascote_sculpt_v08.blend'
 CONTRACT = ROOT/'engineering/interfaces/body_interfaces.json'
 SPEC = ROOT/'engineering/specifications/parts_01.json'
 BLEND = ROOT/'blender/parts/parts_01/parts_01.blend'

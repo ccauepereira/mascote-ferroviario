@@ -1,6 +1,6 @@
 """Reúne medidas, exportação e decisões da PARTS-01 em engineering/specifications/parts_01.json.
 
-python3 scripts/parts_01/spec.py <pecas.json> <base.json> <exportação das peças.json> <exportação da base.json>
+python3 scripts/parts_01/spec.py <pecas.json> <base.json> <encaixe.json> <exportação das peças.json> <exportação da base.json>
 """
 import json
 import sys
@@ -10,15 +10,15 @@ sys.dont_write_bytecode = True
 import common as C
 import shapes as F
 
-pieces, base, out, out_base = (json.loads(Path(a).read_text(encoding='utf-8')) for a in sys.argv[1:5])
-if pieces['pendencias'] or base['pendencias']:
-    raise SystemExit(f"Há pendências: {pieces['pendencias']+base['pendencias']}")
+pieces, base, fit, out, out_base = (json.loads(Path(a).read_text(encoding='utf-8')) for a in sys.argv[1:6])
+if pieces['pendencias'] or base['pendencias'] or fit['pendencias']:
+    raise SystemExit(f"Há pendências: {pieces['pendencias']+base['pendencias']+fit['pendencias']}")
 doc = json.loads(C.CONTRACT.read_text(encoding='utf-8'))
 pins = base['medidas'].pop('pinos_sugeridos')
 spec = {
     'schema_version': '1.0.0', 'task': 'PARTS-01', 'author': 'Claude Code', 'status': 'pending_user_approval', 'unit': 'mm',
     'coordinate_system': 'global do projeto (docs/geometry_spec.md): X+ direita anatômica, Y+ frente, Z+ para cima; exportação sem transformação',
-    'body_reference': {'geometry_file': str(C.V72.relative_to(C.ROOT)), 'contract': str(C.CONTRACT.relative_to(C.ROOT)), 'contract_status': doc['status'],
+    'body_reference': {'geometry_file': str(C.BODY.relative_to(C.ROOT)), 'contract': str(C.CONTRACT.relative_to(C.ROOT)), 'contract_status': doc['status'],
                        'interfaces': [f'{s}_{k}' for s in ('right', 'left') for k in ('ankle', 'sole', 'sock_top')]},
     'parameters': {
         'rebaixo_do_assento': F.SEAT, 'folga_do_assento': 0, 'folga_chuteira_meiao': 0,
@@ -33,8 +33,8 @@ spec = {
     'densidade_pla_g_cm3': 1.24,
     'massa_total_g': round(sum(p['massa_pla_g'] for p in {**out, **out_base}.values()), 1),
     'arquivos_privados': 'base (BLEND, STL, 3MF) e montagem ficam em references/private/parts_01/, fora do git, até autorização',
-    'verificacoes': {'pecas': pieces['verificacoes'], 'base': base['verificacoes']},
-    'pendencias': ['letras FAC do escudo aguardam aprovação do clube', 'UD-017 (faixa na frente) foi substituída pelo usuário em 25/12/2026: mascote de costas para o FAC; registrar em USER_DECISIONS na integração (G2-10)',
+    'verificacoes': {'pecas': pieces['verificacoes'], 'base': base['verificacoes'], 'encaixe': fit['verificacoes']},
+    'pendencias': ['letras FAC do escudo aguardam aprovação do clube', 
                    'conectores, folgas e pinos: G3', 'fatiamento e impressão não ensaiados']}
 C.SPEC.write_text(json.dumps(spec, ensure_ascii=False, indent=1)+'\n', encoding='utf-8')
 print('gravado', C.SPEC.relative_to(C.ROOT), 'massa total', spec['massa_total_g'], 'g')
