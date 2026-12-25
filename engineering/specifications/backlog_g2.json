@@ -1310,14 +1310,16 @@
         "nova versão BLEND protegendo V6",
         "catálogo JSON de detalhes R/P quando aplicável",
         "renders comparativos",
-        "relatório de validação"
+        "relatório de validação",
+        "reports/g2_15_colors.md com volumes por cor/região, massa teórica PLA 1,24 g/cm³, camadas multicoloridas, riscos e viabilidade preliminar 300 g"
       ],
       "required_tests": [
         "contorno frente/costas/perfis sobre REF-002/003",
         "regressão dos objetos protegidos",
         "dimensões e forma além de envelopes",
         "topologia e marcos",
-        "regiões de interface G2→G3"
+        "regiões de interface G2→G3",
+        "verificar que todas as novas regiões tenham avaliação de volume/massa e alerta de risco de violação dos 300 g"
       ],
       "required_evidence": [
         "renders da malha real mesmas câmeras",
@@ -1335,14 +1337,17 @@
       "handoff_target": "usuário e GPT Work",
       "objective": "Camisa, short, meiões e chuteiras de sola lisa; rebaixos de escudos; sem nome ou número nas costas; interfaces de cor/corte preservadas.",
       "completion_criteria": [
-        "UD-008, UD-009, UD-015 e UD-018 respeitadas; substitui G2-07/08"
+        "UD-008, UD-009, UD-015 e UD-018 respeitadas; substitui G2-07/08",
+        "UD-029 coberta no relatório; regiões de risco sinalizadas, sem alegar fatiamento ou pesagem nesta etapa"
       ],
       "references": [
         "REF-001",
         "REF-002",
         "REF-003"
       ],
-      "status": "planned"
+      "status": "planned",
+      "material_requirement": "UD-029: PLA consumption <=300 g per mascot including base, supports, purge; operational target 280 g; budget 165+45+20+50+20 g (reserve).",
+      "material_reporting_contract": "docs/requirements/g2_15_pla_budget.md"
     },
     {
       "task_id": "G2-16",
