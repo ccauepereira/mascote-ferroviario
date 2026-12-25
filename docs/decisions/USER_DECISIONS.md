@@ -28,6 +28,18 @@ Registro das decisões que o usuário tomou em conversa. Ordem de autoridade do 
 | UD-020 | **A plaquinha do peito leva as duas estrelas**, como no escudo oficial. A base continua sem estrela (UD-010). | G2-15, G3-03 |
 | UD-021 | **Caminho da cauda que concilia as duas referências**: raiz aprovada no meio, logo abaixo do cós; desce pelo centro das costas (REF-003); o gancho desvia para o lado esquerdo anatômico (X−), para trás e para cima; de frente, a ponta aparece por fora da perna esquerda (REF-002), entre a altura da bainha do short e a do meião. Nada da cauda entre as pernas na vista de frente. Substitui a escolha anterior de seguir só a REF-003. | G2-13 (revisão 2), G2-16, G3-06 |
 
+
+## 25/12/2026 — Decisões de fabricação multipartes
+
+| ID | Decisão | Aplicar em |
+| --- | --- | --- |
+| UD-022 | **Garganta branca como componente separado encaixado.** Preservar o efeito visual da parte inferior clara do tubarão. A geometria e o alojamento deverão ser estudados e aprovados em versão futura; **não cortar, perfurar nem sobrescrever a cabeça/pescoço da V6**. A interface é proposta até avaliação geométrica e ensaio. | G2-15 (requisitos de cor/interface), G3-01, G3-04, G3-06 |
+| UD-023 | **Manter clara a face inferior da cauda (B5),** como característica estética aprovada. Estudar alternativa de impressão ou encaixe de material claro e comparar suporte, purga, custo e resistência; não remover B5 sem nova autorização. Preservar a trajetória e as interfaces congeladas da V7.2. | G2-16, G3-01, G3-04 |
+| UD-024 | **Aproximadamente 20 peças físicas é um cenário de planejamento, não uma cota rígida.** Comparar soluções com menos e mais peças com base no custo total por unidade (filamento, purga, tempo, falhas, acabamento, montagem e cola) e aceitação estética. Não aprovar cortes ou peças finais somente pelo número. | G3-01, G3-04, G3-05, G4-02 |
+| UD-025 | **Dentes e olhos brancos deverão ser estudados como módulos encaixados**, mantendo pintura manual apenas da íris e da pupila (UD-018). Priorizar soluções montáveis e testáveis, como arcadas/módulos, em vez de presumir dentes soltos. Os alojamentos e interfaces são propostas até validação de espessura, montagem, tolerância e aparência; **nenhuma edição da V6 é autorizada por esta decisão**. | G2-15 (especificação de interfaces), G3-01, G3-04, G3-06 |
+
+**Estado geométrico no registro:** G2-13/V7.2 já foi aprovada; `engineering/interfaces/body_interfaces.json` está `frozen`. Estas decisões não autorizam editar nem descongelar essa versão ou a cabeça V6. Qualquer alteração de interfaces aprovadas requer proposta de mudança, análise de impacto e nova validação dos componentes dependentes.
+
 ## Decisões anteriores já registradas em outros arquivos
 
 - G2-01 aprovada com ressalvas; C-FIN-001 resolvido (nadadeira conforme REF-003).
