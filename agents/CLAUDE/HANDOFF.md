@@ -4,13 +4,13 @@
 Claude Code.
 
 ## Tarefa concluída
-G2-15.2: ajuste do cliente (V9 → V9.1): **sem cauda** (UD-034) e escudo do peito 20% menor com as estrelas (UD-035). A V9 não foi aprovada pelo cliente. **Aguarda aprovação visual do usuário.** O gate G2 continua aberto.
+G2-15.2: ajuste do cliente (V9 → V9.1): **sem cauda** (UD-034) e escudo do peito 20% menor com as estrelas (UD-035). A V9 não foi aprovada pelo cliente. **A V9.1 foi aprovada pelo usuário em 25/12/2026** e está protegida. O gate G2 continua aberto.
 
 ## Branch e commit de entrega
-feat/g2-15-cores-v9, criada da main em 74f356a. Sem merge.
+feat/g2-15-cores-v9, criada da main em 74f356a. Sem merge: ainda não autorizado.
 
 ## Versão da malha
-blender/blockout/mascote_sculpt_v09_1.blend, gerada por scripts/sculpt_v09_1/build.py a partir da V9, que por sua vez é gerada por scripts/sculpt_v09/build.py a partir da V8 e de engineering/specifications/color_map.json. A V8 continua sendo a última versão aprovada.
+blender/blockout/mascote_sculpt_v09_1.blend, gerada por scripts/sculpt_v09_1/build.py a partir da V9, que por sua vez é gerada por scripts/sculpt_v09/build.py a partir da V8 e de engineering/specifications/color_map.json. A V9.1 é a última versão aprovada.
 
 ## Arquivos alterados
 Na V9.1: o BLEND, scripts/sculpt_v09_1/, inspection/sculpt_v09_1/, reports/g2_15_2_client_adjustment.md, reports/sculpt_v09_1_validation.md, o color_map.json (passa a descrever a V9.1) e pequenos ajustes nos verificadores da V9. Na V9, novos: o BLEND da V9, scripts/sculpt_v09/, engineering/specifications/color_map.json, engineering/schemas/color_map.schema.json, engineering/measurements/color_boundaries_2d.csv e color_emblems_2d.csv, inspection/sculpt_v09/, reports/g2_15_colors.md e reports/sculpt_v09_validation.md. Atualizados: scripts/es03/validate_kit.py, tests/es03/test_kit.py, decisões, backlog, README, ROADMAP e agents/CLAUDE/.
@@ -41,7 +41,7 @@ Chuteiras, meiões e base em escudo, feitas nas interfaces congeladas e conferid
 - **Para o G3:** folgas nominais zero, nenhum conector; dois pinos sugeridos por pé no JSON.
 
 ## Próxima tarefa recomendada
-Aprovação visual da V9.1 pelo usuário; depois, G2-10 (integração). A G2-16 (cauda) perde o objeto.
+Merge da branch, se o usuário autorizar. Depois, G2-10 (integração), a partir da V9.1. A G2-16 (cauda) ficou sem objeto.
 
 ### Para o GPT Work: interfaces G2→G3
 - **Contrato:** engineering/interfaces/body_interfaces.json, situação `frozen` (25/12/2026). Só o Claude Code o altera. Validar com `python3 scripts/sculpt_v07/validate_interfaces.py`.

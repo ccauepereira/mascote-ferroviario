@@ -2,7 +2,7 @@
 
 Malha: `blender/blockout/mascote_sculpt_v09.blend`, feita a partir da V8. Fonte das cores e das bordas:
 [color_map.json](../engineering/specifications/color_map.json). Medidas e provas: [sculpt_v09_validation.md](sculpt_v09_validation.md).
-As sobreposições com a REF-002 e a REF-003 são privadas. **Aguarda aprovação visual do usuário; sem merge.**
+As sobreposições com a REF-002 e a REF-003 são privadas. **A V9 não foi aprovada pelo cliente; o ajuste, aprovado, está na [V9.1](g2_15_2_client_adjustment.md).**
 
 ![Frente](../inspection/sculpt_v09/01_frente.png)
 

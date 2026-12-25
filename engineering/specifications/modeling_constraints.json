@@ -132,11 +132,19 @@
   {
    "path": "blender/blockout/mascote_sculpt_v08.blend",
    "git_blob": "3f2df3e1a39996517b13649aed671bdceca91d8e"
+  },
+  {
+   "path": "blender/blockout/mascote_sculpt_v09.blend",
+   "git_blob": "f4568e777cfd3b6b61e40affd10aba17e8259180"
+  },
+  {
+   "path": "blender/blockout/mascote_sculpt_v09_1.blend",
+   "git_blob": "4508db10ee36060be3ba782f6a80d7af186b432d"
   }
  ],
  "regression_rules": [
   "Cada tarefa edita só as regiões do backlog; as demais são protegidas.",
-  "Salvar geometria nova em um arquivo posterior à V8 (mascote_sculpt_v09.blend em diante); nunca sobre V1, V2, V3, V4, V5, V6, V7, V7.2 ou V8.",
+  "Salvar geometria nova em um arquivo posterior à V9.1 (mascote_sculpt_v10.blend em diante); nunca sobre V1, V2, V3, V4, V5, V6, V7, V7.2, V8, V9 ou V9.1.",
   "Não executar scripts/correct_blockout_v02.py sem V02_OUT apontando para outro arquivo.",
   "Rodar a validação dimensional e comparar renders das regiões adjacentes.",
   "Cauda: seguir o caminho da UD-021, aprovado na V7.2 em 25/12/2026. As faixas \"Cauda, Z da ponta\" e \"Cauda, Z do arco inferior\" valem; os alvos 88 e 54 de design_targets são estimativas da REF-003, superadas."

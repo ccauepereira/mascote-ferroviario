@@ -1,6 +1,6 @@
 # G2-15.2: ajuste do cliente (V9 → V9.1)
 
-**Aguarda aprovação visual do usuário.** Arquivo: `blender/blockout/mascote_sculpt_v09_1.blend`, na branch `feat/g2-15-cores-v9`, sem merge. A V9 não foi sobrescrita.
+**O usuário aprovou a V9.1 em 25/12/2026.** Arquivo: `blender/blockout/mascote_sculpt_v09_1.blend`, na branch `feat/g2-15-cores-v9`, sem merge. A V9 não foi sobrescrita.
 
 ## O que mudou
 

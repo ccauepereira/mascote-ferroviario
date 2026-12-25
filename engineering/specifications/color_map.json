@@ -2,7 +2,7 @@
  "schema_version": "1.0.0",
  "task": "G2-15",
  "owner": "Claude Code",
- "status": "pending_user_approval",
+ "status": "approved",
  "unit": "mm",
  "geometry_file": "blender/blockout/mascote_sculpt_v09_1.blend",
  "coordinate_system": "global do projeto (docs/geometry_spec.md): X+ direita anatômica, Y+ frente, Z+ para cima",

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "status": "Cabeça V6 e corpo V7.2 (G2-13, revisão 2) aprovados; contrato de interfaces congelado; G2-14 (V8) aprovada; G2-15 (V9.1, revisão 2) aguarda aprovação visual; G2-16 cancelada pela UD-034 se a V9.1 for aprovada; G2-10 pendente; G2-02 e G2-04..09 absorvidas.",
+  "status": "Cabeça V6 e corpo V7.2 (G2-13, revisão 2) aprovados; contrato de interfaces congelado; G2-14 (V8) aprovada; G2-15 (V9.1, revisão 2) aprovada; G2-16 sem objeto pela UD-034 (mascote sem cauda); G2-10 pendente; G2-02 e G2-04..09 absorvidas.",
   "tasks": [
     {
       "task_id": "G2-01",
@@ -1347,7 +1347,7 @@
         "REF-002",
         "REF-003"
       ],
-      "status": "in_review",
+      "status": "approved",
       "decisions": [
         "UD-008",
         "UD-009",
