@@ -90,12 +90,16 @@ def make_sock():
         for e in (-F.GROOVE/2, F.GROOVE/2):
             slice_at(bm, top-(s+e)*n, n)
         slice_at(bm, top-s*n, n)
-        ring = [v for v in bm.verts if abs((v.co-top).dot(n)+s) < 1e-4]
         bm.normal_update()
-        move = {v: (v.normal-v.normal.dot(n)*n).normalized()*F.GROOVE for v in ring}
-        for v, d in move.items():
+        move = {}
+        for v in bm.verts:                   # todo vértice da faixa desce conforme a distância ao fundo do V
+            off = -(v.co-top).dot(n)-s
+            if abs(off) < F.GROOVE/2-1e-4:
+                deep = F.GROOVE*(1-abs(off)/(F.GROOVE/2)) if abs(off) > 1e-4 else F.GROOVE
+                move[v] = (v.normal-v.normal.dot(n)*n).normalized()*deep, off if abs(off) > 1e-4 else 0
+        for v, (d, off) in move.items():
             v.co -= d
-            v.co -= ((v.co-top).dot(n)+s)*n
+            v.co -= ((v.co-top).dot(n)+s+off)*n
     bmesh.ops.triangulate(bm, faces=bm.faces[:])
     bm.normal_update()
     return bm, top, n

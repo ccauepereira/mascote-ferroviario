@@ -17,8 +17,7 @@ UA = ((TOE[0]-HEEL[0])/LONG, (TOE[1]-HEEL[1])/LONG)
 UB = (UA[1], -UA[0])
 STRIPES = (3.0, 5.1, 6.4, 8.4)              # distância à borda de cima: preta 3,0–5,1; vermelha 6,4–8,4 (REF-002/003)
 CUFF = 9.5                                  # altura do punho dobrado
-RIBS = {'punho': 40, 'perna': 20}
-RIB, CUFF_UP = .58, .72
+CUFF_UP = .72
 GROOVE = .3                                 # sulco de divisa: largura e profundidade
 TOP = C.interfaces()['right_sock_top']
 ANKLE = C.interfaces()['right_ankle']
@@ -268,32 +267,17 @@ def center(z):
     return [p+t*(q-p) for p, q in zip(ANKLE['position_mm'][:2], TOP['position_mm'][:2])]
 
 
-# rugas: altura, direção (graus; 90 = frente), abertura, inclinação (mm por radiano), relevo
-FOLDS = [(33.4, 85, 55, .5, .55), (37, 60, 45, -.6, .5), (35.2, 255, 50, .5, .5)]
 
 
-def sock(smooth=False):
-    """Meião da V7 com punho, canelado e rugas. `smooth` devolve só a forma lisa com o punho."""
+def sock():
+    """Meião da V7, liso, com o punho dobrado."""
     s = body.sock()
     s.ops.pop()                              # a borda de cima passa a ser o plano do contrato
     s.tags.pop()
 
     def relief(x, y, z):
         d = below_top(x, y, z)
-        fold = step(1.0, 1.9, d)*step(CUFF+.12, CUFF-.12, d)
-        v = CUFF_UP*fold
-        if smooth:
-            return v
-        cx, cy = center(z)
-        t = math.atan2(y-cy, x-cx)
-        if d < CUFF:
-            return v-RIB*(.5-.5*math.cos(RIBS['punho']*t))*step(2, 2.8, d)*step(CUFF, CUFF-.5, d)
-        v -= RIB*(.5-.5*math.cos(RIBS['perna']*t))*step(30, 30.8, z)*step(CUFF, CUFF+.6, d)
-        for z0, deg, wide, tilt, up in FOLDS:
-            e = (math.degrees(t)-deg+180) % 360-180
-            if abs(e) < 2.4*wide and abs(z-z0) < 4:
-                v += up*math.exp(-((z-z0-tilt*math.radians(e))/1.15)**2-(e/wide)**2)
-        return v
+        return CUFF_UP*step(1.0, 1.9, d)*step(CUFF+.4, CUFF-.4, d)
     s.bump(relief)
     s.keep(lambda x, y, z: -below_top(x, y, z), .5)
     return s
