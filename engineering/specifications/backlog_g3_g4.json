@@ -69,7 +69,9 @@
       ],
       "can_start_now": true,
       "status": "planned",
-      "notes": "Planejamento e tarefas independentes do G2 podem iniciar; fabricação física apenas na tarefa autorizada."
+      "notes": "Planejamento e tarefas independentes do G2 podem iniciar; fabricação física apenas na tarefa autorizada.",
+      "manufacturing_decisions_ref": "docs/decisions/briefing_color_manufacturing_g2_g3.md",
+      "manufacturing_decisions_note": "Comparar ~20 peças como cenário e alternativas por custo total, purga/tempo medidos no fatiador; garganta branca encaixada e módulos de dentes/olhos sujeitos a ensaio."
     },
     {
       "task_id": "G3-02",
@@ -138,7 +140,9 @@
       ],
       "can_start_now": true,
       "status": "planned",
-      "notes": "Planejamento e tarefas independentes do G2 podem iniciar; fabricação física apenas na tarefa autorizada."
+      "notes": "Planejamento e tarefas independentes do G2 podem iniciar; fabricação física apenas na tarefa autorizada.",
+      "manufacturing_decisions_ref": "docs/decisions/briefing_color_manufacturing_g2_g3.md",
+      "manufacturing_decisions_note": "Base FAC sem estrelas, sola lisa e cola; vetor oficial privado; usar interfaces congeladas V7.2 e cenário custo."
     },
     {
       "task_id": "G3-03",
@@ -207,7 +211,9 @@
       ],
       "can_start_now": true,
       "status": "planned",
-      "notes": "Planejamento e tarefas independentes do G2 podem iniciar; fabricação física apenas na tarefa autorizada."
+      "notes": "Planejamento e tarefas independentes do G2 podem iniciar; fabricação física apenas na tarefa autorizada.",
+      "manufacturing_decisions_ref": "docs/decisions/briefing_color_manufacturing_g2_g3.md",
+      "manufacturing_decisions_note": "Escudo peito com duas estrelas UD-020; base sem estrelas; plaquinhas impressão plana, não inventar tolerâncias."
     },
     {
       "task_id": "G3-04",
@@ -277,7 +283,9 @@
       ],
       "can_start_now": false,
       "status": "planned",
-      "notes": "Bloqueada até dependências atendidas."
+      "notes": "Bloqueada até dependências atendidas.",
+      "manufacturing_decisions_ref": "docs/decisions/briefing_color_manufacturing_g2_g3.md",
+      "manufacturing_decisions_note": "Cortes definitivos só após G2-10 e estudo de custo; comparar separação, cor por altura e insertos; preservar V6/V7.2."
     },
     {
       "task_id": "G3-06a",
@@ -346,7 +354,9 @@
       ],
       "can_start_now": true,
       "status": "planned",
-      "notes": "Planejamento e tarefas independentes do G2 podem iniciar; fabricação física apenas na tarefa autorizada."
+      "notes": "Planejamento e tarefas independentes do G2 podem iniciar; fabricação física apenas na tarefa autorizada.",
+      "manufacturing_decisions_ref": "docs/decisions/briefing_color_manufacturing_g2_g3.md",
+      "manufacturing_decisions_note": "Cupons calibram folgas reais por máquina/material/orientação; CAD-00 não substitui prova física."
     },
     {
       "task_id": "G3-06b",
@@ -415,7 +425,9 @@
       ],
       "can_start_now": false,
       "status": "planned",
-      "notes": "Bloqueada até dependências atendidas."
+      "notes": "Bloqueada até dependências atendidas.",
+      "manufacturing_decisions_ref": "docs/decisions/briefing_color_manufacturing_g2_g3.md",
+      "manufacturing_decisions_note": "Catálogo considera módulos da cabeça e garganta, sem modificar V6; arquitetura exige proposta/tarefa de geometria nova autorizada."
     },
     {
       "task_id": "G3-06c",
@@ -485,7 +497,9 @@
       ],
       "can_start_now": false,
       "status": "planned",
-      "notes": "Bloqueada até dependências atendidas."
+      "notes": "Bloqueada até dependências atendidas.",
+      "manufacturing_decisions_ref": "docs/decisions/briefing_color_manufacturing_g2_g3.md",
+      "manufacturing_decisions_note": "Conectores dependem de cupom real e geometria derivada autorizada; não modificar V6 nem body_interfaces V7.2 congelado."
     },
     {
       "task_id": "G3-06d",
@@ -554,7 +568,9 @@
       ],
       "can_start_now": false,
       "status": "planned",
-      "notes": "Bloqueada até dependências atendidas."
+      "notes": "Bloqueada até dependências atendidas.",
+      "manufacturing_decisions_ref": "docs/decisions/briefing_color_manufacturing_g2_g3.md",
+      "manufacturing_decisions_note": "Ensaio a seco deve incluir módulos miniaturizados de dentes/olhos/garganta conforme geometria autorizada, antes de validar fabricação."
     },
     {
       "task_id": "G3-05",
