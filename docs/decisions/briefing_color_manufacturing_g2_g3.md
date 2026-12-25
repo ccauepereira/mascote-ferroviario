@@ -1,6 +1,6 @@
 # Briefing de fabricação por cores — G2-15 ↔ G3
 
-**Estado:** orientação técnica decorrente das decisões humanas UD-022–UD-025 (25/12/2026). Não é autorização para modificar geometrias protegidas, iniciar G2-17 ou concluir G3. **Base:** `main@5f73cc42acc3c2f54e1a4436e209e25c92529ed4`.
+**Estado:** orientação técnica decorrente das decisões humanas UD-025–UD-028 (25/12/2026). Não é autorização para modificar geometrias protegidas, iniciar G2-17 ou concluir G3. **Base:** `main@5f73cc42acc3c2f54e1a4436e209e25c92529ed4`.
 
 ## Precedência, artefatos protegidos e responsáveis
 
@@ -16,7 +16,7 @@
 | Material/cor | Aplicações candidatas | Restrição |
 | --- | --- | --- |
 | Cinza | pele da cabeça, braços, pernas e superfície predominante da cauda | Preservar forma/cores já aprovadas |
-| Branco | camisa, short, meiões, dentes, escleras, garganta e região inferior clara da cauda | A garganta será módulo branco separado (UD-022); cauda clara preservada (UD-023) |
+| Branco | camisa, short, meiões, dentes, escleras, garganta e região inferior clara da cauda | A garganta será módulo branco separado (UD-025); cauda clara preservada (UD-026) |
 | Vermelho | faixas da roupa; proposta de boca, gengiva e língua | Cor/arquitetura da boca depende de viabilidade e contrato específico; não editar V6 |
 | Preto | faixas da roupa, chuteiras, base | Pintura preta manual **só íris/pupila** |
 | Amarelo | estrelas do escudo do uniforme | A base permanece **sem estrelas**, conforme UD-010/019; peito possui duas conforme UD-020 |
@@ -42,7 +42,7 @@ Máquinas de referência: Ender-3 V3 monocromática, SPARKX i7 e Flashforge AD5X
 ## G3 — instruções para GPT Work
 
 **G3-01 (início independente da escultura):**
-- Construir **BOM cenário**, contando separadamente peças, módulos, filamentos por job, trocas por camada, purga, suportes, tempo de impressão, energia, falhas, montagem, cola e pós-processamento. Usar aproximadamente **20 peças apenas como ponto de partida UD-024**.
+- Construir **BOM cenário**, contando separadamente peças, módulos, filamentos por job, trocas por camada, purga, suportes, tempo de impressão, energia, falhas, montagem, cola e pós-processamento. Usar aproximadamente **20 peças apenas como ponto de partida UD-027**.
 - Comparar, no mínimo, cenários com menos componentes, ~20 e mais componentes, incluindo H1 (cabeça multicolor), H2 (boca/dentes/olhos/garganta modulares), H3 (subdivisão adicional se justificada). H2 é a intenção aprovada para estudo, não uma prova de fabricação.
 - Calcular trocas e purga **por fatiador real e perfil/máquina**, distinguindo cores na mesma camada versus troca única de altura. Não inventar gramas, taxas, tempos ou preço.
 - Separar **custo por unidade** de tempo de trabalho manual e gargalos; decisões ótimas dependem do lote e de testes de impressão. Garganta modular branca e cauda clara permanecem no cenário-base.
