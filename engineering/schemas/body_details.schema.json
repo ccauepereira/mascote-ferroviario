@@ -1,0 +1,350 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "unit",
+  "task_id",
+  "approved_by",
+  "coordinate_system",
+  "rule",
+  "print_limits",
+  "details"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "unit": {
+   "const": "mm"
+  },
+  "task_id": {
+   "type": "string",
+   "pattern": "^G2-\\d{2}$"
+  },
+  "approved_by": {
+   "type": "string",
+   "minLength": 1
+  },
+  "coordinate_system": {
+   "type": "string",
+   "minLength": 1
+  },
+  "rule": {
+   "type": "string",
+   "minLength": 1
+  },
+  "print_limits": {
+   "type": "object",
+   "required": [
+    "relief_mm",
+    "width_mm",
+    "fin_base_mm",
+    "fin_edge_mm",
+    "hand_groove_depth_mm",
+    "reserved_band_mm"
+   ],
+   "properties": {
+    "relief_mm": {
+     "type": "number"
+    },
+    "width_mm": {
+     "type": "number"
+    },
+    "fin_base_mm": {
+     "type": "number"
+    },
+    "fin_edge_mm": {
+     "type": "number"
+    },
+    "hand_groove_depth_mm": {
+     "type": "number"
+    },
+    "reserved_band_mm": {
+     "type": "number"
+    }
+   },
+   "additionalProperties": false
+  },
+  "details": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "region_id",
+     "layer",
+     "tier",
+     "phase",
+     "description",
+     "source",
+     "parameter",
+     "enabled",
+     "intensity",
+     "target_depth_mm",
+     "target_width_mm",
+     "verification",
+     "by_design_asymmetry",
+     "parameters",
+     "operations"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^(R-[A-Z]+|B[1-9]\\d?)$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "region_id": {
+      "type": "string",
+      "pattern": "^[A-Z]+(-[A-Z]+)*$"
+     },
+     "layer": {
+      "enum": [
+       "R",
+       "B"
+      ]
+     },
+     "tier": {
+      "enum": [
+       "primary",
+       "secondary",
+       "tertiary"
+      ]
+     },
+     "phase": {
+      "enum": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1
+     },
+     "parameter": {
+      "type": "string",
+      "minLength": 1
+     },
+     "enabled": {
+      "type": "boolean"
+     },
+     "intensity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "target_depth_mm": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "target_width_mm": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0
+     },
+     "verification": {
+      "type": "string",
+      "minLength": 1
+     },
+     "by_design_asymmetry": {
+      "type": "boolean"
+     },
+     "parameters": {
+      "type": "object"
+     },
+     "operations": {
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "required": [
+          "op",
+          "piece",
+          "shape",
+          "points",
+          "k"
+         ],
+         "properties": {
+          "op": {
+           "enum": [
+            "add",
+            "cut"
+           ]
+          },
+          "piece": {
+           "enum": [
+            "hand",
+            "arm",
+            "leg",
+            "shirt"
+           ]
+          },
+          "shape": {
+           "const": "chain"
+          },
+          "points": {
+           "type": "array",
+           "items": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+           },
+           "minItems": 2
+          },
+          "k": {
+           "type": "number"
+          }
+         },
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "required": [
+          "op",
+          "piece",
+          "shape",
+          "center",
+          "radii",
+          "rotation",
+          "k"
+         ],
+         "properties": {
+          "op": {
+           "enum": [
+            "add",
+            "cut"
+           ]
+          },
+          "piece": {
+           "enum": [
+            "hand",
+            "arm",
+            "leg",
+            "shirt"
+           ]
+          },
+          "shape": {
+           "const": "ellipsoid"
+          },
+          "center": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          },
+          "radii": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          },
+          "rotation": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 3,
+           "maxItems": 3
+          },
+          "k": {
+           "type": "number"
+          }
+         },
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "required": [
+          "op",
+          "piece",
+          "frame",
+          "path",
+          "depth",
+          "width",
+          "fade"
+         ],
+         "properties": {
+          "op": {
+           "enum": [
+            "groove",
+            "ridge"
+           ]
+          },
+          "piece": {
+           "enum": [
+            "hand",
+            "arm",
+            "leg",
+            "shirt"
+           ]
+          },
+          "frame": {
+           "enum": [
+            "xyz",
+            "arm",
+            "leg",
+            "front",
+            "back"
+           ]
+          },
+          "path": {
+           "type": "array",
+           "items": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 3
+           },
+           "minItems": 2
+          },
+          "depth": {
+           "type": "number",
+           "minimum": 0.5
+          },
+          "width": {
+           "type": "number",
+           "minimum": 0.8
+          },
+          "fade": {
+           "type": "number"
+          }
+         },
+         "additionalProperties": false
+        }
+       ]
+      }
+     }
+    },
+    "additionalProperties": false
+   },
+   "minItems": 20
+  }
+ },
+ "additionalProperties": false
+}

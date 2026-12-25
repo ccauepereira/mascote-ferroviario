@@ -19,6 +19,7 @@ from validate_kit import validate  # noqa: E402
 REGIONS = 'engineering/specifications/anatomy_regions.json'
 DEPS = 'engineering/specifications/region_dependencies.json'
 DETAILS = 'engineering/specifications/face_details.json'
+BODY = 'engineering/specifications/body_details.json'
 MEASURES = 'engineering/measurements/v02_measurements.csv'
 
 
@@ -71,6 +72,15 @@ class KitTest(unittest.TestCase):
     def test_unknown_requirement(self):
         self.edit_json(REGIONS, lambda d: d['regions'][0].update(requirements=['RA-099']))
         self.assertIn('E_REQUIREMENT', self.codes())
+
+    def test_missing_body_detail(self):
+        self.edit_json(BODY, lambda d: next(i for i in d['details'] if i['id'] == 'B27').update(id='B31'))
+        self.assertIn('E_DETAIL', self.codes())
+
+    @unittest.skipUnless(importlib.util.find_spec('jsonschema'), 'validação formal pendente: jsonschema ausente')
+    def test_body_vein_thinner_than_print_limit(self):
+        self.edit_json(BODY, lambda d: next(i for i in d['details'] if i['id'] == 'B1')['operations'][0].update(width=.5))
+        self.assertIn('E_SCHEMA', self.codes())
 
     def test_missing_approved_detail(self):
         self.edit_json(DETAILS, lambda d: next(i for i in d['details'] if i['id'] == 'P13').update(id='P31'))

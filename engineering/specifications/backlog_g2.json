@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "status": "Cabeça V6 e corpo V7.2 (G2-13, revisão 2) aprovados; contrato de interfaces congelado; G2-14 a G2-16 e G2-10 pendentes; G2-02 e G2-04..09 absorvidas.",
+  "status": "Cabeça V6 e corpo V7.2 (G2-13, revisão 2) aprovados; contrato de interfaces congelado; G2-14 (V8) aprovada; G2-15, G2-16 e G2-10 pendentes; G2-02 e G2-04..09 absorvidas.",
   "tasks": [
     {
       "task_id": "G2-01",
@@ -1140,7 +1140,7 @@
       "title": "Musculatura",
       "agent": "Claude Code",
       "source_branch": "main",
-      "source_commit": null,
+      "source_commit": "5f73cc42acc3c2f54e1a4436e209e25c92529ed4",
       "requirements": [
         "RA-008",
         "RA-009",
@@ -1149,15 +1149,16 @@
         "RA-012"
       ],
       "input_files": [
-        "blender/blockout/mascote_sculpt_v06.blend",
+        "blender/blockout/mascote_sculpt_v07_2.blend",
         "engineering/specifications/anatomy_regions.json",
         "engineering/specifications/face_details.json",
         "docs/decisions/USER_DECISIONS.md",
         "docs/decisions/briefing_body_details.md"
       ],
       "editable_files": [
-        "nova versão BLEND, sem sobrescrever V1–V6",
-        "scripts/sculpt_v07/ ou versão sucessora"
+        "blender/blockout/mascote_sculpt_v08.blend",
+        "scripts/sculpt_v08/",
+        "engineering/specifications/body_details.json"
       ],
       "protected_files": [
         "blender/blockout/mascote_blockout_v01.blend",
@@ -1165,7 +1166,10 @@
         "blender/blockout/mascote_sculpt_v03.blend",
         "blender/blockout/mascote_sculpt_v04.blend",
         "blender/blockout/mascote_sculpt_v05.blend",
-        "blender/blockout/mascote_sculpt_v06.blend"
+        "blender/blockout/mascote_sculpt_v06.blend",
+        "blender/blockout/mascote_sculpt_v07.blend",
+        "blender/blockout/mascote_sculpt_v07_2.blend",
+        "engineering/interfaces/body_interfaces.json"
       ],
       "editable_regions": [
         "TORSO-CHEST",
@@ -1175,7 +1179,9 @@
         "HAND",
         "LEG-THIGH",
         "LEG-KNEE",
-        "LEG-CALF"
+        "LEG-CALF",
+        "CLOTH-SHIRT",
+        "CLOTH-SHORTS"
       ],
       "protected_regions": [
         "HEAD-CRANIUM",
@@ -1187,8 +1193,6 @@
         "HEAD-JAW",
         "HEAD-MOUTH",
         "HEAD-TEETH",
-        "CLOTH-SHIRT",
-        "CLOTH-SHORTS",
         "CLOTH-SOCKS",
         "CLEAT",
         "TAIL",
@@ -1225,7 +1229,7 @@
         "falha geométrica crítica"
       ],
       "handoff_target": "usuário e GPT Work",
-      "objective": "Braços, mãos, tronco e pernas com anatomia volumétrica e detalhe máximo imprimível; script lê body_details.json com R/P, enabled e intensity.",
+      "objective": "Braços, mãos, tronco e pernas com anatomia volumétrica e detalhe máximo imprimível; script lê body_details.json com R/P, enabled e intensity. Camisa e short: o volume muda só onde o músculo precisa aparecer.",
       "completion_criteria": [
         "substituir G2-04/05/06; volumes primários e secundários legíveis"
       ],
@@ -1233,7 +1237,12 @@
         "REF-002",
         "REF-003"
       ],
-      "status": "planned"
+      "status": "approved",
+      "decisions": [
+        "UD-022",
+        "UD-023",
+        "UD-024"
+      ]
     },
     {
       "task_id": "G2-15",
@@ -1421,7 +1430,7 @@
         "falha geométrica crítica"
       ],
       "handoff_target": "usuário e GPT Work",
-      "objective": "Raiz no short, descida central na vista traseira e gancho para trás e cima no perfil; sem alterar cabeça V6.",
+      "objective": "Raiz no short, descida central na vista traseira e gancho para trás e cima no perfil; sem alterar cabeça V6. Registrado na aprovação da V7.2: de perfil, o gancho da cauda perdeu um pouco da leitura em lua da REF-003.",
       "completion_criteria": [
         "cauda aprovada em frente/trás/perfis, folgas revalidadas; substitui G2-09"
       ],

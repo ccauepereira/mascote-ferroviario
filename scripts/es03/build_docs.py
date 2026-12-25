@@ -2,7 +2,7 @@
 
 python3 scripts/es03/build_docs.py
 Fontes: anatomy_regions.json, backlog_g2.json, v02_findings.csv, unresolved_conflicts.csv,
-v02_deviations.csv, face_details.json, expression_measures.csv. Não edite as saídas à mão.
+v02_deviations.csv, face_details.json, body_details.json, expression_measures.csv. Não edite as saídas à mão.
 """
 import csv
 import io
@@ -70,6 +70,23 @@ def face_details(root):
     text += table(['ID', 'Medida', 'Referência', 'Vista', 'Valor', 'Unidade', 'Tolerância', 'Mínimo', 'Eixos'],
                   [[m['measure_id'], m['name'], m['ref_id'], m['view'], m['reference_value'], m['unit'], '±'+m['tolerance'],
                     m['minimum'] or '—', m['frame']] for m in rows(root, 'engineering/measurements/expression_measures.csv')])
+    return text.rstrip()+'\n'
+
+
+def body_details(root):
+    doc = data(root, 'engineering/specifications/body_details.json')
+    size = lambda v: '—' if v is None else f'{v:g}'
+    text = NOTE+('# Detalhes do corpo\n\nCatálogo da tarefa '+doc['task_id']+', lido por `scripts/sculpt_v08/`. Fonte: '
+                 '[body_details.json](../../engineering/specifications/body_details.json). R vem da referência; B é do briefing '
+                 f'aprovado ({doc["approved_by"]}).\n\n{doc["rule"]} {doc["coordinate_system"]}\n\n'
+                 'Para ajustar sem refazer, mude `enabled` ou `intensity` e rode `scripts/sculpt_v08/build.py`. O tamanho medido na '
+                 'malha fica em [reports/sculpt_v08_validation.md](../../reports/sculpt_v08_validation.md).\n\n')
+    for tier in ('primary', 'secondary', 'tertiary'):
+        own = [d for d in doc['details'] if d['tier'] == tier]
+        text += f'## {TIER[tier]}\n\n'+table(
+            ['ID', 'Detalhe', 'Região', 'Fase', 'Descrição', 'Parâmetro', 'Ligado', 'Intensidade', 'Relevo alvo (mm)', 'Largura alvo (mm)', 'Verificação'],
+            [[d['id'], d['name'], d['region_id'], d['phase'], d['description'], d['parameter'], 'sim' if d['enabled'] else 'não',
+              f'{d["intensity"]:g}', size(d['target_depth_mm']), size(d['target_width_mm']), d['verification']] for d in own])+'\n'
     return text.rstrip()+'\n'
 
 
@@ -167,6 +184,7 @@ def outputs(root):
     out[DOCS+'BACKLOG_G3_G4.md'] = text.rstrip()+'\n'
 
     out[DOCS+'FACE_DETAILS.md'] = face_details(root)
+    out[DOCS+'BODY_DETAILS.md'] = body_details(root)
 
     status, mapping = [], []
     for r in regions:

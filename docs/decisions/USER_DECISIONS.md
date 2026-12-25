@@ -27,6 +27,9 @@ Registro das decisões que o usuário tomou em conversa. Ordem de autoridade do 
 | UD-019 | **Topo da base com o desenho completo do escudo, com as cores e as letras "FAC" como na foto**, sem a estrela. Nada pintado à mão: as cores saem da impressora (UD-018). | G3-02, G3-03 |
 | UD-020 | **A plaquinha do peito leva as duas estrelas**, como no escudo oficial. A base continua sem estrela (UD-010). | G2-15, G3-03 |
 | UD-021 | **Caminho da cauda que concilia as duas referências**: raiz aprovada no meio, logo abaixo do cós; desce pelo centro das costas (REF-003); o gancho desvia para o lado esquerdo anatômico (X−), para trás e para cima; de frente, a ponta aparece por fora da perna esquerda (REF-002), entre a altura da bainha do short e a do meião. Nada da cauda entre as pernas na vista de frente. Substitui a escolha anterior de seguir só a REF-003. | G2-13 (revisão 2), G2-16, G3-06 |
+| UD-022 | **Palmas na mesma cor do braço** (B3 descartado); o braço continua peça de uma cor. | G2-14, G3-01 |
+| UD-023 | **Nadadeira do antebraço (B4) marcante, mas robusta para impressão.** | G2-14, G3 |
+| UD-024 | **Veias no nível de fisiculturista.** | G2-14 |
 
 ## Decisões anteriores já registradas em outros arquivos
 
@@ -37,4 +40,6 @@ Registro das decisões que o usuário tomou em conversa. Ordem de autoridade do 
 - V6 (G2-12) aprovada visualmente; V6 protegida. Fecha F-001, F-002, F-005, F-007 e F-008.
 - Contorno da V7 (G2-13) aprovado, exceto a cauda; a correção é a revisão 2 (V7.2).
 - V7.2 aprovada em 25/12/2026: a G2-13 está concluída e `body_interfaces.json` está congelado.
+- V8 (G2-14, musculatura e mãos) aprovada em 25/12/2026; V8 protegida.
+- Na aprovação da V7.2 ficou registrado, para a G2-16: de perfil, o gancho da cauda perdeu um pouco da leitura em lua da REF-003. A cauda não muda antes disso.
 - Limites PC-002 (ponta do focinho até Y 40) e PC-003 (profundidade da cabeça sem a nadadeira, até 66 mm).
