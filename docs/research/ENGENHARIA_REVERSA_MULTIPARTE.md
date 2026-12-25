@@ -106,7 +106,7 @@ Fortaleza (mesma AD5X do teu pai) corta a purga para 30% do padrão.
 | Dentes, gengiva/boca, olhos | **Pecinhas de uma cor** encaixadas na cabeça cinza | Flamengo |
 | Pupila | Pintada à mão (UD-018) | — |
 | Meiões | **Anéis empilhados** (corpo branco + listra preta + listra vermelha) | Flamengo, Santa Cruz |
-| Braços, mãos, pernas, cabeça, cauda | Peças cinza de uma cor | todos |
+| Braços, mãos, pernas, cabeça | Peças cinza de uma cor | todos |
 | Base | **Corpo em uma cor + topo colorido em camadas** (ou multicolor fino) | Fortaleza / Santa Cruz |
 | Conectores | **Pinos quadrados**, folga inicial **0,4 mm no diâmetro** | média dos quatro |
 | Fatiamento | 0,16 mm, 2 paredes (3 em peça com encaixe), 10–15% gyroid, árvore, purga no suporte | média dos quatro |
@@ -118,7 +118,7 @@ duas fatias. Isso não é problema: a plaquinha, colada depois, **trava as duas 
 
 ## 3. Plano do G3 — multiparte do Ferroviário
 
-**Entradas:** V9.1 aprovada (com a cauda de tubarão e o escudo menor), PARTS-01 (meião, chuteira,
+**Entradas:** V9.1 aprovada (sem cauda, UD-034, e com o escudo do peito menor, UD-035), PARTS-01 (meião, chuteira,
 base), cubo de purga pesado nas duas máquinas, este relatório.
 **Regra:** a aparência da V9.1 não muda; só se corta, encaixa e otimiza. V6 e V8 seguem protegidas.
 
@@ -137,19 +137,18 @@ Proposta inicial (~35 peças):
 | Pernas | perna E/D (2) | cinza |
 | Meiões | anéis (2 × 3) | branco, preto, vermelho |
 | Chuteiras | chuteira E/D (2), cadarço se separar | preto |
-| Cauda | cauda de tubarão (1) | cinza |
 | Base | corpo (1) + camadas do topo (por cor) | preto + cores do escudo |
 
 \* cor da boca conforme a referência (C-MOUTH-001).
 
 ### G3-02 · Cortes (Claude Code)
 - Corta o tronco nas divisas planas que a G2-15 já deixou prontas.
-- Corta a perna no topo do meião; separa cabeça, braços, cauda.
+- Corta a perna no topo do meião; separa cabeça e braços.
 - Abre o encaixe da cabeça (boca, olhos, garganta) **sem mudar a expressão** (validador compara com a V6).
 
 ### G3-03 · Conectores e encaixes (Claude Code)
 - **Pino central quadrado** atravessando as 5 fatias do tronco e entrando no short (~10 mm, 45–50 mm).
-- Pinos quadrados: pescoço, ombros, quadril→pernas, perna→meião, meião→chuteira, cauda→costas.
+- Pinos quadrados: pescoço, ombros, quadril→pernas, perna→meião, meião→chuteira.
 - Anéis dos meiões e punhos com furo quadrado ou triangular (antirrotação).
 - Plaquinhas: rebaixo com o mesmo contorno, folga 0,05–0,1 mm por lado.
 - **Folga parametrizada** (padrão 0,4 mm no diâmetro) para ajustar depois do teste sem refazer.
