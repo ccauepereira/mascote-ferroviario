@@ -17,7 +17,6 @@ Fonte: [backlog_g3_g4.json](../../engineering/specifications/backlog_g3_g4.json)
 | Estado | planned |
 | Parar se | alteração indevida de V1–V6; decisão humana bloqueadora; ausência de medição essencial para afirmar aprovação |
 
-
 ## G3-02 — Base em formato de escudo
 
 | Campo | Conteúdo |
@@ -57,7 +56,6 @@ Fonte: [backlog_g3_g4.json](../../engineering/specifications/backlog_g3_g4.json)
 | Estado | planned |
 | Parar se | alteração indevida de V1–V6; decisão humana bloqueadora; ausência de medição essencial para afirmar aprovação; proposta de alteração à cabeça V6 ou interface V7.2 frozen sem autorização formal |
 
-
 ## G3-06a — Cupons de calibração de conectores
 
 | Campo | Conteúdo |
@@ -84,7 +82,6 @@ Fonte: [backlog_g3_g4.json](../../engineering/specifications/backlog_g3_g4.json)
 | Estado | planned |
 | Parar se | alteração indevida de V1–V6; decisão humana bloqueadora; ausência de medição essencial para afirmar aprovação |
 
-
 ## G3-06c — Conectores parametrizados
 
 | Campo | Conteúdo |
@@ -97,7 +94,6 @@ Fonte: [backlog_g3_g4.json](../../engineering/specifications/backlog_g3_g4.json)
 | Objetivo | Gerar conectores por script a partir de folgas efetivamente medidas nos cupons, em geometrias autorizadas e versões novas; incluir opções modulares de garganta, olhos e dentes somente após aprovação da alteração geométrica, sem editar V6 nem descongelar V7.2. |
 | Estado | planned |
 | Parar se | alteração indevida de V1–V6; decisão humana bloqueadora; ausência de medição essencial para afirmar aprovação; alteração de geometria V6 ou interfaces frozen V7.2 sem revisão e aprovação |
-
 
 ## G3-06d — Teste de montagem a seco
 
@@ -125,7 +121,6 @@ Fonte: [backlog_g3_g4.json](../../engineering/specifications/backlog_g3_g4.json)
 | Estado | planned |
 | Parar se | alteração indevida de V1–V6; decisão humana bloqueadora; ausência de medição essencial para afirmar aprovação |
 
-
 ## G4-01 — Malhas de produção
 
 | Campo | Conteúdo |
@@ -151,7 +146,6 @@ Fonte: [backlog_g3_g4.json](../../engineering/specifications/backlog_g3_g4.json)
 | Objetivo | Fatiar os cenários autorizados por máquina, aferir massa útil, suportes, purga, tempo, custo e trabalho de montagem; selecionar a menor solução de custo total que mantenha identidade e montagem aceitáveis, sem presumir vinte peças fixas. |
 | Estado | planned |
 | Parar se | alteração indevida de V1–V6; decisão humana bloqueadora; ausência de medição essencial para afirmar aprovação |
-
 
 ## G4-03 — Impressões de teste
 
