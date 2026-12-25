@@ -22,9 +22,9 @@ Para a impressão de teste (G4). Nada é colado até a última linha da tabela. 
 | 8 | Braço → punho | na direção do braço | mão na altura certa; braço não gira | sim |
 | 9 | Fatia 5 → fatia 4 | de cima | divisa branca e vermelha contínua | sim |
 | 10 | Olhos → cabeça | pela frente, na direção do olhar | borda da pálpebra encostada | sim |
-| 11 | Arcada de cima | pela boca: recuar, subir | encosto local de até 0,2 mm; lixar onde marcar | sim |
+| 11 | Arcada de cima | pela boca: recuar, subir | encosto local de até 0,15 mm; lixar se marcar | sim |
 | 12 | Língua | pela boca | encosta no assoalho e no fundo | sim |
-| 13 | Arcada de baixo | pela boca, inclinada cerca de 4° | encosto local de até 0,3 mm nas pontas de trás; lixar onde marcar | sim |
+| 13 | Arcada de baixo | pela boca, reta, cerca de 2 mm acima do lugar; recuar e descer | encosto local de até 0,15 mm; não torcer, lixar se marcar | sim |
 | 14 | Garganta → cabeça | por baixo | rente ao corte do pescoço | sim |
 | 15 | Pino do pescoço → cabeça → fatia 5 | de cima | cabeça assenta na gola em toda a volta e não gira | sim |
 | 16 | Plaquinhas do peito e do short | de frente | rente ao rebaixo; estrelas separadas entram com a mesma folga | sim |

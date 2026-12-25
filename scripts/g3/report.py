@@ -5,6 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CHECKS = Path(os.environ['G3_CACHE'])/'checks'
+if (ROOT/'blender/production/g3_v02.blend').exists():
+    raise SystemExit('reports/g3_geometria.md é o registro da g3_v01; o da g3_v02 sai de report_07_08.py')
 JOINTS = json.loads((ROOT/'engineering/specifications/g3_joints.json').read_text(encoding='utf-8'))
 data = {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in sorted(CHECKS.glob('*.json'))}
 need = ['pecas', 'montagem', 'estabilidade', 'expressao', 'sabotagem', *['interferencia_'+k for k in ('D', 'E', 'centro')],

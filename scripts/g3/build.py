@@ -4,7 +4,7 @@
     ... -- tronco      ... -- membro_D (e membro_E, short)      ... -- cabeca      ... -- pe_D      ... -- juntar
 
 Etapas e memória: cada uma guarda as peças em G3_CACHE (pasta fora do git) e usa menos de 2 GB. `juntar` grava
-blender/production/g3_v01.blend. A base sai de plinth.py: deriva do escudo e fica fora do git.
+blender/production/g3_v02.blend. A base sai de plinth.py: deriva do escudo e fica fora do git.
 """
 import json
 import math
@@ -25,22 +25,26 @@ import solid as K  # noqa: E402
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT/'scripts/sculpt_v09')]
 import cells  # noqa: E402
+import crest  # noqa: E402
 import emblems  # noqa: E402
 import generator  # noqa: E402
 
 V91, PARTS = ROOT/'blender/blockout/mascote_sculpt_v09_1.blend', ROOT/'blender/parts/parts_01/parts_01.blend'
-OUT = ROOT/'blender/production/g3_v01.blend'
+OUT = ROOT/'blender/production/g3_v02.blend'
 CACHE = Path(os.environ['G3_CACHE'])
 JOINTS = json.loads((ROOT/'engineering/specifications/g3_joints.json').read_text(encoding='utf-8'))
 FIT, CLEAR = JOINTS['contour_clearance_per_side_mm'], JOINTS['pin_clearance_mm']
+CREST = json.loads((ROOT/'engineering/specifications/g3_emblems.json').read_text(encoding='utf-8'))
 FLAP = 3.0                      # espessura da aba da fatia vermelha atrás do escudo
 SHIRT, SHORTS, HEAD = 'Camisa • caixa torácica', 'Shorts • pelve e coxas', 'Cabeça • focinho e mandíbula'
 START = time.time()
 
 
 # ------------------------------------------------------------------ entrada e saída
-def raw(name):
-    v, f = pickle.loads((CACHE/'malhas'/(name+'.pkl')).read_bytes())
+def raw(name, v91=False):
+    """Malha de origem: a do G3 (o short com o escudo da UD-036), se houver; com v91=True, sempre a da V9.1."""
+    path = CACHE/'malhas_g3'/(name+'.pkl')
+    v, f = pickle.loads((CACHE/'malhas'/(name+'.pkl') if v91 or not path.is_file() else path).read_bytes())
     return v, K.triangles(f)
 
 
@@ -91,10 +95,62 @@ def meshes():
 
 
 # ------------------------------------------------------------------ plaquinhas (G3-03)
-def emblem(name):
-    spec = next(e for e in generator.load()['emblems'] if e['emblem_id'] == name)
-    frame = json.loads((CACHE/'meta.json').read_text(encoding='utf-8'))['assento'][name]
-    return emblems.Emblem(spec, frame, emblems.paths())
+def emblem_specs():
+    """As plaquinhas do color_map (V9.1) com as trocas do G3."""
+    cmap = generator.load()
+    for e in cmap['emblems']:
+        e.update(CREST['emblems'].get(e['emblem_id'], {}))
+    return cmap
+
+
+def drawing(name):
+    svg = emblems.paths()
+    return crest.reinforced(svg, CREST['reinforcement']) if name == 'escudo_short' else svg
+
+
+def emblem(name, v91=False):
+    spec = next(e for e in (generator.load() if v91 else emblem_specs())['emblems'] if e['emblem_id'] == name)
+    seats = json.loads((CACHE/'meta.json').read_text(encoding='utf-8'))['assento']
+    if not v91:
+        seats.update(json.loads((CACHE/'malhas_g3/assento.json').read_text(encoding='utf-8')))
+    return emblems.Emblem(spec, seats[name], emblems.paths() if v91 else drawing(name))
+
+
+def star_place(spec, roll):
+    """Centro da estrela no plano do escudo, já com a inclinação dele: `beside_crest_mm` é (para o lado, para cima)."""
+    (x, y), a = spec['beside_crest_mm'], math.radians(roll)
+    return x*math.cos(a)-y*math.sin(a), x*math.sin(a)+y*math.cos(a)
+
+
+def short_crest():
+    """O short da V8 com a receita da V9 e o escudo da UD-036: bordas iguais às da V9.1, rebaixo e plaquinhas novos."""
+    import importlib.util
+    sys.path[:0] = [str(ROOT/'scripts'/n) for n in ('sculpt_v08', 'sculpt_v07', 'sculpt_v06')]+[str(ROOT/'scripts')]
+    how = importlib.util.spec_from_file_location('build_v09', ROOT/'scripts/sculpt_v09/build.py')
+    v9 = importlib.util.module_from_spec(how)
+    how.loader.exec_module(v9)
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT/'blender/blockout/mascote_sculpt_v08.blend'))
+    cmap, svg = emblem_specs(), drawing('escudo_short')
+    whole = cmap['emblems']                                # primeiro só o escudo; as estrelas usam o plano e o eixo dele
+    cmap['emblems'] = [e for e in whole if e['emblem_id'] == 'escudo_short']
+    crest_mark = emblems.Emblem(cmap['emblems'][0], v9.garment(SHORTS, cmap, svg)[3]['escudo_short'], svg)
+    cmap['emblems'] = whole
+    for e in whole:
+        if e['object_id'] == SHORTS and 'beside_crest_mm' in e:
+            u, v = star_place(e, crest_mark.spec['roll_deg'])
+            at = crest_mark.at(u, v, crest_mark.height(0, 0))
+            e['seat_with'] = {'n': list(crest_mark.n), 'at': list(at)}
+            e['front_xz_mm'] = [round(at.x, 2), round(at.z, 2)]
+    verts, tris, plaques, frames = v9.garment(SHORTS, cmap, svg)
+    out = CACHE/'malhas_g3'
+    out.mkdir(parents=True, exist_ok=True)
+    (out/(SHORTS+'.pkl')).write_bytes(pickle.dumps((verts, tris), -1))
+    for name, colors in plaques.items():
+        for color, mesh in colors.items():
+            (out/f'{name}_{color}.pkl').write_bytes(pickle.dumps(mesh, -1))
+    (out/'assento.json').write_text(json.dumps(frames), encoding='utf-8')
+    e = emblem('escudo_short')
+    print('traços do escudo do short (mm):', crest.strokes(drawing('escudo_short'), e.spec['scale_mm_per_unit']), flush=True)
 
 
 def grown(loop, d):
@@ -190,13 +246,13 @@ def shorts():
     plaque('plaquinha_short', ['escudo_short', 'estrela_short_D', 'estrela_short_E'])
 
 
-def arch(gum, head, way):
+def arch(gum, head, way, limit, trim):
     """Trilho vertical embutido no eixo da gengiva: (sólido, sólido com folga). `way` = +1 entra para cima, −1 para baixo."""
     cy = sum(sorted(v[1] for v in gum[0])[:200])/200-3
     rows = {}
     for x, y, z in gum[0]:
         rows.setdefault(round(math.atan2(x, y-cy)/.09), []).append((x, y, z))
-    line = [tuple((min(p[k] for p in r)+max(p[k] for p in r))/2 for k in range(3)) for _, r in sorted(rows.items()) if len(r) > 8][3:-3]
+    line = [tuple((min(p[k] for p in r)+max(p[k] for p in r))/2 for k in range(3)) for _, r in sorted(rows.items()) if len(r) > 8][trim:-trim]
     body = K.tree(head)
     deep = []
     for x, y, z in line:
@@ -208,7 +264,7 @@ def arch(gum, head, way):
             hits.append((abs(h.z-z), n.z*way))
             at = h+Vector((0, 0, way*1e-3))
         leave = next((d for d, n in hits if n > 0), 0)    # onde o trilho sairia do outro lado da cabeça
-        deep.append(max(.25, min(2.4, leave-JOINTS['minimum_wall_mm']-FIT-.15)))
+        deep.append(max(.25, min(limit, leave-JOINTS['minimum_wall_mm']-FIT-.15)))
     deep = [min(deep[max(0, i-2):i+3]) for i in range(len(deep))]
 
     def rail(half, extra, early):
@@ -300,10 +356,23 @@ def throat():
     keep('lingua', K.minus(tongue, near(tongue)), 'vermelho_escuro')
 
 
+def eased(solid, gap, x, y, z, seen):
+    """Recua em `gap` mm a parede de fora das duas pontas de trás da arcada, só na parte escondida (faixas em joints.py).
+    Depende só da posição: as duas cores continuam casadas."""
+    def ramp(v, a, b):
+        t = max(0.0, min(1.0, (v-a)/(b-a)))
+        return t*t*(3-2*t)
+    out = []
+    for a, b, c in solid[0]:
+        w = ramp(abs(a), *x)*ramp(b, *y)*ramp(c, *z[:2])*(1-ramp(c, *z[2:]))*(1-ramp(c+1.5*(b-13), *seen))
+        out.append((a-math.copysign(gap*w, a), b, c))
+    return out, solid[1]
+
+
 def gums(name, gum, teeth, way):
     g, d = K.tidy(raw(gum)), K.tidy(raw(teeth))
-    skull = near(g)
-    rail, hollow = arch(g, skull, way)
+    skull, ease = near(g), JOINTS['rails'][name].get('ease')
+    rail, hollow = arch(g, skull, way, JOINTS['rails'][name]['limit'], JOINTS['rails'][name]['trim'])
     out = K.volume(*K.minus(rail, skull, g))               # o trilho não pode aparecer fora da gengiva
     print(f'{name}: trilho {K.volume(*rail):.1f} mm³, {out:.3f} mm³ à vista', flush=True)
     carved = K.minus(skull, hollow)
@@ -314,9 +383,16 @@ def gums(name, gum, teeth, way):
     print(f'{name}: gengiva à vista {K.volume(*bead):.1f}, com o trilho {K.volume(*both):.1f}, sem os dentes {K.volume(*red):.1f} mm³', flush=True)
     lost = [p for p in K.pieces(red) if abs(K.volume(*p)) < .02]
     print(f'{name}: {len(white)} dentes; {len(lost)} lascas vermelhas fora, {sum(abs(K.volume(*p)) for p in lost):.4f} mm³', flush=True)
-    keep(name, K.merge(*[p for p in K.pieces(red) if abs(K.volume(*p)) >= .02]), 'vermelho_escuro')
-    keep(name, K.merge(*white), 'branco')
+    red, white = K.merge(*[p for p in K.pieces(red) if abs(K.volume(*p)) >= .02]), K.merge(*white)
+    if ease:
+        red, white = eased(red, **ease), eased(white, **ease)
+    keep(name, red, 'vermelho_escuro')
+    keep(name, white, 'branco')
     pocket(name, hollow)
+    if ease:                                               # alívio na cabeça, escondido embaixo do último dente de cada lado, para onde a base dele recuou
+        for side in (1, -1):
+            a, b = (Vector((side*p[0], *p[1:])) for p in JOINTS['rails'][name]['relief_line'])
+            pocket(f'{name}_alivio_{"DE"[side < 0]}', K.box((a+b)/2, (.8, .8, (b-a).length), K.frame(b-a)))
 
 
 def eye(t):
@@ -337,7 +413,10 @@ def head():
     body = K.minus(whole, K.crop(raw(SHIRT), K.bounds(whole)))
     for path in sorted((CACHE/'rebaixos').glob('*.pkl')):
         body = K.minus(body, pickle.loads(path.read_bytes()))
-    keep('cabeca', drill('cabeca', body), 'cinza')
+    parts = K.pieces(drill('cabeca', body))
+    lost = [p for p in parts if abs(K.volume(*p)) < .02]    # lascas soltas entre o canal e o alívio da arcada
+    print(f'cabeca: {len(lost)} lascas soltas fora, {sum(abs(K.volume(*p)) for p in lost):.5f} mm³', flush=True)
+    keep('cabeca', K.merge(*[p for p in parts if abs(K.volume(*p)) >= .02]), 'cinza')
 
 
 def shoes(sides):
@@ -383,13 +462,14 @@ def reread(path):
     return count, K.unbalanced([t for t in tris if len(set(t)) == 3])
 
 
-STL, PRIVATE = ROOT/'fabrication/g3/stl', ROOT/'references/private/g3'
+FIRST, STL, PRIVATE = ROOT/'fabrication/g3/stl', ROOT/'fabrication/g3/stl_v02', ROOT/'references/private/g3'
 
 
 def export():
-    """Um STL por peça e cor, nas coordenadas do projeto; os cupons já na mesa. O que leva o escudo não vai para o git."""
+    """Um STL por peça e cor, nas coordenadas do projeto; o que leva o escudo não vai para o git. A pasta da v01 não é tocada:
+    na stl_v02 ficam só as peças que mudaram."""
     STL.mkdir(parents=True, exist_ok=True)
-    total = 0
+    total, same = 0, 0
     for path in sorted((CACHE/'pecas').glob('*.pkl')):
         name = path.stem.replace('@qualquer', '').replace('@', '_').replace('antepé', 'antepe')+'.stl'
         solid = pickle.loads(path.read_bytes())
@@ -398,11 +478,14 @@ def export():
         total += (STL/name).stat().st_size
         if count != len(solid[1]) or bad:
             raise SystemExit(f'{name}: relido com {count} triângulos e {bad} arestas abertas')
-    print(f'{len(list(STL.glob("*.stl")))} STLs, {total/1e6:.0f} MB, todos fechados na releitura', flush=True)
+        if (FIRST/name).is_file() and (FIRST/name).read_bytes() == (STL/name).read_bytes():
+            (STL/name).unlink()
+            same += 1
+    print(f'{total/1e6:.0f} MB, todos fechados na releitura; {same} iguais aos da v01, mudaram: {sorted(p.name for p in STL.glob("*.stl"))}', flush=True)
 
 
 def assemble():
-    """blender/production/g3_v01.blend, sem a base; a base, que deriva do escudo, vai para references/private/g3/base.blend."""
+    """blender/production/g3_v02.blend, sem a base; a base, que deriva do escudo, vai para references/private/g3/base.blend."""
     cmap = generator.load()
     meta = json.loads((CACHE/'meta.json').read_text(encoding='utf-8'))
     for base in (False, True):
@@ -431,6 +514,8 @@ def assemble():
                 o.location.x = 120
                 o.hide_render = True
         target = PRIVATE/'base.blend' if base else OUT
+        if base and target.is_file():                      # a base não mudou desde a v01
+            continue
         target.parent.mkdir(parents=True, exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=str(target), compress=True)
         print(target.relative_to(ROOT), f'{target.stat().st_size/1e6:.0f} MB', flush=True)
@@ -438,7 +523,7 @@ def assemble():
 
 if __name__ == '__main__':
     step = sys.argv[sys.argv.index('--')+1]
-    {'malhas': meshes, 'tronco': torso, 'membro_D': lambda: limb('D'), 'membro_E': lambda: limb('E'), 'short': shorts, 'cabeca': head, 'garganta': throat,
+    {'malhas': meshes, 'escudo': short_crest, 'tronco': torso, 'membro_D': lambda: limb('D'), 'membro_E': lambda: limb('E'), 'short': shorts, 'cabeca': head, 'garganta': throat,
      'arcada_sup': lambda: gums('arcada_superior', 'Gengiva superior', 'Dentes superiores', 1),
      'arcada_inf': lambda: gums('arcada_inferior', 'Gengiva inferior', 'Dentes inferiores', -1),
      'olhos': lambda: (eye('D'), eye('E')), 'pe_D': lambda: shoes('D'), 'pe_E': lambda: shoes('E'), 'pinos': pins, 'juntar': assemble, 'stl': export,

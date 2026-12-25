@@ -1,0 +1,14 @@
+{
+ "schema_version": "1.0.0",
+ "task": "G3-03",
+ "source_decision": ["UD-036"],
+ "note": "Só o escudo do short, só no G3. O color_map.json descreve a V9.1 e não muda. Ponta de baixo do escudo no mesmo lugar da V9.1; ele cresce para cima e para os lados, para ficar acima da costura da bainha (UD-033). As estrelas usam o plano e o eixo do escudo: beside_crest_mm é a distância do centro dele, para o lado (direita de quem olha) e para cima.",
+ "width_mm": 13.5,
+ "minimum_stroke_mm": 0.45,
+ "reinforcement": {"outline_out_units": 2.044, "letters_units": [0.6, 1.05], "a_counter_scale": 0.59},
+ "emblems": {
+  "escudo_short": {"scale_mm_per_unit": 0.08079, "front_xz_mm": [-23.9, 78.8], "seat_degree": 4},
+  "estrela_short_D": {"scale_mm_per_unit": 0.08079, "beside_crest_mm": [-2.5, 8.9]},
+  "estrela_short_E": {"scale_mm_per_unit": 0.08079, "beside_crest_mm": [2.5, 8.9]}
+ }
+}

@@ -7,6 +7,49 @@
  "contour_clearance_per_side_mm": 0.1,
  "end_clearance_mm": 0.4,
  "minimum_wall_mm": 1.2,
+ "rails": {
+  "arcada_superior": {
+   "limit": 2.4,
+   "trim": 3
+  },
+  "arcada_inferior": {
+   "limit": 1.2,
+   "trim": 3,
+   "ease": {
+    "gap": 0.4,
+    "x": [
+     10.2,
+     11.0
+    ],
+    "y": [
+     10.1,
+     10.9
+    ],
+    "z": [
+     155.6,
+     156.4,
+     160.6,
+     161.1
+    ],
+    "seen": [
+     158.6,
+     159.2
+    ]
+   },
+   "relief_line": [
+    [
+     10.2,
+     13.5,
+     157.9
+    ],
+    [
+     11.3,
+     11.3,
+     160.7
+    ]
+   ]
+  }
+ },
  "pins": [
   {
    "id": "pino_central",

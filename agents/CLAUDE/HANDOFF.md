@@ -4,34 +4,34 @@
 Claude Code.
 
 ## Tarefa concluída
-G3-04, G3-06, G3-03, G3-02 e G3-05: geometria de produção (g3_v01), feita da V9.1 e da PARTS-01. **Aguarda aprovação do usuário; sem merge.** A V9.1 (G2-15.2) continua sendo a última versão aprovada. O gate G2 continua aberto.
+Ajustes do G3, G3-07 (massa) e G3-08 (3MF mestre e manual), sobre a g3_v02. **Aguarda aprovação do usuário; sem merge.** A V9.1 (G2-15.2) continua sendo a última versão aprovada da escultura. O gate G2 continua aberto.
 
 ## Branch e commit de entrega
 feat/g3-geometria, criada da main em 79bfa2c. Sem merge.
 
 ## Versão da malha
-blender/production/g3_v01.blend e fabrication/g3/stl/ (um STL por peça e cor, mais 3 cupons), gerados por scripts/g3/run.sh a partir da V9.1 e da PARTS-01. A base fica só em references/private/g3/, e os STLs da base e das plaquinhas só neste computador (.gitignore).
+blender/production/g3_v02.blend, gerado por scripts/g3/run.sh. fabrication/g3/stl_v02/ tem só as peças que mudaram (cabeça, short, perna esquerda, arcada de baixo e plaquinha do short); as outras seguem em fabrication/g3/stl/. O 3MF mestre, a base e os STLs com o escudo ficam só neste computador (references/private/g3/ e .gitignore).
 
 ## Arquivos alterados
-Novos: blender/production/g3_v01.blend, scripts/g3/, fabrication/g3/stl/, engineering/specifications/g3_joints.json, docs/g3/ROTEIRO_MONTAGEM_A_SECO.md, inspection/g3_v01/ e reports/g3_geometria.md. Atualizados: .gitignore, docs/roadmap/ROADMAP.md e agents/CLAUDE/.
+Novos: blender/production/g3_v02.blend, fabrication/g3/stl_v02/, engineering/specifications/g3_emblems.json e g3_plates.json, scripts/g3/ (crest.py, ad5x.py, project.py, plates_image.py, manual.py, report_07_08.py), docs/g3/MANUAL_OPERADOR.md, inspection/g3_v02/ e reports/g3_07_08.md. Atualizados: scripts/g3/, scripts/sculpt_v09/emblems.py (opção usada só no G3), engineering/specifications/g3_joints.json, docs/g3/ROTEIRO_MONTAGEM_A_SECO.md, docs/decisions/USER_DECISIONS.md, docs/roadmap/ROADMAP.md, .gitignore e agents/CLAUDE/.
 
 ## Regiões modificadas
-Nenhuma superfície à vista fora das juntas. Todas as regiões foram cortadas em peças; a boca virou quatro módulos (DCLAUDE-047).
+Escudo do short e o assento dele (UD-036); trilho e base escondida das pontas da arcada de baixo, com o canal da cabeça. Nada mais à vista mudou.
 
 ## Regiões protegidas
-V1 a V9.1, PARTS-01 e body_interfaces.json não mudaram. Os desvios medidos em relação à V9.1 estão no relatório.
+V1 a V9.1, g3_v01, os STLs da v01, PARTS-01 e body_interfaces.json não mudaram. Os desvios medidos em relação à V9.1 estão no relatório.
 
 ## Requisitos envolvidos
-Decisões D1 a D8 da G3-01; UD-018, 019, 020, 025, 026, 027, 033, 034 e 035.
+Decisões D1 a D8 da G3-01; UD-018, 019, 020, 025, 026, 027, 033, 034, 035 e 036.
 
 ## Testes executados
-scripts/g3/run.sh conferir e sabotar em Blender 4.0.2; tests/es03; scripts/es03/validate_kit.py; scripts/check_agent_architecture.py.
+scripts/g3/run.sh conferir e sabotar em Blender 4.0.2; scripts/g3/project.py conferir (reabertura do 3MF, com sabotagem); tests/es03; scripts/es03/validate_kit.py; scripts/check_agent_architecture.py.
 
 ## Evidências disponíveis
-reports/g3_geometria.md, inspection/g3_v01/ e engineering/specifications/g3_joints.json. Da V9.1: reports/g2_15_2_client_adjustment.md e inspection/sculpt_v09_1/.
+reports/g3_07_08.md, inspection/g3_v02/, engineering/specifications/g3_plates.json. Da v01: reports/g3_geometria.md e inspection/g3_v01/.
 
 ## Problemas pendentes
-Aprovação do usuário. Folgas são hipóteses até o teste dos cupons. Massa é estimativa até o fatiamento (G3-07). Escudo do short com letras de 0,30 mm. Resistência do topo da base só no teste físico. Listras do punho vistas de perfil continuam em aberto.
+Aprovação do usuário. O 3MF ainda não foi aberto num fatiador. Suporte, purga e tempo a fatiar pelo operador; o teto de 300 g só se declara depois. Folgas são hipóteses até o teste dos cupons. Cubo de purga fora do repositório. Resistência do topo da base só no teste físico. Listras do punho vistas de perfil continuam em aberto.
 
 ### PARTS-01, concluída em paralelo
 Chuteiras, meiões e base em escudo, feitas nas interfaces congeladas e conferidas na V8. Relatório: reports/parts_01.md; medidas e verificações: engineering/specifications/parts_01.json. Decisões do usuário: UD-025 (mascote de costas para o "FAC", substitui a UD-017), UD-026 (base compacta) e UD-027 (meião liso).

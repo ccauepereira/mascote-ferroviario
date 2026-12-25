@@ -44,3 +44,5 @@ comparacoes_privadas/
 # G3: peças que levam o escudo do clube, só neste computador (a base e as plaquinhas).
 /fabrication/g3/stl/base_*
 /fabrication/g3/stl/plaquinha_*
+/fabrication/g3/stl_v02/base_*
+/fabrication/g3/stl_v02/plaquinha_*

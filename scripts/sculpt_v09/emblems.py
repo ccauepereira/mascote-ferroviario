@@ -128,6 +128,10 @@ class Emblem:
         """Referencial na normal média e o polinômio que acompanha a roupa."""
         x, z = self.spec['front_xz_mm']
         hit, normal, *_ = tree.ray_cast(Vector((x, 90, z)), Vector((0, -1, 0)))
+        beside = self.spec.get('seat_with')                # só no G3: a estrela usa o plano do escudo, em vez do próprio
+        if beside:
+            normal = Vector(beside['n'])
+            hit = tree.ray_cast(Vector(beside['at'])+30*normal, -normal)[0]
         self.o, self.n = hit, normal
         margin = self.spec['blend_mm']
         xs, ys = [p[0] for p in self.outer], [p[1] for p in self.outer]
@@ -138,7 +142,7 @@ class Emblem:
             self.right = self.up.cross(self.n)
             hits = [(p, *tree.ray_cast(self.at(*p, 30), -self.n)[:2]) for p in grid]
             mean = sum((q for *_, q in hits), Vector()).normalized()
-            if mean.angle(self.n) < 1e-4:
+            if beside or mean.angle(self.n) < 1e-4:
                 break
             self.n = mean
         self.size = max(max(map(abs, xs)), max(map(abs, ys)))

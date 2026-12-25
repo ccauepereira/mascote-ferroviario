@@ -26,6 +26,7 @@ case ${1:-} in
 construir)
   python3 scripts/g3/joints.py > /dev/null || exit 1
   together build malhas
+  together build escudo
   together build tronco short
   together build membro_D membro_E
   together build faixas vermelha punhos
@@ -41,7 +42,7 @@ conferir)
   together checks aparencia:tronco_E aparencia:pernas_D
   together checks aparencia:pernas_E expressao
   together checks encaixe:arcada_superior encaixe:arcada_inferior encaixe:lingua
-  together checks encaixe:olho_D encaixe:olho_E ;;
+  together checks encaixe:olho_D encaixe:olho_E escudo ;;
 sabotar)
   capped 1500M scripts/g3/sabotage.py || exit 1
   python3 scripts/g3/sabotage_check.py; exit $? ;;

@@ -1,6 +1,6 @@
 """Renders do G3 com as câmeras e luzes da V9. Nada é salvo no BLEND.
 
-blender -b blender/production/g3_v01.blend -P scripts/g3/render.py -- <pasta> <códigos> [largura]
+blender -b blender/production/g3_v02.blend -P scripts/g3/render.py -- <pasta> <códigos> [largura]
 Código 90: vista explodida. A base vem de references/private/g3/base.blend, se existir.
 """
 import json
@@ -41,6 +41,13 @@ def hook(views):
         for o in bpy.data.objects:
             if 'peca' in o:
                 o.location += Vector(move(o['peca']))
+        centers = {}                                       # para as etiquetas do manual (manual.py)
+        for o in bpy.data.objects:
+            if 'peca' in o and not o.hide_render:
+                v = [o.location+Vector(c) for c in o.bound_box]
+                centers.setdefault(o['peca'], []).append([sum(p[k] for p in v)/8 for k in range(3)])
+        Path(_args[0]).mkdir(parents=True, exist_ok=True)
+        (Path(_args[0])/'centros.json').write_text(json.dumps({n: c[0] for n, c in centers.items()}))
 
 
 import generator  # noqa: E402

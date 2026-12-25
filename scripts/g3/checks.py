@@ -288,6 +288,15 @@ def look(zone):
     (old, before), (new, after) = trees['antes'], trees['depois']
     dirs = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]+[(x, y, z) for x in (1, -1) for y in (1, -1) for z in (1, -1)]
     seen, worst, joint, wrong, moved, hidden, view = 0, 0.0, 0, {}, [], 0, {}
+    marks = [B.emblem(n, v91) for n in B.CREST['emblems'] for v91 in (True, False)]    # onde a UD-036 muda o short
+
+    def crest_zone(p):
+        for m in marks:
+            u, v, h = m.local(p)
+            if abs(h-m.height(u, v)) < 3 and max(abs(u), abs(v)) < m.size+3 and (m.inside(u, v) or B.emblems.distance((u, v), m.outer) < m.spec['blend_mm']+1):
+                return True
+        return False
+    changed = 0
     mid, traces = Vector([(a+b)/2 for a, b in box]), {}
     for d in dirs:
         w = -Vector(d).normalized()
@@ -298,6 +307,9 @@ def look(zone):
                 p, _, n, _ = old.ray_cast(o, w)
                 if p is None or not all(lo+1 < p[k] < hi-1 or (k == 2 and hi > 200) or (k < 2 and abs(lo) > 40 and p[k] < 0) or (k < 2 and hi > 40 and p[k] > 0)
                                         for k, (lo, hi) in enumerate(box)):
+                    continue
+                if zone == 'pernas_E' and crest_zone(p):
+                    changed += 1
                     continue
                 seen += 1
                 q = new.ray_cast(o, w)[0]
@@ -326,7 +338,7 @@ def look(zone):
     def buried(p):
         for f in sorted((B.CACHE/'malhas').glob('*.pkl')):
             if f.stem not in solids:
-                v, t = B.raw(f.stem)
+                v, t = B.raw(f.stem, v91=True)
                 near = [(lo-1, hi+1) for lo, hi in K.bounds((v, t))]
                 solids[f.stem] = near, K.tree((v, t)) if all(max(a[0], b[0]) < min(a[1], b[1]) for a, b in zip(near, box)) else None
             tree = solids[f.stem][1]
@@ -345,7 +357,7 @@ def look(zone):
         if 'garganta' in key:
             continue                                       # D7: o fundo da boca passa a vermelho-escuro
         fail(f'{zone}: cor trocada, {key}: {len(pts)} pontos, p. ex. {pts[:3]}')
-    save('aparencia_'+zone, {'pontos': seen, 'maior_desvio_mm': round(worst, 4), 'pontos_em_folga_de_junta': joint, 'enterrados_ignorados': hidden,
+    save('aparencia_'+zone, {'pontos': seen, 'na_area_do_escudo_do_short': changed, 'maior_desvio_mm': round(worst, 4), 'pontos_em_folga_de_junta': joint, 'enterrados_ignorados': hidden,
                              'acima_de_0,0005_mm': {k: {'pontos': len(v), 'maior_mm': max(v)[0], 'longe_de_junta': sum(not c for _, c in v)} for k, v in traces.items()},
                              'cor_diferente': {k: len(v) for k, v in wrong.items()}})
 
@@ -470,11 +482,12 @@ def stability():
                           'angulo_de_tombamento_graus': round(angle, 1), 'direcao_mais_fraca': side})
 
 
+MOUTH = .15                                               # mm: o mesmo, para os módulos da boca e dos olhos (ajuste do G3 v02)
 TOUCH = .3                                                # mm: encosto local que sai com um passe de lixa (vai no roteiro da montagem)
 
 
 def insertion(name):
-    """Caminho para tirar um módulo da cabeça sem atravessar nada além de TOUCH: olhos em linha reta, na direção do
+    """Caminho para tirar um módulo da cabeça sem atravessar nada além de MOUTH: olhos em linha reta, na direção do
     olhar; boca por busca em Y, Z e inclinação, com as outras peças da boca ainda fora."""
     import heapq
     skull, s = K.tree(load('cabeca')), load(name)
@@ -487,7 +500,7 @@ def insertion(name):
         axis = Vector((-.117 if name[-1] == 'D' else .117, .992, -.051)).normalized()
         while True:
             stuck = [round(k*.25, 2) for k in range(1, 60) if any(hit(p+axis*(k*.25)) for p in pts)]
-            if not stuck or touch >= TOUCH:
+            if not stuck or touch >= MOUTH:
                 break
             touch = round(touch+.05, 2)
         if stuck:
@@ -510,9 +523,9 @@ def insertion(name):
     start = (0, 0, 0)
     todo, done, came, goal, best = [(0, start)], {start}, {}, None, 0
     front = min(p.y for p in pts)
-    while time.time()-START < 80 and goal is None:
-        if not todo:                                       # sem saída com este encosto: tenta o próximo, até TOUCH
-            if touch >= TOUCH:
+    while time.time()-START < 150 and goal is None:
+        if not todo:                                       # sem saída com este encosto: tenta o próximo, até MOUTH
+            if touch >= MOUTH:
                 break
             touch = round(touch+.05, 2)
             todo, done, came = [(0, start)], {start}, {}
@@ -535,9 +548,45 @@ def insertion(name):
         way.append(at)
         at = came[at]
     if not way:
-        fail(f'{name}: não achei caminho de encaixe pela frente ({len(done)} posições, avanço máximo {best*step} mm)')
+        fail(f'{name}: {"tempo esgotado" if todo else "não há"} caminho de encaixe pela frente ({len(done)} posições, avanço máximo {best*step} mm)')
     pick = way[::-1][::max(1, len(way)//8)]
     save('encaixe_'+name, {name: {'sai': bool(way), 'encosto_mm': touch, 'posicoes_testadas': len(done), 'caminho_y_z_graus': [[p[0]*step, p[1]*step, p[2]*turn] for p in pick]}})
+
+
+def crest():
+    """Escudo do short (UD-036): largura, traços ≥ 0,45 mm e tudo acima da costura da bainha (UD-033)."""
+    import crest as C
+    sys.path[:0] = [str(B.ROOT/'scripts'/n) for n in ('sculpt_v08', 'sculpt_v07', 'sculpt_v06')]+[str(B.ROOT/'scripts')]
+    import edges
+    m, old = B.emblem('escudo_short'), B.emblem('escudo_short', True)
+    seam = B.generator.load()['garment_edges']['bainhas']
+    hem = edges.plane('left_shorts_hem')
+    clear = lambda e: min(-hem(e.at(u, v, e.height(u, v))) for u, v in B.emblems.dense(e.outer, .2))-seam['from_interface_mm']-seam['width_mm']
+    strokes = C.strokes(B.drawing('escudo_short'), m.spec['scale_mm_per_unit'])
+    xs = [p[0] for p in B.drawing('escudo_short')['contorno'][0]]
+    width = (max(xs)-min(xs))*m.spec['scale_mm_per_unit']
+    if abs(width-B.CREST['width_mm']) > .05:
+        fail(f'escudo do short com {width:.2f} mm de largura')
+    for name in ('filete preto', 'letras'):
+        if strokes[name][0] < B.CREST['minimum_stroke_mm']:
+            fail(f'escudo do short: {name} com {strokes[name][0]} mm')
+    if clear(m) <= 0:
+        fail(f'escudo do short entra {-clear(m):.2f} mm na costura da bainha')
+    turn = lambda e: e.spec['roll_deg']
+    if turn(m) != turn(old):
+        fail('escudo do short com outra inclinação')
+    # as duas estrelas são um desenho só com o escudo: mesmo plano, mesma inclinação, espelhadas no eixo dele e à mesma altura
+    stars, a = {}, math.radians(turn(m))
+    for t in 'DE':
+        e = B.emblem('estrela_short_'+t)
+        c = m.local(e.at(0, 0, 0))
+        stars[t] = c[0]*math.cos(a)+c[1]*math.sin(a), c[1]*math.cos(a)-c[0]*math.sin(a)
+        if math.degrees(e.n.angle(m.n)) > .1 or math.degrees(e.up.angle(m.up)) > .1 or turn(e) != turn(m):
+            fail(f'estrela_short_{t} torta: {math.degrees(e.n.angle(m.n)):.1f}° fora do plano do escudo')
+    if abs(stars['D'][0]+stars['E'][0]) > .02 or abs(stars['D'][1]-stars['E'][1]) > .02:
+        fail(f'estrelas do short desalinhadas do eixo do escudo: {[tuple(round(c, 2) for c in k) for k in stars.values()]} mm')
+    save('escudo', {'estrelas_no_eixo_do_escudo_mm': {t: [round(c, 2) for c in k] for t, k in stars.items()}, 'largura_mm': round(width, 2), 'tracos_mm': {k: v[0] for k, v in strokes.items()}, 'acima_da_costura_mm': round(clear(m), 2),
+                    'acima_da_costura_na_V9.1_mm': round(clear(old), 2), 'assento': m.report})
 
 
 def joining():
@@ -578,4 +627,4 @@ def joining():
 
 if __name__ == '__main__':
     args = sys.argv[sys.argv.index('--')+1:]
-    {'pecas': pieces, 'interferencia': clash, 'aparencia': look, 'expressao': expression, 'encaixe': insertion, 'montagem': joining, 'estabilidade': stability}[args[0]](*args[1:])
+    {'pecas': pieces, 'interferencia': clash, 'aparencia': look, 'expressao': expression, 'encaixe': insertion, 'montagem': joining, 'escudo': crest, 'estabilidade': stability}[args[0]](*args[1:])

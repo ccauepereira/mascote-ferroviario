@@ -17,6 +17,11 @@ CLEAR = .4                      # mm no diâmetro: o parâmetro único
 FIT = .1                        # mm por lado, nas peças encaixadas por contorno (módulos, plaquinhas, sola)
 END = .4                        # mm de sobra em cada ponta do furo
 WALL = 1.2
+# trilhos da boca: fundura máxima (mm), estações cortadas em cada ponta e quanto a parede de fora das duas pontas
+# escondidas recua da bochecha (mm). `seen`: acima dessa linha, em z + 1,5·(y − 13), o último dente aparece e nada se move
+RAILS = {'arcada_superior': {'limit': 2.4, 'trim': 3},
+         'arcada_inferior': {'limit': 1.2, 'trim': 3, 'ease': {'gap': .4, 'x': [10.2, 11.0], 'y': [10.1, 10.9], 'z': [155.6, 156.4, 160.6, 161.1], 'seen': [158.6, 159.2]},
+                             'relief_line': [[10.2, 13.5, 157.9], [11.3, 11.3, 160.7]]}}
 
 
 def main():
@@ -57,7 +62,7 @@ def main():
              ('tronco_4_faixa_vermelha', 'plaquinha_peito', 'rebaixo de fundo plano com o mesmo contorno'), ('tronco_5_peito', 'plaquinha_peito', 'estrelas em rebaixos de fundo plano'),
              ('short', 'plaquinha_short', 'rebaixo de fundo plano com o mesmo contorno'), ('base_corpo', 'base_topo', 'apoio plano sobre a parede e as nervuras')]
     doc = {'schema_version': '1.0.0', 'task': 'G3-06', 'unit': 'mm', 'status': 'hipótese até o teste dos cupons (G4)', 'pin_clearance_mm': CLEAR,
-           'contour_clearance_per_side_mm': FIT, 'end_clearance_mm': END, 'minimum_wall_mm': WALL, 'pins': pins,
+           'contour_clearance_per_side_mm': FIT, 'end_clearance_mm': END, 'minimum_wall_mm': WALL, 'rails': RAILS, 'pins': pins,
            'glued': [{'parts': [a, b], 'type': c} for a, b, c in glued],
            'contact': 'As demais faces de junta são coincidentes (folga zero) e coladas; a posição vem dos pinos.'}
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1)+'\n', encoding='utf-8')

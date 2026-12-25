@@ -36,6 +36,7 @@ Registro das decisões que o usuário tomou em conversa. Ordem de autoridade do 
 | UD-033 | **Short: duas estrelas, como no peito, e escudo um pouco mais alto, todo acima da linha da bainha.** A referência mostra uma estrela e o escudo sobre a linha; a divergência é consciente. | G2-15, G3-03 |
 | UD-034 | **Mascote sem cauda.** O cliente não aprovou a cauda comprida da V9; o usuário chegou a pedir uma cauda de tubarão curta e, ao ver o andamento, mandou retirar a cauda inteira. As referências mostram uma cauda; a divergência é consciente. **Substitui a UD-021.** | G2-15, G2-16, G3 |
 | UD-035 | **Escudo do peito 20% menor, com as duas estrelas juntas, no mesmo centro.** Rebaixo e plaquinha acompanham; o escudo do short não muda. | G2-15, G3-03 |
+| UD-036 | **Escudo do short maior, com 13,5 mm de largura**, na mesma proporção e inclinação, para as letras e os contornos ficarem com pelo menos 0,45 mm. A ponta de baixo fica quase onde estava (o escudo cresce para cima e para os lados), porque com o centro parado ela entraria 1,4 mm na linha da bainha (UD-033). As duas estrelas ficam alinhadas com o escudo: mesmo plano, mesma inclinação, centradas no eixo dele e à mesma altura (pedido do usuário ao ver a primeira versão, com a estrela da direita torta). Vale só no G3: a V9.1 e o `color_map.json` não mudam. | G3-03, G3-08 |
 
 ## Decisões anteriores já registradas em outros arquivos
 
