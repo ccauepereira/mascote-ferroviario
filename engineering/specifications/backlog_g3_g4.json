@@ -19,11 +19,13 @@
         "docs/roadmap/ROADMAP.md",
         "docs/decisions/USER_DECISIONS.md",
         "docs/multipart_plan.md",
-        "docs/requirements/manufacturing.md"
+        "docs/requirements/manufacturing.md",
+        "docs/decisions/briefing_color_modules_g2_15_g3.md"
       ],
       "editable_files": [],
       "protected_files": [
-        "blender/blockout/mascote_sculpt_v06.blend"
+        "blender/blockout/mascote_sculpt_v06.blend",
+        "blender/blockout/mascote_sculpt_v07_2.blend"
       ],
       "editable_regions": [],
       "protected_regions": [
@@ -45,11 +47,13 @@
       "required_tests": [
         "verificação de requisitos e decisões vigentes",
         "rastreabilidade das evidências",
-        "verificação técnica proporcional ao escopo"
+        "verificação técnica proporcional ao escopo",
+        "verificar número de trocas, purga e tempo por fatiador e orientação; distinguir simulado de medido"
       ],
       "required_evidence": [
         "registro de teste e ambiente",
-        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+        "custos, ajustes e medidas reais marcados como medidos ou estimados",
+        "matriz peça×cor×estratégia A/B/C/D×máquina, cenários de custo total e status de evidência"
       ],
       "quality_gate": "G3",
       "stop_conditions": [
@@ -58,7 +62,7 @@
         "ausência de medição essencial para afirmar aprovação"
       ],
       "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
-      "objective": "Mapear filamentos por peça/máquina, suportes, purga, trocas, tempo e custo por unidade; alternativas C-MOUTH-001 e zona branca.",
+      "objective": "Mapear cores/estratégias por peça e máquina; estudar garganta branca modular UD-022, face inferior da cauda clara B5 UD-023, módulos de dentes/olhos UD-025 e ~20 peças como cenário não obrigatório UD-024. Comparar custo total de alternativas com menos/cerca de/mais de 20 peças e orientação real de fatiamento. C-MOUTH-001 permanece pendente apenas no que não tenha decisão humana expressa.",
       "completion_criteria": [
         "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
       ],
@@ -225,11 +229,13 @@
         "docs/roadmap/ROADMAP.md",
         "docs/decisions/USER_DECISIONS.md",
         "docs/multipart_plan.md",
-        "docs/requirements/manufacturing.md"
+        "docs/requirements/manufacturing.md",
+        "docs/decisions/briefing_color_modules_g2_15_g3.md"
       ],
       "editable_files": [],
       "protected_files": [
-        "blender/blockout/mascote_sculpt_v06.blend"
+        "blender/blockout/mascote_sculpt_v06.blend",
+        "blender/blockout/mascote_sculpt_v07_2.blend"
       ],
       "editable_regions": [],
       "protected_regions": [
@@ -263,10 +269,11 @@
       "stop_conditions": [
         "alteração indevida de V1–V6",
         "decisão humana bloqueadora",
-        "ausência de medição essencial para afirmar aprovação"
+        "ausência de medição essencial para afirmar aprovação",
+        "proposta de alteração à cabeça V6 ou interface V7.2 frozen sem autorização formal"
       ],
       "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
-      "objective": "Comparar baseline de 8 peças com cortes naturais em gola, mangas, camisa/cós, meião e entrada da chuteira; custo, suporte e juntas.",
+      "objective": "Comparar cortes a partir da escultura aprovada e das interfaces congeladas V7.2, incluindo garganta, olhos, módulos dentários, face inferior clara da cauda, bainhas de roupa e base. ~20 peças é cenário, não limite; nenhum corte na V6 sem proposta de alteração e aprovação em versão nova.",
       "completion_criteria": [
         "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
       ],
@@ -363,11 +370,13 @@
         "docs/roadmap/ROADMAP.md",
         "docs/decisions/USER_DECISIONS.md",
         "docs/multipart_plan.md",
-        "docs/requirements/manufacturing.md"
+        "docs/requirements/manufacturing.md",
+        "docs/decisions/briefing_color_modules_g2_15_g3.md"
       ],
       "editable_files": [],
       "protected_files": [
-        "blender/blockout/mascote_sculpt_v06.blend"
+        "blender/blockout/mascote_sculpt_v06.blend",
+        "blender/blockout/mascote_sculpt_v07_2.blend"
       ],
       "editable_regions": [],
       "protected_regions": [
@@ -395,7 +404,8 @@
       ],
       "required_evidence": [
         "registro de teste e ambiente",
-        "custos, ajustes e medidas reais marcados como medidos ou estimados"
+        "custos, ajustes e medidas reais marcados como medidos ou estimados",
+        "interfaces de garganta e rosto sob proteção marcadas como propostas até mudança de geometria autorizada"
       ],
       "quality_gate": "G3",
       "stop_conditions": [
@@ -404,7 +414,7 @@
         "ausência de medição essencial para afirmar aprovação"
       ],
       "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
-      "objective": "Juntas cabeça/corpo, braços, pernas, cauda, chuteiras/base e plaquinhas; anti-rotação, superfícies e alívio de cola.",
+      "objective": "Catalogar juntas existentes e candidatas para braços, pernas, cabeça, cauda, chuteira/base, plaquinhas e módulos de garganta, olhos e dentes, mantendo interfaces de V6/V7.2 protegidas; não interpretar propostas como geometria já executada.",
       "completion_criteria": [
         "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
       ],
@@ -432,11 +442,13 @@
         "docs/roadmap/ROADMAP.md",
         "docs/decisions/USER_DECISIONS.md",
         "docs/multipart_plan.md",
-        "docs/requirements/manufacturing.md"
+        "docs/requirements/manufacturing.md",
+        "docs/decisions/briefing_color_modules_g2_15_g3.md"
       ],
       "editable_files": [],
       "protected_files": [
-        "blender/blockout/mascote_sculpt_v06.blend"
+        "blender/blockout/mascote_sculpt_v06.blend",
+        "blender/blockout/mascote_sculpt_v07_2.blend"
       ],
       "editable_regions": [],
       "protected_regions": [
@@ -471,10 +483,11 @@
       "stop_conditions": [
         "alteração indevida de V1–V6",
         "decisão humana bloqueadora",
-        "ausência de medição essencial para afirmar aprovação"
+        "ausência de medição essencial para afirmar aprovação",
+        "alteração de geometria V6 ou interfaces frozen V7.2 sem revisão e aprovação"
       ],
       "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
-      "objective": "Gerar conectores por script com folgas medidas nos cupons por máquina/material.",
+      "objective": "Gerar conectores por script a partir de folgas efetivamente medidas nos cupons, em geometrias autorizadas e versões novas; incluir opções modulares de garganta, olhos e dentes somente após aprovação da alteração geométrica, sem editar V6 nem descongelar V7.2.",
       "completion_criteria": [
         "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
       ],
@@ -573,7 +586,8 @@
         "docs/roadmap/ROADMAP.md",
         "docs/decisions/USER_DECISIONS.md",
         "docs/multipart_plan.md",
-        "docs/requirements/manufacturing.md"
+        "docs/requirements/manufacturing.md",
+        "docs/decisions/briefing_color_modules_g2_15_g3.md"
       ],
       "editable_files": [],
       "protected_files": [
@@ -615,7 +629,7 @@
         "ausência de medição essencial para afirmar aprovação"
       ],
       "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
-      "objective": "Percurso de inserção, interferências e estabilidade do conjunto completo.",
+      "objective": "Validar montagem virtual, interferências, acessibilidade da cola, visibilidade das emendas, direção de inserção e estabilidade para os cenários de quantidade de peças, incluindo garganta branca, olhos/dentes modulares e face inferior clara da cauda.",
       "completion_criteria": [
         "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
       ],
@@ -714,7 +728,8 @@
         "docs/roadmap/ROADMAP.md",
         "docs/decisions/USER_DECISIONS.md",
         "docs/multipart_plan.md",
-        "docs/requirements/manufacturing.md"
+        "docs/requirements/manufacturing.md",
+        "docs/decisions/briefing_color_modules_g2_15_g3.md"
       ],
       "editable_files": [],
       "protected_files": [
@@ -755,7 +770,7 @@
         "ausência de medição essencial para afirmar aprovação"
       ],
       "handoff_target": "GPT Work / Claude Code / usuário, conforme gate",
-      "objective": "Tempos, gramas, purga, suportes, trocas e custo real por perfil e máquina.",
+      "objective": "Fatiar os cenários autorizados por máquina, aferir massa útil, suportes, purga, tempo, custo e trabalho de montagem; selecionar a menor solução de custo total que mantenha identidade e montagem aceitáveis, sem presumir vinte peças fixas.",
       "completion_criteria": [
         "critérios da tarefa no ROADMAP satisfeitos e evidências registradas"
       ],
