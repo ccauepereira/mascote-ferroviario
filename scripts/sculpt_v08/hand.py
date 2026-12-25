@@ -112,9 +112,7 @@ class Hand:
         d = sdf.cap(d, z-(cut-.8), 1.2)
         if z < cut-9 or z > cut+self.stub+2:
             return d
-        # 0,05 mm para fora do braço até pouco acima do corte (tampa o chanfro da tampa dele); depois recua
-        inset = -.05+(self.inset+.05)*smoothstep((z-cut-.3)/.6)
-        wrist = self.arm(x, y, z, arm_ops)+inset
+        wrist = self.arm(x, y, z, arm_ops)+self.inset
         wrist = sdf.cap(wrist, max(cut-6-z, z-(cut+self.stub)), .6)
         return sdf.soft(d, wrist, 1.6)
 

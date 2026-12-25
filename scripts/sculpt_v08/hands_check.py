@@ -110,7 +110,7 @@ def measure(verts, faces, p):
     for f in fingers[:2]:
         profile = []
         for s in steps(-3.5, 3.5, .05):
-            start = Vector((36.5, f['y'], 85.6))-look*25+side_up*s
+            start = Vector((p['x']['pip']-3.1, f['y'], fingers[0]['z']+2.0))-look*25+side_up*s
             hit = cast(tree, start, look)
             if hit and (hit-start).length < 31:              # além disso o raio passou ao lado da mão
                 profile.append((s, -(hit-start).length))

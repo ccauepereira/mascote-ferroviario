@@ -39,17 +39,23 @@ START = time.time()
 
 
 class Above:
-    """O campo cortado por baixo na altura `z0` (o pulso: dali para baixo é a mão)."""
+    """O campo cortado por baixo na altura `z0` (o pulso: dali para baixo é a mão).
+
+    Nos últimos 1,6 mm a borda afina 0,35 mm, para acabar por dentro da mão sem deixar degrau.
+    """
 
     def __init__(self, f, z0):
         self.f, self.z0 = f, z0
 
     def __call__(self, x, y, z, ops=None):
-        return max(self.f(x, y, z, ops), self.z0-z)
+        return max(self.f(x, y, z, ops)+self.tuck(z), self.z0-z)
+
+    def tuck(self, z):
+        return .35*pieces.smoothstep((self.z0+1.6-z)/1.6)
 
     def near(self, x, y, z, r):
         d, ops = self.f.near(x, y, z, r)
-        return max(d, self.z0-z), ops
+        return max(d+self.tuck(z), self.z0-z), ops
 
 
 def mesh_from(name, verts, faces):
@@ -87,6 +93,60 @@ def create(name, like, verts, faces):
     print(f'{time.time()-START:6.1f} s  {name}: {len(mesh.vertices)} vértices', flush=True)
 
 
+def unpinch(verts, faces):
+    """Separa os vértices em que duas partes da superfície só se encostam (conta como meio túnel)."""
+    fans = {}
+    for n, f in enumerate(faces):
+        for i, v in enumerate(f):
+            fans.setdefault(v, []).append((n, f[i-1], f[(i+1) % len(f)]))
+    verts, faces = [tuple(v) for v in verts], [list(f) for f in faces]
+    for v, around in fans.items():
+        groups = []
+        for n, a, b in around:
+            touching = [g for g in groups if {a, b} & g[0]]
+            merged = ({a, b}.union(*(g[0] for g in touching)), [n]+[m for g in touching for m in g[1]])
+            groups = [g for g in groups if g not in touching]+[merged]
+        for near, own in groups[1:]:
+            at = [sum(verts[u][k] for u in near)/len(near)-verts[v][k] for k in range(3)]
+            size = sum(c*c for c in at)**.5 or 1.0
+            for n in own:
+                faces[n] = [len(verts) if u == v else u for u in faces[n]]
+            verts.append(tuple(verts[v][k]+.02*at[k]/size for k in range(3)))
+    return verts, [tuple(f) for f in faces]
+
+
+def weld(verts, faces, tol=.002):
+    """Recolhe arestas quase nulas do poligonizador (viram faces degeneradas), sem abrir a malha."""
+    verts, faces = [tuple(v) for v in verts], [list(f) for f in faces]
+    around = {}
+    for n, f in enumerate(faces):
+        for v in f:
+            around.setdefault(v, set()).add(n)
+    short = {(min(a, b), max(a, b)) for f in faces for a, b in zip(f, f[1:]+f[:1])
+             if sum((verts[a][k]-verts[b][k])**2 for k in range(3)) < tol*tol}
+    dead = set()
+    for a, b in sorted(short):
+        if not around.get(a) or not around.get(b):
+            continue
+        both = around[a] & around[b]
+        near = lambda v: {u for n in around[v] for u in faces[n]}-{a, b}
+        opposite = {u for n in both for u in faces[n]}-{a, b}
+        if len(both) != 2 or near(a) & near(b) != opposite:      # recolher criaria aresta com 3 faces
+            continue
+        for n in both:
+            dead.add(n)
+            for v in faces[n]:
+                around[v].discard(n)
+        for n in around.pop(b):
+            faces[n] = [a if v == b else v for v in faces[n]]
+            around[a].add(n)
+    index, kept = {}, []
+    for n, f in enumerate(faces):
+        if n not in dead:
+            kept.append(tuple(index.setdefault(v, len(index)) for v in f))
+    return [verts[v] for v in index], kept
+
+
 def left(verts, faces):
     return [[-x, y, z] for x, y, z in verts], [tuple(f[::-1]) for f in faces]
 
@@ -105,6 +165,7 @@ center = pieces.axis(pieces.ARM)
 if want('hand'):
     verts, faces = polygonize(hand.Hand(params, arm_field, body.ell), (26, -12, 73), (58, 19, 106), .16*SCALE, relax=0, workers=WORKERS)
     verts, faces, _ = refine.apply(verts, faces, list(CAT.operations('hand', True)), None, [], everywhere=.19*SCALE)
+    verts, faces = unpinch(*weld(verts, faces))
     if 'Mão D' in bpy.data.objects:
         replace('Mão D', verts, faces)
         replace('Mão E', *left(verts, faces))
