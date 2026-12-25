@@ -21,12 +21,14 @@ import derive_proportions  # noqa: E402
 import validate_interfaces  # noqa: E402
 
 E = 'engineering/'
-SCHEMAS = ['master_spec', 'anatomy_regions', 'reference_priority', 'face_details', 'body_details']
+SCHEMAS = ['master_spec', 'anatomy_regions', 'reference_priority', 'face_details', 'body_details', 'color_map']
 JSONS = ['master_spec', 'anatomy_regions', 'reference_priority', 'region_dependencies',
-         'modeling_constraints', 'backlog_g2', 'backlog_g3_g4', 'face_details', 'body_details', 'schema_version']
+         'modeling_constraints', 'backlog_g2', 'backlog_g3_g4', 'face_details', 'body_details', 'color_map', 'schema_version']
 HEADERS = {
     'measurements/landmarks.csv': 'landmark_id,region_id,coordinate_system,x,y,z,unit,source_type,source_ref,source_commit,method,confidence,evidence',
     'measurements/landmarks_2d.csv': 'landmark_id,region_id,ref_id,view,x_px,y_px,image_width,image_height,source_type,method,confidence,description',
+    'measurements/color_boundaries_2d.csv': 'region,boundary,view,x_px,y_px',
+    'measurements/color_emblems_2d.csv': 'emblem,point,view,x_px,y_px',
     'measurements/region_boxes_2d.csv': 'region_id,ref_id,view,x0_px,y0_px,x1_px,y1_px,source_type',
     'measurements/reference_proportions.csv': ','.join(derive_proportions.P_HEADER),
     'measurements/expression_measures.csv': ','.join(derive_expression.HEADER),
@@ -308,6 +310,25 @@ def validate(root):
         for key, low in (('target_depth_mm', body['print_limits']['relief_mm']), ('target_width_mm', body['print_limits']['width_mm'])):
             if d[key] is not None and d[key] < low:
                 fail('E_DETAIL', f'{d["id"]}: {key} abaixo do mínimo de impressão')
+
+    colors = docs['color_map']
+    cuts = {b['boundary_id'] for b in colors['boundaries']}
+    unique([b['boundary_id'] for b in colors['boundaries']], 'divisa de cor')
+    unique([r['region_id'] for r in colors['regions']], 'região de cor')
+    unique([e['emblem_id'] for e in colors['emblems']], 'escudo')
+    if colors['task'] not in task_ids:
+        fail('E_BACKLOG', f'color_map cita tarefa inexistente {colors["task"]}')
+    for r in colors['regions']:
+        if r['material_color'] not in colors['palette']:
+            fail('E_COLOR', f'{r["region_id"]}: cor fora da paleta')
+        loose = sorted({b for b in {*r['color_boundary'], *r.get('cells', {})} - cuts if not b.startswith('parts_01.json:')})      # os do meião são da PARTS-01
+        if loose:
+            fail('E_COLOR', f'{r["region_id"]}: divisa inexistente {loose}')
+    if colors['parameters']['boundary_groove']['enabled']:
+        fail('E_COLOR', 'o sulco de divisa tem de ficar desligado até o usuário decidir')
+    seen = {d['decision'] for d in colors['conscious_deviations']}
+    if missing := {'UD-008', 'UD-015', 'UD-020', 'UD-027', 'UD-033'} - seen:
+        fail('E_COLOR', f'divergência consciente sem registro: {sorted(missing)}')
 
     for code, message in validate_interfaces.check(root):
         fail('E_INTERFACE', f'{code}: {message}')

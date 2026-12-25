@@ -28,7 +28,8 @@ Este é o mapa geral das fases. O detalhe de cada tarefa fica em `engineering/sp
 | G2-13 (contorno do corpo, V7.2) | aprovada e protegida; interfaces congeladas |
 | G2-14 (musculatura e mãos, V8) | aprovada; V8 é a base atual e está protegida |
 | PARTS-01 (chuteiras, meiões e base) | peças feitas e conferidas na V8; [relatório](../../reports/parts_01.md). Conectores e folgas são do G3 |
-| G2-15 em diante | pendentes; da G2-15 faltam camisa, short e rebaixos dos escudos |
+| G2-15 (cores, short e escudos, V9) | feita, aguarda aprovação visual; [relatório](../../reports/g2_15_colors.md) |
+| G2-16 e G2-10 | pendentes |
 
 ## Fase G2: escultura (Claude Code)
 

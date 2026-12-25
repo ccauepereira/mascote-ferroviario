@@ -1,0 +1,443 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Mapa de cores do mascote (G2-15)",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "task",
+  "owner",
+  "status",
+  "unit",
+  "geometry_file",
+  "coordinate_system",
+  "strategies",
+  "palette",
+  "parameters",
+  "boundaries",
+  "emblems",
+  "garment_edges",
+  "cut_candidates",
+  "regions",
+  "conscious_deviations"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$"
+  },
+  "task": {
+   "const": "G2-15"
+  },
+  "owner": {
+   "const": "Claude Code"
+  },
+  "status": {
+   "enum": [
+    "pending_user_approval",
+    "approved"
+   ]
+  },
+  "unit": {
+   "const": "mm"
+  },
+  "geometry_file": {
+   "type": "string",
+   "minLength": 1
+  },
+  "coordinate_system": {
+   "type": "string",
+   "minLength": 1
+  },
+  "strategies": {
+   "type": "object",
+   "required": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "properties": {},
+   "additionalProperties": true
+  },
+  "palette": {
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "srgb",
+     "source"
+    ],
+    "properties": {
+     "srgb": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "additionalProperties": true
+   }
+  },
+  "parameters": {
+   "type": "object",
+   "required": [
+    "boundary_groove",
+    "tolerance_reference_mm",
+    "min_detail_mm",
+    "min_relief_mm",
+    "min_width_mm",
+    "min_under_recess_mm",
+    "min_readable_shield_mm"
+   ],
+   "properties": {
+    "boundary_groove": {
+     "type": "object",
+     "required": [
+      "enabled",
+      "depth_mm"
+     ],
+     "properties": {
+      "enabled": {
+       "type": "boolean"
+      },
+      "depth_mm": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      }
+     },
+     "additionalProperties": true
+    }
+   },
+   "additionalProperties": true
+  },
+  "boundaries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "boundary_id",
+     "object_id",
+     "geometry"
+    ],
+    "properties": {
+     "boundary_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "object_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "geometry": {
+      "oneOf": [
+       {
+        "type": "object",
+        "required": [
+         "type",
+         "point",
+         "normal"
+        ],
+        "properties": {
+         "type": {
+          "const": "plana"
+         },
+         "point": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+         },
+         "normal": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+         }
+        },
+        "additionalProperties": true
+       },
+       {
+        "type": "object",
+        "required": [
+         "type",
+         "z0",
+         "y1",
+         "x2"
+        ],
+        "properties": {
+         "type": {
+          "const": "regrada"
+         },
+         "z0": {
+          "type": "number"
+         },
+         "y1": {
+          "type": "number"
+         },
+         "x2": {
+          "type": "number"
+         }
+        },
+        "additionalProperties": true
+       }
+      ]
+     }
+    },
+    "additionalProperties": true
+   },
+   "minItems": 1
+  },
+  "emblems": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "emblem_id",
+     "object_id",
+     "shape",
+     "front_xz_mm",
+     "scale_mm_per_unit",
+     "roll_deg",
+     "recess_depth_mm",
+     "proud_mm",
+     "thickness_mm",
+     "source_reference",
+     "source_decision"
+    ],
+    "properties": {
+     "emblem_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "shape": {
+      "enum": [
+       "escudo",
+       "estrela"
+      ]
+     },
+     "thickness_mm": {
+      "type": "number",
+      "minimum": 1.2
+     },
+     "recess_depth_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "proud_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "source_reference": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "REF-002",
+        "REF-003"
+       ]
+      },
+      "minItems": 0
+     },
+     "source_decision": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^(UD-\\d{3}|C-[A-Z]+-\\d{3})$"
+      },
+      "minItems": 0
+     }
+    },
+    "additionalProperties": true
+   },
+   "minItems": 1
+  },
+  "garment_edges": {
+   "type": "object",
+   "minProperties": 1
+  },
+  "cut_candidates": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "cut_id",
+     "interface_id",
+     "reason",
+     "status"
+    ],
+    "properties": {
+     "cut_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "reason": {
+      "type": "string",
+      "minLength": 1
+     },
+     "status": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "additionalProperties": true
+   },
+   "minItems": 0
+  },
+  "regions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "region_id",
+     "source_reference",
+     "source_decision",
+     "object_id",
+     "material_color",
+     "color_boundary",
+     "boundary_geometry",
+     "manufacturing_strategy",
+     "strategy_status",
+     "interface_id",
+     "reference_deviation",
+     "reference_visibility",
+     "protected_region"
+    ],
+    "properties": {
+     "region_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)*$"
+     },
+     "source_reference": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "REF-001",
+        "REF-002",
+        "REF-003"
+       ]
+      },
+      "minItems": 0
+     },
+     "source_decision": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^(UD-\\d{3}|C-[A-Z]+-\\d{3})$"
+      },
+      "minItems": 0
+     },
+     "object_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "material_color": {
+      "type": "string",
+      "minLength": 1
+     },
+     "color_boundary": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 0
+     },
+     "boundary_geometry": {
+      "enum": [
+       "plana",
+       "regrada",
+       "organica",
+       "nenhuma"
+      ]
+     },
+     "manufacturing_strategy": {
+      "enum": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     },
+     "strategy_status": {
+      "enum": [
+       "proposta",
+       "aprovada visualmente",
+       "pendente G3"
+      ]
+     },
+     "interface_id": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "reference_deviation": {
+      "type": "object",
+      "required": [
+       "max_mm"
+      ],
+      "properties": {
+       "max_mm": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": 0
+       }
+      }
+     },
+     "reference_visibility": {
+      "enum": [
+       "visível",
+       "inferida"
+      ]
+     },
+     "protected_region": {
+      "type": "boolean"
+     }
+    },
+    "additionalProperties": true
+   },
+   "minItems": 1
+  },
+  "conscious_deviations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "decision",
+     "what"
+    ],
+    "properties": {
+     "decision": {
+      "enum": [
+       "UD-008",
+       "UD-015",
+       "UD-020",
+       "UD-027",
+       "UD-033"
+      ]
+     },
+     "what": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "additionalProperties": true
+   },
+   "minItems": 5
+  }
+ }
+}

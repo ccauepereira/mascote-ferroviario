@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "status": "Cabeça V6 e corpo V7.2 (G2-13, revisão 2) aprovados; contrato de interfaces congelado; G2-14 (V8) aprovada; G2-15, G2-16 e G2-10 pendentes; G2-02 e G2-04..09 absorvidas.",
+  "status": "Cabeça V6 e corpo V7.2 (G2-13, revisão 2) aprovados; contrato de interfaces congelado; G2-14 (V8) aprovada; G2-15 (V9) aguarda aprovação visual; G2-16 e G2-10 pendentes; G2-02 e G2-04..09 absorvidas.",
   "tasks": [
     {
       "task_id": "G2-01",
@@ -1246,10 +1246,10 @@
     },
     {
       "task_id": "G2-15",
-      "title": "Roupa e chuteiras",
+      "title": "Cores, short e escudos",
       "agent": "Claude Code",
       "source_branch": "main",
-      "source_commit": null,
+      "source_commit": "74f356a",
       "requirements": [
         "RA-013",
         "RA-014",
@@ -1257,15 +1257,15 @@
         "RA-016"
       ],
       "input_files": [
-        "blender/blockout/mascote_sculpt_v06.blend",
-        "engineering/specifications/anatomy_regions.json",
-        "engineering/specifications/face_details.json",
-        "docs/decisions/USER_DECISIONS.md",
-        "docs/decisions/briefing_body_details.md"
+        "blender/blockout/mascote_sculpt_v08.blend",
+        "blender/parts/parts_01/parts_01.blend",
+        "engineering/interfaces/body_interfaces.json",
+        "docs/decisions/USER_DECISIONS.md"
       ],
       "editable_files": [
-        "nova versão BLEND, sem sobrescrever V1–V6",
-        "scripts/sculpt_v07/ ou versão sucessora"
+        "blender/blockout/mascote_sculpt_v09.blend",
+        "scripts/sculpt_v09/",
+        "engineering/specifications/color_map.json"
       ],
       "protected_files": [
         "blender/blockout/mascote_blockout_v01.blend",
@@ -1273,7 +1273,12 @@
         "blender/blockout/mascote_sculpt_v03.blend",
         "blender/blockout/mascote_sculpt_v04.blend",
         "blender/blockout/mascote_sculpt_v05.blend",
-        "blender/blockout/mascote_sculpt_v06.blend"
+        "blender/blockout/mascote_sculpt_v06.blend",
+        "blender/blockout/mascote_sculpt_v07.blend",
+        "blender/blockout/mascote_sculpt_v07_2.blend",
+        "blender/blockout/mascote_sculpt_v08.blend",
+        "blender/parts/parts_01/parts_01.blend",
+        "engineering/interfaces/body_interfaces.json"
       ],
       "editable_regions": [
         "CLOTH-SHIRT",
@@ -1342,7 +1347,17 @@
         "REF-002",
         "REF-003"
       ],
-      "status": "planned"
+      "status": "in_review",
+      "decisions": [
+        "UD-008",
+        "UD-009",
+        "UD-014",
+        "UD-015",
+        "UD-018",
+        "UD-020",
+        "UD-027",
+        "UD-033"
+      ]
     },
     {
       "task_id": "G2-16",

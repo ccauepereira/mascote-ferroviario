@@ -245,7 +245,7 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Concluída quando | substituir G2-04/05/06; volumes primários e secundários legíveis |
 | Parar se | alteração da cabeça V6 aprovada; conflito de decisão do usuário; região protegida modificada; falha geométrica crítica |
 
-## G2-15 — Roupa e chuteiras
+## G2-15 — Cores, short e escudos
 
 | Campo | Conteúdo |
 |---|---|
@@ -255,7 +255,7 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Regiões protegidas | todas as demais do atlas |
 | Requisitos | RA-013, RA-014, RA-015, RA-016 |
 | Referências | REF-001, REF-002, REF-003 |
-| Entradas | blender/blockout/mascote_sculpt_v06.blend, engineering/specifications/anatomy_regions.json, engineering/specifications/face_details.json, docs/decisions/USER_DECISIONS.md, docs/decisions/briefing_body_details.md |
+| Entradas | blender/blockout/mascote_sculpt_v08.blend, blender/parts/parts_01/parts_01.blend, engineering/interfaces/body_interfaces.json, docs/decisions/USER_DECISIONS.md |
 | Dependências | G2-14 |
 | Objetivo geométrico | Camisa, short, meiões e chuteiras de sola lisa; rebaixos de escudos; sem nome ou número nas costas; interfaces de cor/corte preservadas. |
 | Testes | contorno frente/costas/perfis sobre REF-002/003; regressão dos objetos protegidos; dimensões e forma além de envelopes; topologia e marcos; regiões de interface G2→G3 |

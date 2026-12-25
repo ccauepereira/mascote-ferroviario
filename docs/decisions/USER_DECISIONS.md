@@ -33,6 +33,7 @@ Registro das decisões que o usuário tomou em conversa. Ordem de autoridade do 
 | UD-025 | **Base: o mascote fica de costas para o "FAC"**: faixa atrás dos calcanhares e ponta do escudo para a frente. O escudo não é alterado; de frente, ele aparece em pé. **Substitui a UD-017.** | G3-02, G3-03 |
 | UD-026 | **Base compacta**, de 145,1 × 135,5 mm: as solas ficam a 3 mm do fim da base e podem cobrir a borda branca do escudo. | G3-02 |
 | UD-027 | **Meião liso**, sem canelado e sem rugas; punho dobrado e listras continuam. | G2-15 |
+| UD-033 | **Short: duas estrelas, como no peito, e escudo um pouco mais alto, todo acima da linha da bainha.** A referência mostra uma estrela e o escudo sobre a linha; a divergência é consciente. | G2-15, G3-03 |
 
 ## Decisões anteriores já registradas em outros arquivos
 

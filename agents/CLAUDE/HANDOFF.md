@@ -4,34 +4,34 @@
 Claude Code.
 
 ## Tarefa concluída
-G2-14: musculatura e mãos (V7.2 → V8). **A V8 foi aprovada pelo usuário em 25/12/2026** e está protegida. O gate G2 continua aberto.
+G2-15: cores, short e escudos (V8 → V9). **Aguarda aprovação visual do usuário.** O gate G2 continua aberto.
 
 ## Branch e commit de entrega
-feat/g2-14-musculature, criada da main em 5f73cc4. Um commit por fase. Merge na main autorizado pelo usuário em 25/12/2026, por avanço direto; a main aponta para o HEAD que contém este registro.
+feat/g2-15-cores-v9, criada da main em 74f356a. Sem merge.
 
 ## Versão da malha
-blender/blockout/mascote_sculpt_v08.blend, gerada por scripts/sculpt_v08/build.py a partir da V7.2 e de engineering/specifications/body_details.json.
+blender/blockout/mascote_sculpt_v09.blend, gerada por scripts/sculpt_v09/build.py a partir da V8 e de engineering/specifications/color_map.json. A V8 continua sendo a última versão aprovada.
 
 ## Arquivos alterados
-Novos: o BLEND da V8, scripts/sculpt_v08/, engineering/specifications/body_details.json, engineering/schemas/body_details.schema.json, docs/reverse_engineering/BODY_DETAILS.md (gerado), inspection/sculpt_v08/, reports/g2_14_musculature.md e reports/sculpt_v08_validation.md. Atualizados: scripts/sculpt_v07/render.py (closes 50–61), scripts/es03/ (kit passa a validar o catálogo do corpo), tests/es03/test_kit.py, decisões, backlog, README, ROADMAP e agents/CLAUDE/.
+Novos: o BLEND da V9, scripts/sculpt_v09/, engineering/specifications/color_map.json, engineering/schemas/color_map.schema.json, engineering/measurements/color_boundaries_2d.csv e color_emblems_2d.csv, inspection/sculpt_v09/, reports/g2_15_colors.md e reports/sculpt_v09_validation.md. Atualizados: scripts/es03/validate_kit.py, tests/es03/test_kit.py, decisões, backlog, README, ROADMAP e agents/CLAUDE/.
 
 ## Regiões modificadas
-HAND, ARM-SHOULDER, ARM-UPPER, ARM-FOREARM, TORSO-CHEST, LEG-THIGH, LEG-KNEE, LEG-CALF e CLOTH-SHIRT. O short não mudou.
+CLOTH-SHIRT, CLOTH-SHORTS e EMBLEM, só nas bordas da roupa e nos assentos dos escudos.
 
 ## Regiões protegidas
-Cabeça, pescoço, cauda, meiões, chuteiras, short, base e escudos idênticos à V7.2 (SHA-256). A entrega não mudou V1 a V7.2 nem body_interfaces.json; as interfaces foram medidas de novo na V8 e continuam dentro de 0,1 mm, 0,5° e 0,1 mm.
+Cabeça, braços, mãos, pernas e cauda idênticos à V8, vértice a vértice. Camisa e short a 0,000 mm da V8 fora das zonas editadas. V1 a V8, PARTS-01 e body_interfaces.json com o mesmo hash.
 
 ## Requisitos envolvidos
-RA-008 a RA-012.
+RA-013 e RA-014; UD-008, 009, 014, 015, 018, 020, 027 e 033.
 
 ## Testes executados
-scripts/sculpt_v08/validate.py e sabotage.py em Blender 4.0.2; scripts/es03/validate_kit.py; tests/es03; scripts/check_agent_architecture.py.
+scripts/sculpt_v09/validate.py e sabotage.py em Blender 4.0.2; scripts/es03/validate_kit.py; tests/es03; scripts/check_agent_architecture.py.
 
 ## Evidências disponíveis
-reports/g2_14_musculature.md, reports/sculpt_v08_validation.md e inspection/sculpt_v08/.
+reports/g2_15_colors.md, reports/sculpt_v09_validation.md e inspection/sculpt_v09/.
 
 ## Problemas pendentes
-As mãos viraram peças próprias (Mão D e Mão E), que entram 3 mm no antebraço: o G3 precisa unir ou dividir. Perto das interfaces congeladas (3 mm) não há relevo, o que limita o alto do braço e a B26. Quadríceps, panturrilha e faixa lateral aparecem pouco porque o short e o meião cobrem quase toda a perna. C-MOUTH-001 continua aberto.
+O usuário decide o tamanho do escudo do short (8,8 mm de altura, letras em risco), a cor da boca (C-MOUTH-001) e as listras do punho vistas de perfil. A base precisa ser aliviada para o teto de 45 g. As peças ainda se sobrepõem entre si; cortes e folgas são do G3. O color_map.json é do Claude Code; o GPT só lê.
 
 ### PARTS-01, concluída em paralelo
 Chuteiras, meiões e base em escudo, feitas nas interfaces congeladas e conferidas na V8. Relatório: reports/parts_01.md; medidas e verificações: engineering/specifications/parts_01.json. Decisões do usuário: UD-025 (mascote de costas para o "FAC", substitui a UD-017), UD-026 (base compacta) e UD-027 (meião liso).
@@ -41,7 +41,7 @@ Chuteiras, meiões e base em escudo, feitas nas interfaces congeladas e conferid
 - **Para o G3:** folgas nominais zero, nenhum conector; dois pinos sugeridos por pé no JSON.
 
 ## Próxima tarefa recomendada
-G2-15, a partir da V8: camisa, short e rebaixos das plaquinhas. Meiões e chuteiras já estão na PARTS-01.
+Aprovação visual da V9 pelo usuário; depois, G2-16 (cauda) e G2-10 (integração).
 
 ### Para o GPT Work: interfaces G2→G3
 - **Contrato:** engineering/interfaces/body_interfaces.json, situação `frozen` (25/12/2026). Só o Claude Code o altera. Validar com `python3 scripts/sculpt_v07/validate_interfaces.py`.

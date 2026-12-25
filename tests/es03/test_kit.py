@@ -20,6 +20,7 @@ REGIONS = 'engineering/specifications/anatomy_regions.json'
 DEPS = 'engineering/specifications/region_dependencies.json'
 DETAILS = 'engineering/specifications/face_details.json'
 BODY = 'engineering/specifications/body_details.json'
+COLORS = 'engineering/specifications/color_map.json'
 MEASURES = 'engineering/measurements/v02_measurements.csv'
 
 
@@ -81,6 +82,22 @@ class KitTest(unittest.TestCase):
     def test_body_vein_thinner_than_print_limit(self):
         self.edit_json(BODY, lambda d: next(i for i in d['details'] if i['id'] == 'B1')['operations'][0].update(width=.5))
         self.assertIn('E_SCHEMA', self.codes())
+
+    def test_color_out_of_palette(self):
+        self.edit_json(COLORS, lambda d: d['regions'][0].update(material_color='azul'))
+        self.assertIn('E_COLOR', self.codes())
+
+    def test_unknown_color_boundary(self):
+        self.edit_json(COLORS, lambda d: d['regions'][1]['color_boundary'].append('camisa.inventada'))
+        self.assertIn('E_COLOR', self.codes())
+
+    def test_boundary_groove_stays_off(self):
+        self.edit_json(COLORS, lambda d: d['parameters']['boundary_groove'].update(enabled=True))
+        self.assertIn('E_COLOR', self.codes())
+
+    def test_conscious_deviation_removed(self):
+        self.edit_json(COLORS, lambda d: d['conscious_deviations'][0].update(decision='UD-027'))
+        self.assertIn('E_COLOR', self.codes())
 
     def test_missing_approved_detail(self):
         self.edit_json(DETAILS, lambda d: next(i for i in d['details'] if i['id'] == 'P13').update(id='P31'))
