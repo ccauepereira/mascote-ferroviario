@@ -1333,7 +1333,9 @@
         "REF-002",
         "REF-003"
       ],
-      "status": "planned"
+      "status": "planned",
+      "manufacturing_decisions_ref": "docs/decisions/briefing_color_manufacturing_g2_g3.md",
+      "manufacturing_decisions_note": "Mapear regiões de cor do corpo e pré-cortes ocultáveis; não cortar nem criar conectores, não alterar cabeça V6 ou interfaces congeladas V7.2. Ver UD-022..025 e briefing."
     },
     {
       "task_id": "G2-16",
@@ -1428,7 +1430,9 @@
       "references": [
         "REF-003"
       ],
-      "status": "planned"
+      "status": "planned",
+      "manufacturing_decisions_ref": "docs/decisions/briefing_color_manufacturing_g2_g3.md",
+      "manufacturing_decisions_note": "Manter trajetória UD-021 e inferior clara B5 (UD-023); método de fabricar cor clara depende de comparação G3, sem alterar interfaces V7.2."
     },
     {
       "task_id": "G2-10",
