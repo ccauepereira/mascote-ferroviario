@@ -38,3 +38,4 @@
 | DCLAUDE-034 | Músculo através da camisa | Sulcos largos e rasos na camisa; menos volume de escápula, dorsal e coluna | TORSO-CHEST | Claude Code, a partir do "tudo suave" do pedido |
 | DCLAUDE-035 | A mão nova ficava 2 mm mais estreita no lado do polegar e 1,2 mm mais alta que o punho da V7.2 | Dedos, polegar, palma e sulcos deslocados no catálogo até o contorno voltar à tolerância da G2-13 | HAND | Claude Code; limite do pedido (contorno da V7.2) |
 | DCLAUDE-036 | Degrau no punho onde o braço termina sobre a mão (regressão da F-013) | A borda do braço afina 0,35 mm nos últimos 1,6 mm e acaba por dentro da mão; resta um vinco fino de cerca de 0,2 mm onde as superfícies se cruzam | ARM-FOREARM, HAND | Claude Code |
+| DCLAUDE-037 | Aprovação da V8 | A V8 entrou em `protected_files`; a geometria nova passa a ser salva a partir da V9 | Todas | Usuário, 25/12/2026, registrada por Claude Code |

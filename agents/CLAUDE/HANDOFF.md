@@ -4,10 +4,10 @@
 Claude Code.
 
 ## Tarefa concluída
-G2-14: musculatura e mãos (V7.2 → V8). Entregue em 25/12/2026, **aguarda aprovação visual do usuário**. O gate G2 continua aberto.
+G2-14: musculatura e mãos (V7.2 → V8). **A V8 foi aprovada pelo usuário em 25/12/2026** e está protegida. O gate G2 continua aberto.
 
 ## Branch e commit de entrega
-feat/g2-14-musculature, criada da main em 5f73cc4. Um commit por fase. Sem merge.
+feat/g2-14-musculature, criada da main em 5f73cc4. Um commit por fase. Sem merge: ainda não autorizado.
 
 ## Versão da malha
 blender/blockout/mascote_sculpt_v08.blend, gerada por scripts/sculpt_v08/build.py a partir da V7.2 e de engineering/specifications/body_details.json.
@@ -19,7 +19,7 @@ Novos: o BLEND da V8, scripts/sculpt_v08/, engineering/specifications/body_detai
 HAND, ARM-SHOULDER, ARM-UPPER, ARM-FOREARM, TORSO-CHEST, LEG-THIGH, LEG-KNEE, LEG-CALF e CLOTH-SHIRT. O short não mudou.
 
 ## Regiões protegidas
-Cabeça, pescoço, cauda, meiões, chuteiras, short, base e escudos idênticos à V7.2 (SHA-256). V1 a V7.2 e body_interfaces.json não mudaram; as interfaces foram medidas de novo na V8 e continuam dentro de 0,1 mm, 0,5° e 0,1 mm.
+Cabeça, pescoço, cauda, meiões, chuteiras, short, base e escudos idênticos à V7.2 (SHA-256). A entrega não mudou V1 a V7.2 nem body_interfaces.json; as interfaces foram medidas de novo na V8 e continuam dentro de 0,1 mm, 0,5° e 0,1 mm.
 
 ## Requisitos envolvidos
 RA-008 a RA-012.
@@ -31,10 +31,10 @@ scripts/sculpt_v08/validate.py e sabotage.py em Blender 4.0.2; scripts/es03/vali
 reports/g2_14_musculature.md, reports/sculpt_v08_validation.md e inspection/sculpt_v08/.
 
 ## Problemas pendentes
-Aprovação visual. As mãos viraram peças próprias (Mão D e Mão E), que entram 3 mm no antebraço: o G3 precisa unir ou dividir. Perto das interfaces congeladas (3 mm) não há relevo, o que limita o alto do braço e a B26. Quadríceps, panturrilha e faixa lateral aparecem pouco porque o short e o meião cobrem quase toda a perna. C-MOUTH-001 continua aberto.
+As mãos viraram peças próprias (Mão D e Mão E), que entram 3 mm no antebraço: o G3 precisa unir ou dividir. Perto das interfaces congeladas (3 mm) não há relevo, o que limita o alto do braço e a B26. Quadríceps, panturrilha e faixa lateral aparecem pouco porque o short e o meião cobrem quase toda a perna. C-MOUTH-001 continua aberto.
 
 ## Próxima tarefa recomendada
-Aprovação da V8 pelo usuário; depois G2-15 (roupa, chuteiras e plaquinhas).
+Merge da branch, se o usuário autorizar. Depois, G2-15 (roupa, chuteiras e plaquinhas), a partir da V8.
 
 ### Para o GPT Work: interfaces G2→G3
 - **Contrato:** engineering/interfaces/body_interfaces.json, situação `frozen` (25/12/2026). Só o Claude Code o altera. Validar com `python3 scripts/sculpt_v07/validate_interfaces.py`.

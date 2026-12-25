@@ -40,5 +40,6 @@ Registro das decisões que o usuário tomou em conversa. Ordem de autoridade do 
 - V6 (G2-12) aprovada visualmente; V6 protegida. Fecha F-001, F-002, F-005, F-007 e F-008.
 - Contorno da V7 (G2-13) aprovado, exceto a cauda; a correção é a revisão 2 (V7.2).
 - V7.2 aprovada em 25/12/2026: a G2-13 está concluída e `body_interfaces.json` está congelado.
+- V8 (G2-14, musculatura e mãos) aprovada em 25/12/2026; V8 protegida.
 - Na aprovação da V7.2 ficou registrado, para a G2-16: de perfil, o gancho da cauda perdeu um pouco da leitura em lua da REF-003. A cauda não muda antes disso.
 - Limites PC-002 (ponta do focinho até Y 40) e PC-003 (profundidade da cabeça sem a nadadeira, até 66 mm).

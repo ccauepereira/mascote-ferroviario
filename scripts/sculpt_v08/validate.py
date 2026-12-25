@@ -53,7 +53,7 @@ runner = subprocess.Popen(['python3', str(HERE/'compare.py'), str(work/'v72.pkl'
 
 out += ['# Validação da V8 (musculatura e mãos, G2-14)', '',
         f'Medições em mm, com `{V8.name}` salvo e reaberto em Blender {bpy.app.version_string}; a V7.2 foi medida na mesma execução. '
-        '**Aprovação técnica não significa aprovação visual.**']
+        '**Aprovação técnica não significa aprovação visual.** O usuário aprovou a V8 em 25/12/2026.']
 
 table('Mãos', ['Grandeza', 'Medido', 'Exigido'], C.hands(new, cat))
 table('Objetos protegidos', ['Item', 'Situação'], C.protected(fp_old, fp_new))

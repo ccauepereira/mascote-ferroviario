@@ -2,7 +2,7 @@
 
 Malha: `blender/blockout/mascote_sculpt_v08.blend`, a partir da V7.2. Medidas, contorno e prova do que não mudou estão em
 [sculpt_v08_validation.md](sculpt_v08_validation.md). A comparação com REF-002 e REF-003 foi feita em particular.
-**Aprovação técnica não é aprovação visual: a V8 aguarda a sua.**
+**O usuário aprovou a V8 em 25/12/2026.**
 
 ![Corpo inteiro, V7.2 e V8](../inspection/sculpt_v08/fase_d_geral.png)
 

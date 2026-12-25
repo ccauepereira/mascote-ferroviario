@@ -1,6 +1,6 @@
 # Validação da V8 (musculatura e mãos, G2-14)
 
-Medições em mm, com `mascote_sculpt_v08.blend` salvo e reaberto em Blender 4.0.2; a V7.2 foi medida na mesma execução. **Aprovação técnica não significa aprovação visual.**
+Medições em mm, com `mascote_sculpt_v08.blend` salvo e reaberto em Blender 4.0.2; a V7.2 foi medida na mesma execução. **Aprovação técnica não significa aprovação visual.** O usuário aprovou a V8 em 25/12/2026.
 
 ## Mãos
 
