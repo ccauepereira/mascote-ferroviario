@@ -43,34 +43,34 @@
   "chanfro_da_base": 0.6
  },
  "base": {
-  "largura_mm": 153.6,
-  "profundidade_mm": 143.46,
+  "largura_mm": 145.1,
+  "profundidade_mm": 135.52,
   "altura_mm": 12.0,
-  "largura_minima_mm": 153.594,
-  "escala_mm_por_unidade": 0.94227,
-  "y_ponta_mm": 84.35,
-  "y_fundo_mm": -59.1,
+  "largura_minima_mm": 145.033,
+  "escala_mm_por_unidade": 0.89013,
+  "y_ponta_mm": 78.7,
+  "y_fundo_mm": -56.82,
   "calcanhar_y_mm": -15.77,
   "faixa_comeca_y_mm": -17.77,
   "centro_de_massa_conjunto_mm": [
-   -0.76,
-   -6.36,
-   77.09
+   -0.79,
+   -6.46,
+   79.66
   ],
   "centro_de_massa_mascote_mm": [
    -1.13,
    -5.51,
    111.05
   ],
-  "cauda_passa_do_contorno_mm": -11.2,
+  "cauda_passa_do_contorno_mm": -8.9,
   "alternativas": {
-   "solas na área branca, 3 mm (pedido)": [
-    153.6,
-    143.5
-   ],
-   "solas dentro do contorno externo, 3 mm": [
+   "solas a 3 mm do contorno (compacta, escolhida)": [
     145.0,
     135.5
+   ],
+   "solas na área branca, 3 mm (pedido original)": [
+    153.6,
+    143.5
    ],
    "solas na área branca, sem margem": [
     145.7,
@@ -78,7 +78,8 @@
    ],
    "116 mm: margem até a borda branca": -11.3,
    "125 mm: margem até a borda branca": -7.8,
-   "135 mm: margem até a borda branca": -4.1
+   "135 mm: margem até a borda branca": -4.1,
+   "153.6 mm: margem até a borda branca": 3.0
   }
  },
  "pinos_sugeridos": {
@@ -271,44 +272,44 @@
    "3mf": "base.3mf",
    "solidos": {
     "base_branco": {
-     "triangulos": 1794,
+     "triangulos": 1872,
      "cascas": 4,
-     "volume_mm3": 5903.8,
-     "massa_pla_g": 7.32,
+     "volume_mm3": 5221.5,
+     "massa_pla_g": 6.47,
      "caixa_mm": [
-      146.72,
-      134.32,
+      138.6,
+      126.89,
       1.2
      ]
     },
     "base_preto": {
-     "triangulos": 3424,
+     "triangulos": 3456,
      "cascas": 1,
-     "volume_mm3": 162263.0,
-     "massa_pla_g": 201.21,
+     "volume_mm3": 144780.5,
+     "massa_pla_g": 179.53,
      "caixa_mm": [
-      153.6,
-      143.46,
+      145.1,
+      135.52,
       12.0
      ]
     },
     "base_vermelho": {
-     "triangulos": 650,
+     "triangulos": 596,
      "cascas": 1,
-     "volume_mm3": 2035.6,
-     "massa_pla_g": 2.52,
+     "volume_mm3": 1801.3,
+     "massa_pla_g": 2.23,
      "caixa_mm": [
-      55.13,
-      71.49,
+      52.08,
+      67.53,
       1.2
      ]
     }
    },
-   "massa_pla_g": 211.05
+   "massa_pla_g": 188.24
   }
  },
  "densidade_pla_g_cm3": 1.24,
- "massa_total_g": 251.0,
+ "massa_total_g": 228.2,
  "arquivos_privados": "base (BLEND, STL, 3MF) e montagem ficam em references/private/parts_01/, fora do git, até autorização",
  "verificacoes": {
   "pecas": [
@@ -413,7 +414,7 @@
    },
    {
     "item": "D: penetração chuteira–meião",
-    "valor": 0.0002,
+    "valor": 0.0,
     "limite": "< 0,02 mm",
     "ok": true
    },
@@ -496,7 +497,7 @@
    },
    {
     "item": "E: penetração chuteira–meião",
-    "valor": 0.0001,
+    "valor": 0.0,
     "limite": "< 0,02 mm",
     "ok": true
    },
@@ -639,8 +640,8 @@
    {
     "item": "largura usada × mínima calculada",
     "valor": [
-     153.6,
-     153.59
+     145.1,
+     145.03
     ],
     "limite": "mínima arredondada para cima em 0,1 mm",
     "ok": true
@@ -671,14 +672,20 @@
    },
    {
     "item": "letras atrás dos calcanhares",
-    "valor": 5.94,
+    "valor": 5.72,
     "limite": "≥ 2 mm",
     "ok": true
    },
    {
-    "item": "solas dentro da área branca",
-    "valor": 3.0,
-    "limite": "≥ 3 mm",
+    "item": "solas dentro da base",
+    "valor": 3.03,
+    "limite": "≥ 3 mm até o contorno (base compacta)",
+    "ok": true
+   },
+   {
+    "item": "solas × limite da área branca",
+    "valor": -0.22,
+    "limite": "≥ −0,5 mm: cobre a borda branca e no máximo encosta na preta",
     "ok": true
    },
    {
@@ -708,21 +715,21 @@
    {
     "item": "cores sem sobreposição nem vão (soma × todo)",
     "valor": [
-     170202.4,
-     170202.43
+     151803.26,
+     151803.27
     ],
     "limite": "iguais em 0,05 mm³",
     "ok": true
    },
    {
     "item": "penetração preto–branco",
-    "valor": 0.0012,
+    "valor": 0.0,
     "limite": "< 0,005 mm",
     "ok": true
    },
    {
     "item": "penetração preto–vermelho",
-    "valor": 0.0002,
+    "valor": 0.0,
     "limite": "< 0,005 mm",
     "ok": true
    },
@@ -734,13 +741,13 @@
    },
    {
     "item": "centro de massa, conjunto com a base: margem",
-    "valor": 52.7,
+    "valor": 50.4,
     "limite": "≥ 8 mm",
     "ok": true
    },
    {
     "item": "centro de massa, só o mascote, sobre a base: margem",
-    "valor": 53.4,
+    "valor": 50.0,
     "limite": "≥ 8 mm",
     "ok": true
    },
@@ -753,8 +760,8 @@
    {
     "item": "cabe na menor mesa",
     "valor": [
-     153.6,
-     143.5
+     145.1,
+     135.5
     ],
     "limite": "220 × 220 mm com 5 mm de borda",
     "ok": true

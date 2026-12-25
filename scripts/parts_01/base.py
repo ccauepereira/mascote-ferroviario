@@ -93,7 +93,8 @@ def placement(width, heel, svg):
     return s, lambda p: (-(p[0]-AXIS)*s, heel-BAND_GAP+(p[1]-front)*s)
 
 
-def fits(width, heel, svg, feet, region='borda_branca', margin=SOLE_MARGIN):
+def fits(width, heel, svg, feet, region='contorno', margin=SOLE_MARGIN):
+    # base compacta, escolhida pelo usuário em 25/12/2026: a margem conta até o fim da base, e a sola pode cobrir a borda branca
     _, to = placement(width, heel, svg)
     loop = [to(p) for p in svg[region][0]]
     return min(edge_dist(p, loop)*(1 if inside(p, loop) else -1) for f in feet.values() for p in f)-margin

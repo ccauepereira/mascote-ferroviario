@@ -63,10 +63,12 @@ def crossings(tree, p, ray):
 def overlap(a, b):
     """Maior penetração entre duas malhas fechadas, em mm: vértices e centros de face de uma dentro da outra."""
     deep = 0.0
+    key = lambda m, q: tuple(sorted(tuple(round(c, 4) for c in m[i]) for i in q))
+    shared = {key(a[0], q) for q in a[1]} & {key(b[0], q) for q in b[1]}   # faces idênticas nas duas: contato, não penetração
     for (v, f), (w, g) in ((a, b), (b, a)):
         tree = BVHTree.FromPolygons(w, g)
         box = [(min(p[i] for p in w), max(p[i] for p in w)) for i in range(3)]
-        points = v+[tuple(sum(v[i][k] for i in q)/len(q) for k in range(3)) for q in f]
+        points = v+[tuple(sum(v[i][k] for i in q)/len(q) for k in range(3)) for q in f if key(v, q) not in shared]
         for p in points:
             if not all(lo < c < hi for c, (lo, hi) in zip(p, box)):
                 continue
@@ -249,8 +251,9 @@ def base():
     letters = [p for l in shape['letras_FAC'] for p in l]
     check('faixa FAC livre atrás dos calcanhares', round(gap, 2), gap >= 1.95, '≥ 2 mm')
     check('letras atrás dos calcanhares', round(heel-max(p[1] for p in letters), 2), max(p[1] for p in letters) < heel-2, '≥ 2 mm')
-    m = min(B.edge_dist(p, shape['borda_branca'][0])*(1 if B.inside(p, shape['borda_branca'][0]) else -1) for f in feet.values() for p in f)
-    check('solas dentro da área branca', round(m, 2), m >= 2.999, '≥ 3 mm')
+    into = lambda k: min(B.edge_dist(p, shape[k][0])*(1 if B.inside(p, shape[k][0]) else -1) for f in feet.values() for p in f)
+    check('solas dentro da base', round(into('contorno'), 2), into('contorno') >= 2.999, '≥ 3 mm até o contorno (base compacta)')
+    check('solas × limite da área branca', round(into('borda_branca'), 2), into('borda_branca') >= -.5, '≥ −0,5 mm: cobre a borda branca e no máximo encosta na preta')
     # assento: contorno do rebaixo na malha × pegada da chuteira
     for t in 'DE':
         seat = [p for n, (v, _) in M.items() for p in v if abs(p[2]-11.4) < 1e-4 and B.edge_dist(p[:2], feet[t]) < .5]
@@ -307,11 +310,11 @@ def base():
                             'distancia_ao_contorno_da_sola_mm': round(B.edge_dist(p, feet[t]), 2), 'material_acima_do_plano_da_sola_mm': round(roof-12, 1),
                             'material_na_base_abaixo_do_assento_mm': 11.4})
     options = {}
-    for label, kw in (('solas na área branca, 3 mm (pedido)', {}), ('solas dentro do contorno externo, 3 mm', {'region': 'contorno'}), ('solas na área branca, sem margem', {'margin': 0})):
+    for label, kw in (('solas a 3 mm do contorno (compacta, escolhida)', {}), ('solas na área branca, 3 mm (pedido original)', {'region': 'borda_branca'}), ('solas na área branca, sem margem', {'region': 'borda_branca', 'margin': 0})):
         w = B.smallest(heel, svg, feet, **kw)
         options[label] = [round(w, 1), round(w*152.245/163.01, 1)]
-    for w in (116, 125, 135):
-        options[f'{w} mm: margem até a borda branca'] = round(B.fits(w, heel, svg, feet, margin=0), 1)
+    for w in (116, 125, 135, 153.6):
+        options[f'{w} mm: margem até a borda branca'] = round(B.fits(w, heel, svg, feet, region='borda_branca', margin=0), 1)
     return {'largura_mm': round(width, 2), 'profundidade_mm': round(depth, 2), 'altura_mm': 12.0, 'largura_minima_mm': round(least, 3), 'escala_mm_por_unidade': round(width/163.01, 5),
             'y_ponta_mm': round(max(ys), 2), 'y_fundo_mm': round(min(ys), 2), 'calcanhar_y_mm': round(heel, 2), 'faixa_comeca_y_mm': round(max(p[1] for p in band), 2),
             'centro_de_massa_conjunto_mm': [round(k, 2) for k in c], 'centro_de_massa_mascote_mm': [round(k, 2) for k in g],
