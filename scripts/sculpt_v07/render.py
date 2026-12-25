@@ -37,15 +37,30 @@ CLOSES = {
     '43_cauda_perfil_inteira': ((-300, -30, 70), (0, -30, 70), 96),
     '44_raiz_perfil': ((-300, -30, 84), (0, -30, 84), 56),
     '45_raiz_costas': ((-6, -330, 90), (-6, -30, 84), 56),
+    # G2-14: a quarta coluna esconde o que está a mais de tantos mm antes do alvo (mão vista por dentro).
+    '50_mao_dorso': ((343, 3, 89), (43, 3, 89), 30),
+    '51_mao_nos': ((200, 70, -40), (44, 3, 84), 30, 20),
+    '52_mao_de_frente': ((48, 303, 92), (43, 3, 89), 30),
+    '53_mao_polegar': ((-240, 110, 100), (41, 4, 89), 30, 17),
+    '54_braco_frente': ((60, 300, 118), (42, -5, 115), 58),
+    '55_braco_fora': ((342, 10, 122), (42, -6, 115), 58),
+    '56_braco_costas': ((75, -305, 122), (42, -7, 115), 58),
+    '57_braco_nadadeira': ((250, -200, 140), (43, -8, 110), 50),
+    '58_pernas_frente': ((40, 300, 75), (0, -2, 59), 70),
+    '59_pernas_costas': ((-40, -300, 75), (0, -6, 59), 70),
+    '60_tronco_frente': ((60, 300, 150), (0, 0, 126), 90),
+    '61_tronco_costas': ((-60, -300, 150), (0, -8, 126), 90),
 }
 views = [(o.name, o, (640, 720)) for o in sorted(scene.objects, key=lambda o: o.name) if o.type == 'CAMERA']
-for name, (pos, target, width) in CLOSES.items():
+for name, (pos, target, width, *near) in CLOSES.items():
     data = bpy.data.cameras.new(name)
     cam = bpy.data.objects.new(name, data)
     scene.collection.objects.link(cam)
     data.type, data.ortho_scale, data.clip_end = 'ORTHO', width, 2000
     cam.location = pos
     cam.rotation_euler = (Vector(target)-cam.location).to_track_quat('-Z', 'Y').to_euler()
+    if near:
+        data.clip_start = (Vector(target)-cam.location).length-near[0]
     views.append((name, cam, (640, 720) if name.startswith('30') else (720, 720)))
 out.mkdir(parents=True, exist_ok=True)
 oidn = getattr(bpy.app.build_options, 'openimagedenoise', False)

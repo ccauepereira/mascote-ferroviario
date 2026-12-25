@@ -1,0 +1,884 @@
+{
+ "schema_version": "1.0.0",
+ "unit": "mm",
+ "task_id": "G2-14",
+ "approved_by": "usuário, 25/12/2026",
+ "coordinate_system": "Eixos do BLEND (X+ lado direito anatômico, Y+ frente, Z+ cima). As operações descrevem o lado direito; o esquerdo é o espelho. Referencial \"arm\" e \"leg\": [z, ângulo em graus em torno do eixo do membro, 0 por fora, 90 à frente, 270 atrás]. \"front\" e \"back\": [x, z] projetado na superfície. \"xyz\": pontos presos à superfície mais próxima.",
+ "rule": "scripts/sculpt_v08 lê este arquivo. enabled=false ou intensity=0 desliga o detalhe; phase diz em qual das quatro fases ele entra (A mãos, B braços, C pernas, D tronco).",
+ "print_limits": {"relief_mm": 0.5, "width_mm": 0.8, "fin_base_mm": 1.6, "fin_edge_mm": 1.2, "hand_groove_depth_mm": 0.6, "reserved_band_mm": 3.0},
+ "details": [
+  {
+   "id": "R-HAND",
+   "name": "Punho fechado com quatro dedos e polegar",
+   "region_id": "HAND",
+   "layer": "R",
+   "tier": "primary",
+   "phase": "A",
+   "description": "Dedos com um quarto da largura do punho, unidos sem arredondar o vão; quatro nós salientes; polegar em duas partes por cima do indicador e do médio; pulso mais fino que a mão.",
+   "source": "REF-002, REF-003",
+   "parameter": "posição, raio e altura de cada dedo, do polegar e do pulso",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.6,
+   "target_width_mm": 0.8,
+   "verification": "corte pelos dedos com 3 vales; linha dos nós com 4 picos; largura do pulso contra a do punho",
+   "by_design_asymmetry": false,
+   "parameters": {
+    "x": {"knuckle": 48.4, "pip": 39.6, "dip": 38.0, "tip": 41.2},
+    "rise": {"pip": 0.1, "dip": 4.6, "tip": 6.8},
+    "spacing": 4.8,
+    "pad": [[45.0, 2.4, 2.0], [40.4, 2.6, 1.95]],
+    "pad_blend": 1.6,
+    "fingers": [
+     {"name": "indicador", "y": 10.0, "z": 83.6, "radius": [2.5, 2.42, 2.2, 1.85], "knuckle": 1.2, "pad_shift": 0.45},
+     {"name": "medio", "y": 5.2, "z": 82.2, "radius": [2.5, 2.42, 2.2, 1.85], "knuckle": 1.2},
+     {"name": "anelar", "y": 0.4, "z": 82.0, "radius": [2.48, 2.4, 2.18, 1.82], "knuckle": 0.95},
+     {"name": "minimo", "y": -4.4, "z": 83.0, "radius": [2.45, 2.34, 2.14, 1.8], "knuckle": 0.85, "pad_shift": -0.45}
+    ],
+    "knuckle_bump": {"radius": 2.0, "direction": [0.75, 0, -0.66], "blend": 0.35},
+    "metacarpal": {"x": 46.6, "y_scale": 0.45, "y_shift": 0.6, "z": 95.6, "radius": 2.1, "blend": 1.3},
+    "dorsum": {"center": [45.6, 3.0, 90.8], "radii": [4.0, 8.4, 7.4]},
+    "palm": {"center": [42.6, 2.8, 89.6], "radii": [4.4, 7.6, 5.6]},
+    "thumb": [[44.2, 8.0, 94.4, 3.0], [39.6, 12.2, 92.4, 2.85], [35.2, 10.8, 88.6, 2.45], [34.8, 5.2, 86.6, 2.0]],
+    "thumb_blend": 0.3,
+    "wrist": {"cut_z": 99.0, "stub_mm": 3.0, "inset_mm": 0.35},
+    "groove": 1.3
+   },
+   "operations": [
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[37.6, 7.9, 81.6], [37.2, 10.0, 81.69999999999999], [37.6, 12.1, 81.6]],
+     "depth": 0.6,
+     "width": 0.9,
+     "fade": 0.8
+    },
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[36.2, 8.4, 89.0], [35.6, 10.0, 89.19999999999999], [36.2, 11.6, 89.0]],
+     "depth": 0.5,
+     "width": 0.8,
+     "fade": 0.6
+    },
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[37.6, 3.1, 80.2], [37.2, 5.2, 80.3], [37.6, 7.300000000000001, 80.2]],
+     "depth": 0.6,
+     "width": 0.9,
+     "fade": 0.8
+    },
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[36.2, 3.6, 87.60000000000001], [35.6, 5.2, 87.8], [36.2, 6.800000000000001, 87.60000000000001]],
+     "depth": 0.5,
+     "width": 0.8,
+     "fade": 0.6
+    },
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[37.6, -1.7000000000000002, 80.0], [37.2, 0.4, 80.1], [37.6, 2.5, 80.0]],
+     "depth": 0.6,
+     "width": 0.9,
+     "fade": 0.8
+    },
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[36.2, -1.2000000000000002, 87.4], [35.6, 0.4, 87.6], [36.2, 2.0, 87.4]],
+     "depth": 0.5,
+     "width": 0.8,
+     "fade": 0.6
+    },
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[37.6, -6.5, 81.0], [37.2, -4.4, 81.1], [37.6, -2.3000000000000003, 81.0]],
+     "depth": 0.6,
+     "width": 0.9,
+     "fade": 0.8
+    },
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[36.2, -6.0, 88.4], [35.6, -4.4, 88.6], [36.2, -2.8000000000000003, 88.4]],
+     "depth": 0.5,
+     "width": 0.8,
+     "fade": 0.6
+    },
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[33.2, 11.6, 89.8], [34.0, 13.2, 88.0], [36.4, 12.6, 86.4], [37.4, 10.6, 86.2]],
+     "depth": 0.6,
+     "width": 0.9,
+     "fade": 1.6
+    },
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[36.4, 11.6, 86.2], [36.7, 10.0, 85.1], [36.7, 7.6, 84.5], [36.6, 5.2, 84.0], [36.9, 3.6, 84.3]],
+     "depth": 0.85,
+     "width": 1.0,
+     "fade": 1.0
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "name": "Dobras nos nós e tendões no dorso da mão",
+   "region_id": "HAND",
+   "layer": "B",
+   "tier": "secondary",
+   "phase": "A",
+   "description": "Dobra atrás de cada nó e quatro tendões leves no dorso.",
+   "source": "proposta aprovada",
+   "parameter": "curvas no dorso",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.5,
+   "target_width_mm": 0.8,
+   "verification": "altura do tendão e fundura da dobra medidas na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[50.3, 7.7, 86.6], [51.3, 10.0, 87.39999999999999], [50.3, 12.3, 86.6]],
+     "depth": 0.55,
+     "width": 1.1,
+     "fade": 2.4
+    },
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[50.3, 2.9000000000000004, 85.2], [51.3, 5.2, 86.0], [50.3, 7.5, 85.2]],
+     "depth": 0.55,
+     "width": 1.1,
+     "fade": 2.4
+    },
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[50.3, -1.9, 85.0], [51.3, 0.4, 85.8], [50.3, 2.6999999999999997, 85.0]],
+     "depth": 0.55,
+     "width": 1.1,
+     "fade": 2.4
+    },
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[50.3, -6.7, 86.0], [51.3, -4.4, 86.8], [50.3, -2.1000000000000005, 86.0]],
+     "depth": 0.55,
+     "width": 1.1,
+     "fade": 2.4
+    },
+    {
+     "op": "ridge",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[49.0, 5.1, 97.2], [50.0, 7.9, 92.0], [50.8, 9.5, 87.39999999999999]],
+     "depth": 0.5,
+     "width": 1.0,
+     "fade": 1.6
+    },
+    {
+     "op": "ridge",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[49.0, 2.9400000000000004, 97.2], [50.0, 4.54, 92.0], [50.8, 4.9399999999999995, 86.0]],
+     "depth": 0.5,
+     "width": 1.0,
+     "fade": 1.6
+    },
+    {
+     "op": "ridge",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[49.0, 0.78, 97.2], [50.0, 1.18, 92.0], [50.8, 0.38, 85.8]],
+     "depth": 0.5,
+     "width": 1.0,
+     "fade": 1.6
+    },
+    {
+     "op": "ridge",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[49.0, -1.3800000000000003, 97.2], [50.0, -2.18, 92.0], [50.8, -4.18, 86.8]],
+     "depth": 0.5,
+     "width": 1.0,
+     "fade": 1.6
+    }
+   ]
+  },
+  {
+   "id": "B30",
+   "name": "Dobras de pele no punho fechado",
+   "region_id": "HAND",
+   "layer": "B",
+   "tier": "secondary",
+   "phase": "A",
+   "description": "Pregas curtas na raiz do polegar e no pulso.",
+   "source": "proposta aprovada",
+   "parameter": "curvas na pele",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.5,
+   "target_width_mm": 0.8,
+   "verification": "fundura medida na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {
+     "op": "groove",
+     "piece": "hand",
+     "frame": "xyz",
+     "path": [[46.8, 11.0, 95.4], [43.6, 13.0, 96.0], [40.0, 13.4, 95.0], [37.6, 12.4, 93.2]],
+     "depth": 0.55,
+     "width": 1.0,
+     "fade": 2.6
+    },
+    {
+     "op": "groove",
+     "piece": "arm",
+     "frame": "arm",
+     "path": [[101.4, 45], [102.4, 100], [101.8, 150], [101.0, 185]],
+     "depth": 0.5,
+     "width": 1.0,
+     "fade": 4.0
+    }
+   ]
+  },
+  {
+   "id": "R-ARM",
+   "name": "Massas do braço de fisiculturista",
+   "region_id": "ARM-UPPER",
+   "layer": "R",
+   "tier": "primary",
+   "phase": "B",
+   "description": "Deltoide, bíceps com pico, braquial, tríceps em ferradura, cotovelo com ponta, braquiorradial, flexores e extensores, punho mais estreito.",
+   "source": "REF-002, REF-003",
+   "parameter": "massas do campo com a suavidade de emenda de cada região",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.8,
+   "target_width_mm": 1.2,
+   "verification": "sulcos entre as massas medidos na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [36.0, -4.4, 125.4], "radii": [7.6, 8.2, 8.6], "rotation": [0, -6, 0], "k": 0.5},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [35.3, -3.6, 123.8], "radii": [5.2, 5.4, 5.0], "rotation": [0, 0, 0], "k": 0.8},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [41.6, -16.0, 122.4], "radii": [4.4, 6.2, 7.6], "rotation": [8, 6, 0], "k": 0.6},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [35.6, -14.4, 123.6], "radii": [6.2, 8.4, 7.8], "rotation": [6, -4, 0], "k": 0.6},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [46.0, -10.0, 124.2], "radii": [3.5, 5.4, 7.2], "rotation": [0, -8, 0], "k": 0.6},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [43.4, -4.6, 128.0], "radii": [3.4, 3.6, 6.0], "rotation": [0, 0, 0], "k": 0.7},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [43.8, -15.4, 127.6], "radii": [3.4, 3.6, 6.0], "rotation": [0, 0, 0], "k": 0.7},
+    {"op": "add", "piece": "arm", "shape": "ellipsoid", "center": [40.8, -17.0, 113.6], "radii": [2.8, 3.0, 3.8], "rotation": [0, 0, 0], "k": 1.4},
+    {
+     "op": "add",
+     "piece": "arm",
+     "shape": "chain",
+     "points": [[46.6, -8, 121.4, 3.0], [47.6, -4.2, 116.6, 5.1], [47.4, -1.8, 111.4, 5.0], [46.8, 0.2, 106, 3.4], [46.6, 0.8, 101, 1.9]],
+     "k": 0.55
+    },
+    {
+     "op": "add",
+     "piece": "arm",
+     "shape": "chain",
+     "points": [[37.4, -5.6, 116, 3.4], [36.8, -4.6, 110.6, 4.5], [38.8, -2.6, 105, 3.5], [41.6, -0.4, 100.5, 1.9]],
+     "k": 0.7
+    },
+    {
+     "op": "add",
+     "piece": "arm",
+     "shape": "chain",
+     "points": [[47, -13.4, 116, 2.8], [49, -12, 110, 4.2], [48.6, -8.8, 104, 3.8], [48.0, -5.6, 100, 2.2]],
+     "k": 0.55
+    },
+    {
+     "op": "add",
+     "piece": "arm",
+     "shape": "chain",
+     "points": [[37.4, -13.4, 114.6, 3.2], [37.4, -12.4, 108.6, 4.3], [40.8, -8.8, 102.6, 3.0], [42.4, -6.4, 100, 1.9]],
+     "k": 0.7
+    },
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[127, 68], [121, 62], [117, 70], [113.5, 88]], "depth": 0.9, "width": 1.6, "fade": 2.0},
+    {
+     "op": "groove",
+     "piece": "arm",
+     "frame": "arm",
+     "path": [[123, 188], [118, 180], [114, 168], [111, 160]],
+     "depth": 1.0,
+     "width": 1.8,
+     "fade": 2.0
+    },
+    {
+     "op": "groove",
+     "piece": "arm",
+     "frame": "arm",
+     "path": [[126, 318], [121, 312], [117, 320], [114.5, 338]],
+     "depth": 0.8,
+     "width": 1.5,
+     "fade": 2.0
+    },
+    {
+     "op": "groove",
+     "piece": "arm",
+     "frame": "arm",
+     "path": [[124, 236], [120.5, 246], [118, 262], [118.4, 278], [121, 292], [125, 302]],
+     "depth": 1.2,
+     "width": 2.0,
+     "fade": 2.0
+    },
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[126, 266], [122, 263], [119.5, 264]], "depth": 0.6, "width": 1.2, "fade": 2.0},
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[115.6, 70], [114.2, 105], [115.2, 145]], "depth": 0.7, "width": 1.2, "fade": 2.0}
+   ]
+  },
+  {
+   "id": "B22",
+   "name": "Antebraço com flexores e extensores separados",
+   "region_id": "ARM-FOREARM",
+   "layer": "B",
+   "tier": "primary",
+   "phase": "B",
+   "description": "Braquiorradial saltado e um sulco entre cada grupo.",
+   "source": "proposta aprovada",
+   "parameter": "curvas dos sulcos no antebraço",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.9,
+   "target_width_mm": 1.4,
+   "verification": "fundura de cada sulco medida na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[116, 78], [111, 92], [106, 100], [101, 92]], "depth": 0.9, "width": 1.5, "fade": 2.0},
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[118, 18], [112, 6], [107, 358], [102, 10]], "depth": 0.9, "width": 1.5, "fade": 2.0},
+    {
+     "op": "groove",
+     "piece": "arm",
+     "frame": "arm",
+     "path": [[113, 282], [108, 272], [104, 280], [100.5, 292]],
+     "depth": 0.75,
+     "width": 1.4,
+     "fade": 2.0
+    },
+    {
+     "op": "groove",
+     "piece": "arm",
+     "frame": "arm",
+     "path": [[113, 190], [108, 182], [103, 190], [100.5, 196]],
+     "depth": 0.6,
+     "width": 1.3,
+     "fade": 2.0
+    }
+   ]
+  },
+  {
+   "id": "B23",
+   "name": "Bíceps com pico e divisão",
+   "region_id": "ARM-UPPER",
+   "layer": "B",
+   "tier": "secondary",
+   "phase": "B",
+   "description": "Divisão leve ao longo do bíceps.",
+   "source": "proposta aprovada",
+   "parameter": "curva sobre o pico",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.55,
+   "target_width_mm": 1.2,
+   "verification": "fundura medida na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [{"op": "groove", "piece": "arm", "frame": "arm", "path": [[117, 142], [121, 134], [125, 130]], "depth": 0.55, "width": 1.2, "fade": 2.0}]
+  },
+  {
+   "id": "B20",
+   "name": "Três cabeças do deltoide",
+   "region_id": "ARM-SHOULDER",
+   "layer": "B",
+   "tier": "primary",
+   "phase": "B",
+   "description": "As três cabeças descem da manga e convergem na inserção; marcadas de leve também na manga justa.",
+   "source": "proposta aprovada",
+   "parameter": "sulcos em V no braço e na manga",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.8,
+   "target_width_mm": 1.4,
+   "verification": "fundura medida no braço e na camisa",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[129, 48], [124, 34], [119.6, 8]], "depth": 0.85, "width": 1.4, "fade": 1.5},
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[129, 312], [124, 330], [119.6, 6]], "depth": 0.85, "width": 1.4, "fade": 1.5},
+    {"op": "groove", "piece": "shirt", "frame": "arm", "path": [[146, 30], [138, 36], [131, 28], [128, 18]], "depth": 0.55, "width": 1.8, "fade": 3.0},
+    {
+     "op": "groove",
+     "piece": "shirt",
+     "frame": "arm",
+     "path": [[146, 330], [138, 322], [131, 330], [128, 340]],
+     "depth": 0.55,
+     "width": 1.8,
+     "fade": 3.0
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "name": "Veias de fisiculturista",
+   "region_id": "ARM-FOREARM",
+   "layer": "B",
+   "tier": "primary",
+   "phase": "B",
+   "description": "Três veias ramificadas e sinuosas em cada antebraço, afinando nas pontas, e uma veia longa com ramo no bíceps.",
+   "source": "proposta aprovada (UD-024)",
+   "parameter": "curvas, altura e largura de cada veia",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.6,
+   "target_width_mm": 1.0,
+   "verification": "altura e largura de cada veia medidas na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {
+     "op": "ridge",
+     "piece": "arm",
+     "frame": "arm",
+     "path": [[100.2, 68], [103, 58], [105.5, 69], [108, 52], [110.6, 63], [113, 50], [116.5, 68]],
+     "depth": 0.85,
+     "width": 1.3,
+     "fade": 3.0
+    },
+    {
+     "op": "ridge",
+     "piece": "arm",
+     "frame": "arm",
+     "path": [[108, 52], [109.8, 34], [112.4, 30], [114.6, 16]],
+     "depth": 0.7,
+     "width": 1.05,
+     "fade": 1.8
+    },
+    {
+     "op": "ridge",
+     "piece": "arm",
+     "frame": "arm",
+     "path": [[100.6, 126], [103.4, 139], [106, 119], [109.2, 129], [112, 113], [115.4, 120]],
+     "depth": 0.8,
+     "width": 1.2,
+     "fade": 3.0
+    },
+    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[106, 119], [108.6, 101], [111.6, 97]], "depth": 0.65, "width": 1.0, "fade": 1.8},
+    {
+     "op": "ridge",
+     "piece": "arm",
+     "frame": "arm",
+     "path": [[101, 340], [104, 333], [106.8, 343], [109.8, 332], [112.8, 340]],
+     "depth": 0.75,
+     "width": 1.15,
+     "fade": 2.6
+    },
+    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[104, 333], [106.4, 348], [109.2, 353]], "depth": 0.6, "width": 1.0, "fade": 1.6},
+    {
+     "op": "ridge",
+     "piece": "arm",
+     "frame": "arm",
+     "path": [[114.8, 110], [117.4, 122], [119.6, 111], [121.8, 127], [123.4, 119], [125.2, 131]],
+     "depth": 0.75,
+     "width": 1.2,
+     "fade": 2.6
+    },
+    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[119.6, 111], [121.2, 96], [123.4, 90]], "depth": 0.6, "width": 1.0, "fade": 1.6}
+   ]
+  },
+  {
+   "id": "B21",
+   "name": "Tendões do punho",
+   "region_id": "ARM-FOREARM",
+   "layer": "B",
+   "tier": "secondary",
+   "phase": "B",
+   "description": "Três tendões na face de dentro do pulso.",
+   "source": "proposta aprovada",
+   "parameter": "curvas no pulso",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.5,
+   "target_width_mm": 0.9,
+   "verification": "altura medida na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[99.6, 112], [102.5, 109], [106, 104]], "depth": 0.55, "width": 0.95, "fade": 1.6},
+    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[99.6, 136], [102.5, 133], [106, 128]], "depth": 0.55, "width": 0.95, "fade": 1.6},
+    {"op": "ridge", "piece": "arm", "frame": "arm", "path": [[99.6, 160], [102.5, 157], [106, 152]], "depth": 0.55, "width": 0.95, "fade": 1.6}
+   ]
+  },
+  {
+   "id": "B18",
+   "name": "Dobras de pele no cotovelo",
+   "region_id": "ARM-UPPER",
+   "layer": "B",
+   "tier": "secondary",
+   "phase": "B",
+   "description": "Duas pregas curtas acima e abaixo da ponta do cotovelo.",
+   "source": "proposta aprovada",
+   "parameter": "curvas atrás do cotovelo",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.5,
+   "target_width_mm": 0.9,
+   "verification": "fundura medida na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[114.8, 246], [115.8, 268], [114.6, 292]], "depth": 0.55, "width": 0.9, "fade": 1.5},
+    {"op": "groove", "piece": "arm", "frame": "arm", "path": [[111.8, 252], [111.0, 270], [111.8, 288]], "depth": 0.55, "width": 0.9, "fade": 1.5}
+   ]
+  },
+  {
+   "id": "B4",
+   "name": "Nadadeira do antebraço",
+   "region_id": "ARM-FOREARM",
+   "layer": "B",
+   "tier": "secondary",
+   "phase": "B",
+   "description": "Aba triangular atrás e por fora do antebraço, varrida para o cotovelo, robusta para impressão, de ponta arredondada.",
+   "source": "proposta aprovada (UD-023)",
+   "parameter": "direção, base, ponta e espessura da aba",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": null,
+   "target_width_mm": 1.2,
+   "verification": "espessura na base e na borda, saliência e distância ao corpo",
+   "by_design_asymmetry": false,
+   "parameters": {
+    "angle_deg": 305,
+    "base_z": [101.8, 111.8],
+    "tip": {"z": 115.2, "out": 6.0},
+    "sink": 1.8,
+    "thickness": {"base": 1.9, "edge": 1.45},
+    "round": 0.8,
+    "blend": 1.0
+   },
+   "operations": []
+  },
+  {
+   "id": "R-LEG",
+   "name": "Joelho e quadríceps de fisiculturista",
+   "region_id": "LEG-KNEE",
+   "layer": "R",
+   "tier": "primary",
+   "phase": "C",
+   "description": "Gota do vasto medial, reto e vasto lateral separados, patela achatada e tendão, sem a esfera da V7.",
+   "source": "REF-002, REF-003",
+   "parameter": "massas do campo entre a bainha do short e o meião",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.8,
+   "target_width_mm": 1.2,
+   "verification": "contorno e sulcos medidos na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {"op": "add", "piece": "leg", "shape": "ellipsoid", "center": [25.2, 1.8, 69.4], "radii": [3.9, 7.6, 8.4], "rotation": [0, 8, 0], "k": 1.2},
+    {"op": "add", "piece": "leg", "shape": "chain", "points": [[14.4, 4.0, 69.6, 4.6], [15.4, 6.0, 64.6, 4.1], [17.4, 6.4, 60.8, 2.3]], "k": 0.6},
+    {"op": "add", "piece": "leg", "shape": "chain", "points": [[20.8, 5.4, 73.0, 4.8], [21.2, 6.4, 66.6, 3.9], [21.4, 5.8, 62.8, 2.6]], "k": 0.6},
+    {"op": "add", "piece": "leg", "shape": "chain", "points": [[26.0, 2.4, 72.0, 4.3], [26.0, 3.8, 65.4, 3.7], [24.8, 5.0, 61.4, 2.0]], "k": 0.6},
+    {"op": "add", "piece": "leg", "shape": "ellipsoid", "center": [21.4, 5.6, 59.4], "radii": [3.7, 3.0, 3.9], "rotation": [-10, 0, 0], "k": 0.5},
+    {"op": "add", "piece": "leg", "shape": "chain", "points": [[21.4, 5.6, 56.6, 1.9], [21.4, 3.4, 52.6, 2.3], [21.8, 2, 44, 2.2]], "k": 0.8},
+    {"op": "cut", "piece": "leg", "shape": "chain", "points": [[14.9, 9.4, 58.8, 0.7], [15.6, 8.4, 55.6, 1.0], [17.4, 8, 53, 0.8]], "k": 2.0},
+    {"op": "cut", "piece": "leg", "shape": "chain", "points": [[27.6, 8.4, 60.5, 0.6], [27.4, 7.8, 57, 0.8], [25.8, 7.7, 53.4, 0.7]], "k": 2.0},
+    {"op": "add", "piece": "leg", "shape": "chain", "points": [[13.6, -8.6, 73, 3.8], [13, -9, 65, 3.4], [13.4, -8.6, 60, 2.6]], "k": 1.4},
+    {"op": "add", "piece": "leg", "shape": "chain", "points": [[23.6, -8.6, 73, 3.8], [25, -8.8, 65, 3.4], [26, -8.6, 60, 2.6]], "k": 1.4},
+    {
+     "op": "cut",
+     "piece": "leg",
+     "shape": "chain",
+     "points": [[19.4, -17.4, 68, 2], [19.6, -16.4, 62.5, 2.4], [20.6, -18.2, 57, 1.8], [21, -19, 51, 1.6]],
+     "k": 2.0
+    }
+   ]
+  },
+  {
+   "id": "B25",
+   "name": "Joelho musculoso",
+   "region_id": "LEG-KNEE",
+   "layer": "B",
+   "tier": "secondary",
+   "phase": "C",
+   "description": "Contorno da patela e do tendão.",
+   "source": "proposta aprovada",
+   "parameter": "curvas em torno da patela",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.6,
+   "target_width_mm": 1.0,
+   "verification": "fundura medida na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {
+     "op": "groove",
+     "piece": "leg",
+     "frame": "leg",
+     "path": [[62.6, 122], [59.4, 108], [57.2, 96], [56.6, 90], [57.2, 84], [59.4, 72], [62.6, 58]],
+     "depth": 0.7,
+     "width": 1.1,
+     "fade": 1.5
+    },
+    {"op": "groove", "piece": "leg", "frame": "leg", "path": [[63.0, 108], [64.0, 92], [63.0, 76]], "depth": 0.55, "width": 1.0, "fade": 1.2}
+   ]
+  },
+  {
+   "id": "B26",
+   "name": "Quadríceps separado abaixo do short",
+   "region_id": "LEG-THIGH",
+   "layer": "B",
+   "tier": "secondary",
+   "phase": "C",
+   "description": "Sulcos entre o reto e os vastos.",
+   "source": "proposta aprovada",
+   "parameter": "curvas na coxa",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.8,
+   "target_width_mm": 1.3,
+   "verification": "fundura medida na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {"op": "groove", "piece": "leg", "frame": "leg", "path": [[66, 104], [62.5, 112], [59.6, 128]], "depth": 0.85, "width": 1.3, "fade": 1.5},
+    {"op": "groove", "piece": "leg", "frame": "leg", "path": [[66, 70], [63, 66], [60, 54]], "depth": 0.85, "width": 1.3, "fade": 1.5}
+   ]
+  },
+  {
+   "id": "B27",
+   "name": "Panturrilha em diamante acima do meião",
+   "region_id": "LEG-CALF",
+   "layer": "B",
+   "tier": "primary",
+   "phase": "C",
+   "description": "Duas cabeças da panturrilha separadas, e a fossa atrás do joelho.",
+   "source": "proposta aprovada",
+   "parameter": "massas e curvas atrás da perna",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.8,
+   "target_width_mm": 1.4,
+   "verification": "fundura do sulco do meio medida na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {"op": "add", "piece": "leg", "shape": "ellipsoid", "center": [17.6, -10.4, 57.2], "radii": [4.1, 5.7, 6.0], "rotation": [0, 0, 0], "k": 0.5},
+    {"op": "add", "piece": "leg", "shape": "ellipsoid", "center": [24.8, -10.4, 57.6], "radii": [3.9, 5.5, 5.6], "rotation": [0, 0, 0], "k": 0.5},
+    {"op": "groove", "piece": "leg", "frame": "leg", "path": [[54, 270], [57.5, 269], [61, 270]], "depth": 0.9, "width": 1.4, "fade": 1.5},
+    {"op": "groove", "piece": "leg", "frame": "leg", "path": [[65, 292], [62, 281], [60.2, 270]], "depth": 0.6, "width": 1.2, "fade": 1.2},
+    {"op": "groove", "piece": "leg", "frame": "leg", "path": [[65, 248], [62, 259], [60.2, 270]], "depth": 0.6, "width": 1.2, "fade": 1.2}
+   ]
+  },
+  {
+   "id": "B28",
+   "name": "Faixa lateral da coxa",
+   "region_id": "LEG-THIGH",
+   "layer": "B",
+   "tier": "tertiary",
+   "phase": "C",
+   "description": "Sulco ao longo da lateral.",
+   "source": "proposta aprovada",
+   "parameter": "curva na lateral",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.6,
+   "target_width_mm": 1.6,
+   "verification": "fundura medida na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [{"op": "groove", "piece": "leg", "frame": "leg", "path": [[66, 8], [61, 2], [57, 354]], "depth": 0.6, "width": 1.6, "fade": 1.5}]
+  },
+  {
+   "id": "B29",
+   "name": "Veias na panturrilha",
+   "region_id": "LEG-CALF",
+   "layer": "B",
+   "tier": "tertiary",
+   "phase": "C",
+   "description": "Duas veias curtas e sinuosas.",
+   "source": "proposta aprovada",
+   "parameter": "curvas atrás da perna",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.55,
+   "target_width_mm": 1.0,
+   "verification": "altura medida na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {
+     "op": "ridge",
+     "piece": "leg",
+     "frame": "leg",
+     "path": [[56.6, 243], [58.4, 235], [60.2, 247], [62.6, 238]],
+     "depth": 0.65,
+     "width": 1.05,
+     "fade": 1.6
+    },
+    {
+     "op": "ridge",
+     "piece": "leg",
+     "frame": "leg",
+     "path": [[56.8, 304], [58.8, 294], [60.6, 301], [62.4, 295]],
+     "depth": 0.6,
+     "width": 1.0,
+     "fade": 1.6
+    }
+   ]
+  },
+  {
+   "id": "R-TORSO",
+   "name": "Peito e costas sob a camisa",
+   "region_id": "TORSO-CHEST",
+   "layer": "R",
+   "tier": "secondary",
+   "phase": "D",
+   "description": "Peitorais marcados embaixo e costas com menos músculo que na V7.",
+   "source": "REF-002, REF-003",
+   "parameter": "volume das escápulas, dorsais e sulco da coluna",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.55,
+   "target_width_mm": 2.0,
+   "verification": "perfil e vista de costas contra a V7.2",
+   "by_design_asymmetry": false,
+   "parameters": {
+    "scapula": {"center": [12.0, -18.4, 139], "radii": [14, 11.0, 13.5], "blend": 7},
+    "lat": {"center": [20.2, -12.6, 124.5], "radii": [6.6, 10.0, 14], "blend": 7},
+    "spine": {"radius": [1.6, 2.8, 2.8, 1.4], "blend": 6}
+   },
+   "operations": [
+    {
+     "op": "groove",
+     "piece": "shirt",
+     "frame": "front",
+     "path": [[1.2, 126.4], [7, 123.8], [14, 124.2], [21, 128]],
+     "depth": 0.65,
+     "width": 2.2,
+     "fade": 3.0
+    }
+   ]
+  },
+  {
+   "id": "B15",
+   "name": "Gomos do abdômen",
+   "region_id": "TORSO-CHEST",
+   "layer": "B",
+   "tier": "tertiary",
+   "phase": "D",
+   "description": "Linha do meio e dois vincos de cada lado, suaves.",
+   "source": "proposta aprovada",
+   "parameter": "curvas na camisa",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.55,
+   "target_width_mm": 1.8,
+   "verification": "fundura medida na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {"op": "groove", "piece": "shirt", "frame": "front", "path": [[0, 106.8], [0, 114], [0, 121.5]], "depth": 0.55, "width": 2.0, "fade": 3.0},
+    {"op": "groove", "piece": "shirt", "frame": "front", "path": [[0.6, 113.0], [4.6, 113.8], [9.6, 112.4]], "depth": 0.55, "width": 1.8, "fade": 2.0},
+    {"op": "groove", "piece": "shirt", "frame": "front", "path": [[0.6, 119.2], [4.4, 120.0], [9.0, 118.6]], "depth": 0.55, "width": 1.8, "fade": 2.0},
+    {"op": "groove", "piece": "shirt", "frame": "front", "path": [[10.8, 108], [10.4, 114], [11.6, 121]], "depth": 0.5, "width": 2.2, "fade": 3.0}
+   ]
+  },
+  {
+   "id": "B16",
+   "name": "Trapézio e clavícula na gola",
+   "region_id": "TORSO-CHEST",
+   "layer": "B",
+   "tier": "tertiary",
+   "phase": "D",
+   "description": "Clavícula em relevo raso abaixo da gola e contorno do trapézio nas costas.",
+   "source": "proposta aprovada",
+   "parameter": "curvas na camisa",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.55,
+   "target_width_mm": 2.0,
+   "verification": "altura medida na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {"op": "ridge", "piece": "shirt", "frame": "front", "path": [[4.2, 140.6], [10, 142.0], [17.5, 144.6]], "depth": 0.6, "width": 2.2, "fade": 2.5},
+    {
+     "op": "groove",
+     "piece": "shirt",
+     "frame": "back",
+     "path": [[2.5, 151], [10, 146.5], [19, 147], [25, 149]],
+     "depth": 0.55,
+     "width": 2.4,
+     "fade": 3.0
+    }
+   ]
+  },
+  {
+   "id": "B17",
+   "name": "Escápulas e dorsais na camisa",
+   "region_id": "TORSO-CHEST",
+   "layer": "B",
+   "tier": "tertiary",
+   "phase": "D",
+   "description": "Contorno suave das escápulas e da borda dos dorsais.",
+   "source": "proposta aprovada",
+   "parameter": "curvas nas costas",
+   "enabled": true,
+   "intensity": 1.0,
+   "target_depth_mm": 0.55,
+   "target_width_mm": 2.6,
+   "verification": "fundura medida na malha",
+   "by_design_asymmetry": false,
+   "parameters": {},
+   "operations": [
+    {
+     "op": "groove",
+     "piece": "shirt",
+     "frame": "back",
+     "path": [[3.6, 143], [8, 136.4], [15, 132.2], [22.6, 134.4]],
+     "depth": 0.55,
+     "width": 2.6,
+     "fade": 3.5
+    },
+    {
+     "op": "groove",
+     "piece": "shirt",
+     "frame": "back",
+     "path": [[24, 131], [17, 121], [9.5, 112.5], [4, 108.4]],
+     "depth": 0.5,
+     "width": 2.8,
+     "fade": 4.0
+    }
+   ]
+  }
+ ]
+}
