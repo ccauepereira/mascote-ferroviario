@@ -79,7 +79,6 @@ Diferença para o contrato. Limites: 0,1 mm, 0,5° e 0,1 mm. O plano dos braços
 | right_sole | 0.000 | 0.00 | 0.000 | Sim |
 | shirt_hem | 0.073 | 0.14 | 0.050 | Sim |
 | shorts_waist | 0.000 | 0.00 | 0.000 | Sim |
-| tail_root | — | — | sem uso: Cauda foi retirada | Sim |
 
 ## Sólidos de cor
 

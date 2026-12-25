@@ -29,5 +29,5 @@ Os verificadores da V9 receberam ajustes para aceitar só o que as decisões man
 
 ## Para o usuário decidir
 
-- **PC-004:** o contrato congelado ainda cita `tail_root` e `tail_segment`, que ficaram sem uso. Não foi alterado; a proposta está em [CHANGE_PROPOSALS.md](../docs/reverse_engineering/CHANGE_PROPOSALS.md).
+- **PC-004, autorizada e aplicada em 25/12/2026:** `tail_root` e `tail_segment` saíram do contrato, agora na versão 2.0.0. Ver [CHANGE_PROPOSALS.md](../docs/reverse_engineering/CHANGE_PROPOSALS.md).
 - Continuam abertos da V9: tamanho do escudo do short (8,8 mm de altura), cor da boca (C-MOUTH-001) e listras do punho vistas de perfil.

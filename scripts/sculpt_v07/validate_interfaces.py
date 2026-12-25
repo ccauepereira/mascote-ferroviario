@@ -26,7 +26,8 @@ REGIONS = 'engineering/specifications/anatomy_regions.json'
 # Interface medida numa revisão posterior da geometria declara o próprio arquivo: aqui está a tabela de objetos dele.
 REVISIONS = {'blender/blockout/mascote_sculpt_v07_2.blend': 'engineering/measurements/v07_2_objects.csv'}
 REQUIRED = [f'{s}_{n}' for s in ('left', 'right') for n in ('ankle', 'sole', 'sock_top', 'arm', 'shorts_hem')]
-REQUIRED += ['tail_root', 'tail_segment', 'neck', 'shirt_hem', 'shorts_waist']
+REQUIRED += ['neck', 'shirt_hem', 'shorts_waist']
+TAIL = ['tail_root', 'tail_segment']      # só no contrato 1.x (arquivado): a UD-034 retirou a cauda, pela PC-004
 dot = lambda a, b: sum(x*y for x, y in zip(a, b))
 cross = lambda a, b: (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
 
@@ -76,7 +77,12 @@ def check(root, contract=None):
         for err in Draft202012Validator(schema).iter_errors(doc):
             fail('I_SCHEMA', f'{list(err.absolute_path)}: {err.message[:140]}')
 
-    for name in sorted(set(REQUIRED)-set(names)):
+    first = str(doc.get('schema_version', '')).startswith('1.')
+    for name in sorted(set(names) & set(TAIL)) if not first else ():
+        fail('I_RETIRED', f'interface retirada pela UD-034: {name}')
+    if not first and {r.get('interface_id') for r in doc.get('retired_interfaces', [])} != set(TAIL):
+        fail('I_RETIRED', 'o contrato precisa declarar as interfaces retiradas')
+    for name in sorted({*REQUIRED, *(TAIL if first else ())}-set(names)):
         fail('I_MISSING', f'interface ausente: {name}')
     for name in sorted({n for n in names if names.count(n) > 1}):
         fail('I_DUPLICATE', f'interface repetida: {name}')

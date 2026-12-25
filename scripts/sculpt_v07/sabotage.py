@@ -20,7 +20,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 from protected_blend import git_blob  # noqa: E402
 
-V7, CONTRACT = ROOT/'blender/blockout/mascote_sculpt_v07.blend', ROOT/'engineering/interfaces/body_interfaces.json'
+V7, CONTRACT = ROOT/'blender/blockout/mascote_sculpt_v07.blend', ROOT/'engineering/interfaces/body_interfaces_v1_0_0.json'
 out = Path(sys.argv[sys.argv.index('--')+1]).resolve()
 if ROOT in out.parents:
     raise SystemExit('Use uma pasta fora do repositório.')

@@ -15,6 +15,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT/'scripts/sculpt_v07'))
 import validate_interfaces as I  # noqa: E402
 
+FIRST = 'engineering/interfaces/body_interfaces_v1_0_0.json'      # o último contrato com a cauda
 digest = lambda: hashlib.sha256((ROOT/I.CONTRACT).read_bytes()).hexdigest()
 
 
@@ -25,9 +26,9 @@ class InterfaceTest(unittest.TestCase):
     def tearDown(self):
         self.assertEqual(digest(), self.before, 'o contrato canônico foi alterado pelo teste')
 
-    def codes(self, change=None):
+    def codes(self, change=None, contract=I.CONTRACT):
         """Códigos de erro do contrato com `change(doc, {id: interface})` aplicado numa cópia."""
-        doc = json.loads((ROOT/I.CONTRACT).read_text(encoding='utf-8'))
+        doc = json.loads((ROOT/contract).read_text(encoding='utf-8'))
         if change:
             change(doc, {i['interface_id']: i for i in doc['interfaces']})
         with tempfile.TemporaryDirectory() as tmp:
@@ -45,7 +46,20 @@ class InterfaceTest(unittest.TestCase):
         self.assertEqual({i['manufacturing_clearance_status'] for i in doc['interfaces']}, {'pending'})
 
     def test_missing_interface(self):
-        self.assertIn('I_MISSING', self.codes(lambda d, i: d['interfaces'].remove(i['tail_root'])))
+        self.assertIn('I_MISSING', self.codes(lambda d, i: d['interfaces'].remove(i['shirt_hem'])))
+
+    def test_archived_contract_is_valid(self):
+        self.assertEqual(I.check(ROOT, ROOT/FIRST), [])
+        self.assertIn('I_MISSING', self.codes(lambda d, i: d['interfaces'].remove(i['tail_root']), FIRST))
+
+    def test_only_the_tail_left_the_contract(self):
+        old, new = (json.loads((ROOT/p).read_text(encoding='utf-8')) for p in (FIRST, I.CONTRACT))
+        self.assertEqual([i for i in old['interfaces'] if i['interface_id'] not in I.TAIL], new['interfaces'])
+
+    def test_retired_interface_cannot_come_back(self):
+        tail = next(i for i in json.loads((ROOT/FIRST).read_text(encoding='utf-8'))['interfaces'] if i['interface_id'] == 'tail_root')
+        self.assertIn('I_RETIRED', self.codes(lambda d, i: d['interfaces'].append(tail)))
+        self.assertIn('I_RETIRED', self.codes(lambda d, i: d.pop('retired_interfaces')))
 
     def test_null_normal(self):
         self.assertIn('I_NORMAL', self.codes(lambda d, i: i['neck'].update(normal_vector=[0, 0, 0])))
@@ -81,7 +95,7 @@ class InterfaceTest(unittest.TestCase):
 
     def test_interface_outside_object(self):
         """Dentro da caixa da peça, um deslocamento central só aparece medindo a malha: ver scripts/sculpt_v07/sabotage.py."""
-        self.assertIn('I_POSITION', self.codes(lambda d, i: i['tail_segment'].update(position_mm=[0, -30, 105])))
+        self.assertIn('I_POSITION', self.codes(lambda d, i: i['tail_segment'].update(position_mm=[0, -30, 105]), FIRST))
 
     def test_flipped_axes(self):
         self.assertIn('I_AXES', self.codes(lambda d, i: i['shirt_hem'].update(tangent_reference=[-1, 0, 0])))
@@ -90,13 +104,13 @@ class InterfaceTest(unittest.TestCase):
         self.assertIn('I_GEOMETRY', self.codes(lambda d, i: d.update(geometry_git_blob='a'*40)))
 
     def test_revision_item_is_checked_against_its_own_geometry(self):
-        self.assertIn('I_ORIGIN', self.codes(lambda d, i: i['tail_segment'].update(source_geometry_blob=d['geometry_git_blob'])))
+        self.assertIn('I_ORIGIN', self.codes(lambda d, i: i['tail_segment'].update(source_geometry_blob=d['geometry_git_blob']), FIRST))
 
     def test_unknown_revision_file(self):
-        self.assertIn('I_GEOMETRY', self.codes(lambda d, i: i['tail_segment'].update(source_geometry_file='blender/blockout/outra.blend')))
+        self.assertIn('I_GEOMETRY', self.codes(lambda d, i: i['tail_segment'].update(source_geometry_file='blender/blockout/outra.blend'), FIRST))
 
     def test_tail_segment_on_the_right_side(self):
-        self.assertIn('I_SIDE', self.codes(lambda d, i: i['tail_segment'].update(position_mm=[20.0, -35, 45])))
+        self.assertIn('I_SIDE', self.codes(lambda d, i: i['tail_segment'].update(position_mm=[20.0, -35, 45]), FIRST))
 
     def test_invented_commit(self):
         self.assertIn('I_ORIGIN', self.codes(lambda d, i: d.update(geometry_source_commit='0'*40)))

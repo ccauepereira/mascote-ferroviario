@@ -12,7 +12,7 @@ import sdf
 from mesh import Field
 import body
 
-CONTRACT = ROOT/'engineering/interfaces/body_interfaces.json'
+CONTRACT = ROOT/'engineering/interfaces/body_interfaces_v1_0_0.json'
 # Seções do braço: as da V7 acima do pulso e um pulso mais fino (a mão agora é peça própria).
 ARM = [(92, 39.6, 50.6, -6.5, 7), (96, 38.4, 51.8, -8.6, 8.6), (99, 38.6, 51.8, -9.6, 8), (101, 38.6, 52.2, -11.4, 6.6)]+[r for r in body.ARM if r[0] >= 105]
 

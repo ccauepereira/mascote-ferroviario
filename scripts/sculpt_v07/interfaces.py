@@ -22,7 +22,7 @@ from v02_field import spline  # noqa: E402
 
 ROOT = HERE.parents[1]
 BLEND = 'blender/blockout/mascote_sculpt_v07.blend'
-CONTRACT = 'engineering/interfaces/body_interfaces.json'
+CONTRACT = 'engineering/interfaces/body_interfaces_v1_0_0.json'
 OBJECTS = 'engineering/measurements/v07_objects.csv'
 HEAD, SHIRT, SHORTS = 'Cabeça • focinho e mandíbula', 'Camisa • caixa torácica', 'Shorts • pelve e coxas'
 SIDES = {'right': ('D', 1), 'left': ('E', -1)}

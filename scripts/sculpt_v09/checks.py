@@ -27,7 +27,7 @@ from protected_blend import git_blob  # noqa: E402
 V8 = ROOT/'blender/blockout/mascote_sculpt_v08.blend'
 CANON = ROOT/'blender/blockout/mascote_sculpt_v09.blend'
 CONTRACT = ROOT/'engineering/interfaces/body_interfaces.json'
-CONTRACT_BLOB = 'd04186fa6eaad68ef55260943d839ef75dcd8e17'
+CONTRACT_BLOB = '79e3cea47a48c02cb2b8993e627eb24e4a0f3c65'     # versão 2.0.0, sem as interfaces da cauda (PC-004)
 PARTS_BLOB = 'a8dbc28d94b67c9a3ebeef932184096778636d26'
 CSV, MARKS = ROOT/'engineering/measurements/color_boundaries_2d.csv', ROOT/'engineering/measurements/color_emblems_2d.csv'
 SHIRT, SHORTS = 'Camisa • caixa torácica', 'Shorts • pelve e coxas'

@@ -147,6 +147,6 @@
   "Salvar geometria nova em um arquivo posterior à V9.1 (mascote_sculpt_v10.blend em diante); nunca sobre V1, V2, V3, V4, V5, V6, V7, V7.2, V8, V9 ou V9.1.",
   "Não executar scripts/correct_blockout_v02.py sem V02_OUT apontando para outro arquivo.",
   "Rodar a validação dimensional e comparar renders das regiões adjacentes.",
-  "Cauda: seguir o caminho da UD-021, aprovado na V7.2 em 25/12/2026. As faixas \"Cauda, Z da ponta\" e \"Cauda, Z do arco inferior\" valem; os alvos 88 e 54 de design_targets são estimativas da REF-003, superadas."
+  "Cauda: retirada na V9.1 (UD-034, PC-004). As faixas e os alvos de cauda deste arquivo valem só para V1 a V9, como histórico; não se aplicam a partir da V9.1."
  ]
 }

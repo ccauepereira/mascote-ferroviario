@@ -450,8 +450,39 @@
      ]
     }
    },
-   "minItems": 15,
+   "minItems": 13,
    "maxItems": 15
+  },
+  "retired_interfaces": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "interface_id",
+     "decision",
+     "proposal",
+     "last_contract"
+    ],
+    "properties": {
+     "interface_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "decision": {
+      "type": "string",
+      "minLength": 1
+     },
+     "proposal": {
+      "type": "string",
+      "minLength": 1
+     },
+     "last_contract": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
   }
  }
 }

@@ -20,7 +20,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent))
 from protected_blend import git_blob  # noqa: E402
 
-V72, CONTRACT = ROOT/'blender/blockout/mascote_sculpt_v07_2.blend', ROOT/'engineering/interfaces/body_interfaces.json'
+V72, CONTRACT = ROOT/'blender/blockout/mascote_sculpt_v07_2.blend', ROOT/'engineering/interfaces/body_interfaces_v1_0_0.json'
 args = sys.argv[sys.argv.index('--')+1:]
 out, only = Path(args[0]).resolve(), args[1:]
 if ROOT in out.parents:

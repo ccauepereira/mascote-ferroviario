@@ -35,18 +35,23 @@ Origem: decisão do usuário em 24/12/2026. Aprovada e aplicada na mesma data.
 A lâmina é excluída ignorando os vértices com |X| ≤ 5,5 mm e Z ≥ 170. A tabela de envelopes de
 `docs/geometry_spec.md` não foi alterada.
 
-## PC-004 — interfaces e requisitos da cauda sem uso (proposta, aguarda o usuário)
+## PC-004 — interfaces e requisitos da cauda sem uso (aprovada)
 
-Origem: UD-034, de 25/12/2026: o mascote não tem mais cauda. **Nada abaixo foi aplicado**; o contrato
-`engineering/interfaces/body_interfaces.json` continua com o mesmo hash.
+Origem: UD-034, de 25/12/2026: o mascote não tem mais cauda. Autorizada pelo usuário e aplicada em
+25/12/2026: o contrato passou da versão 1.0.0 para a 2.0.0.
 
-| Onde | Texto atual | Proposta |
+| Onde | Texto anterior | Texto novo |
 |---|---|---|
-| `engineering/interfaces/body_interfaces.json`, `tail_root` | interface congelada entre cauda e short | retirar em nova versão do contrato |
-| `engineering/interfaces/body_interfaces.json`, `tail_segment` | candidato a divisão da cauda | retirar em nova versão do contrato |
+| `engineering/interfaces/body_interfaces.json`, `tail_root` | interface congelada entre cauda e short | retirada na versão 2.0.0 |
+| `engineering/interfaces/body_interfaces.json`, `tail_segment` | candidato a divisão da cauda | retirada na versão 2.0.0 |
 | `docs/requirements/anatomical.md`, RA-017 | descreve a cauda | "Sem cauda (UD-034)" |
 | `engineering/specifications/anatomy_regions.json`, TAIL | caminho da UD-021 | região sem geometria |
 | `engineering/specifications/modeling_constraints.json` | três faixas e uma nota sobre a cauda | não se aplicam a partir da V9.1 |
 
 Impacto: a cauda deixa de ser peça do G3, sem conector nem divisão. Componentes afetados: cauda e short (o short já é
-fechado atrás). Revalidação: `scripts/sculpt_v07/validate_interfaces.py` exige hoje `tail_segment` e mudaria junto.
+fechado atrás). As outras 13 interfaces não mudaram.
+
+O contrato 1.0.0 fica guardado, byte a byte, em `engineering/interfaces/body_interfaces_v1_0_0.json`, e é ele que os
+validadores da V7, da V7.2 e da V8 leem. `scripts/sculpt_v07/validate_interfaces.py` aceita os dois e recusa a volta das
+interfaces da cauda no 2.x. As faixas de cauda, a tabela de envelopes de `docs/geometry_spec.md` e as notas do short sobre a
+raiz da cauda ficam como histórico da V1 à V9.

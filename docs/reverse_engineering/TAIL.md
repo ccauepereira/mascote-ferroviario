@@ -11,19 +11,19 @@ Objetos Blender: Cauda, Shorts • pelve e coxas
 Observado nas referências:
 
 - REF-003: cauda central descendente vista de trás e gancho voltado para trás no perfil
-- REF-001/002 mostram gancho lateral à esquerda anatômica; a UD-021 concilia as duas leituras
+- REF-001/002 mostram gancho lateral à esquerda anatômica; a UD-021 conciliava as duas leituras até a V9
 - Seção cheia e redonda, afunilando em ponta
 
 | Aspecto | Definição |
 |---|---|
-| Anatomia 3D esperada | Raiz sacral espessa no plano médio, descida pelo centro das costas, desvio para o lado esquerdo por trás da perna e gancho para trás e para cima, com a ponta por fora da perna esquerda (UD-021). |
+| Anatomia 3D esperada | Sem cauda (UD-034): a região não tem geometria a partir da V9.1; o short é fechado e liso atrás. As referências mostram uma cauda; a divergência é consciente. |
 | Volumes primários | raiz, barriga, ponta |
 | Volumes secundários | sulco ventral visível na REF-003 |
-| Transições | Sai do sacro através do short. |
+| Transições | Nenhuma: sem abertura nem marca no short. |
 | Superfície | Lisa; sulco ventral opcional. |
-| Restrições | eixo no plano sagital (X≈0) só na raiz; desvio para X− abaixo de tail_root (UD-021); ponta em Z 66–73, entre o topo do meião e a bainha do short; arco inferior em Z 28–39; largura estimada na barriga ≈17 mm; folga cauda–membro inferior ≥ 5 mm |
+| Restrições | nenhum objeto Cauda a partir da V9.1 (UD-034); as medidas de cauda valem só para V1 a V9, como histórico |
 | Estado na V2 | Gancho lateral conforme REF-001/002; precisa ser refeito para a configuração escolhida. |
-| Critérios de aceitação | de costas: centrada até o desvio e, depois dele, só do lado esquerdo; de perfil: gancho para trás e para cima; de frente: nada da cauda entre as pernas; ponta por fora da perna esquerda, sem encostar |
+| Critérios de aceitação | nenhum objeto ou sobra de cauda no arquivo; de costas: short contínuo, sem furo nem marca |
 | Evidência exigida | frente, costas e duas laterais |
 
 Proporções (mm; referência estimada por perspectiva, sem calibração):

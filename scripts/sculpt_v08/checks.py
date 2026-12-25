@@ -21,7 +21,7 @@ import pieces
 
 V72 = ROOT/'blender/blockout/mascote_sculpt_v07_2.blend'
 CANON = ROOT/'blender/blockout/mascote_sculpt_v08.blend'
-CONTRACT = ROOT/'engineering/interfaces/body_interfaces.json'
+CONTRACT = ROOT/'engineering/interfaces/body_interfaces_v1_0_0.json'
 CONTRACT_BLOB = 'd04186fa6eaad68ef55260943d839ef75dcd8e17'     # o congelado na main 5f73cc4
 SHIRT, SHORTS = interfaces.SHIRT, interfaces.SHORTS
 CHANGED = [SHIRT, 'Braço D', 'Braço E', 'Perna D', 'Perna E']
