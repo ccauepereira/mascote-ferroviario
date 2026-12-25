@@ -28,6 +28,19 @@ Registro das decisões que o usuário tomou em conversa. Ordem de autoridade do 
 | UD-020 | **A plaquinha do peito leva as duas estrelas**, como no escudo oficial. A base continua sem estrela (UD-010). | G2-15, G3-03 |
 | UD-021 | **Caminho da cauda que concilia as duas referências**: raiz aprovada no meio, logo abaixo do cós; desce pelo centro das costas (REF-003); o gancho desvia para o lado esquerdo anatômico (X−), para trás e para cima; de frente, a ponta aparece por fora da perna esquerda (REF-002), entre a altura da bainha do short e a do meião. Nada da cauda entre as pernas na vista de frente. Substitui a escolha anterior de seguir só a REF-003. | G2-13 (revisão 2), G2-16, G3-06 |
 
+
+## 25/12/2026 — fabricação, cores e componentes modulares
+
+| ID | Decisão | Aplicar em |
+| --- | --- | --- |
+| UD-022 | **A garganta branca do tubarão será uma peça branca encaixada.** A localização da emenda será proposta e submetida à aprovação visual. A cabeça V6 aprovada é imutável; eventuais alojamentos exigem uma versão nova e tarefa explicitamente autorizada. | G2-15 (mapear interface sem editar cabeça), estudo de cabeça modular a formalizar, G3-01/G3-04/G3-06 |
+| UD-023 | **Manter a parte inferior da cauda clara (B5)** como requisito estético atual. Comparar alternativas de fabricação e custo antes de escolher processo; eventual retirada da região clara depende de nova decisão humana. Preservar trajetória da cauda UD-021. | G2-15/G2-16, G3-01/G3-04 |
+| UD-024 | **Cerca de 20 peças é um cenário inicial de comparação, não meta, mínimo ou limite rígido.** A decisão final de partição busca menor custo total: material, purga, tempo, falhas/refugo, energia, cola, montagem e qualidade. Contar peças físicas separadamente de cores, objetos no fatiador e etapas de montagem. | G3-01/G3-04/G4 |
+| UD-025 | **Dentes e olhos serão estudados como módulos encaixáveis sujeitos a ensaio**: priorizar dois módulos de dentes (superiores/inferiores), olhos brancos separados e íris/pupila pintadas à mão (UD-018). Encaixes/alojamentos não podem ser abertos na cabeça V6; a viabilidade, resistência e aparência serão verificadas antes da aprovação da solução final. | Estudo de cabeça modular a formalizar, G3-01/G3-04/G3-06/G4-03 |
+
+**Alcance:** estas decisões aprovam a intenção estética e o cenário modular, mas **não** aprovam cortes, tolerâncias, custos ou mudanças de malha específicas. A G2-15 define regiões de cor e superfícies candidatas; G3 avalia orientação de impressão, partição, custo e conectores. Não atribuir aprovação a uma hipotética tarefa G2-17 ou às datas 26/27 sem contrato e autorização próprios.
+
+
 ## Decisões anteriores já registradas em outros arquivos
 
 - G2-01 aprovada com ressalvas; C-FIN-001 resolvido (nadadeira conforme REF-003).
