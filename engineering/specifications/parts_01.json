@@ -1,0 +1,788 @@
+{
+ "schema_version": "1.0.0",
+ "task": "PARTS-01",
+ "author": "Claude Code",
+ "status": "pending_user_approval",
+ "unit": "mm",
+ "coordinate_system": "global do projeto (docs/geometry_spec.md): X+ direita anatômica, Y+ frente, Z+ para cima; exportação sem transformação",
+ "body_reference": {
+  "geometry_file": "blender/blockout/mascote_sculpt_v07_2.blend",
+  "contract": "engineering/interfaces/body_interfaces.json",
+  "contract_status": "frozen",
+  "interfaces": [
+   "right_ankle",
+   "right_sole",
+   "right_sock_top",
+   "left_ankle",
+   "left_sole",
+   "left_sock_top"
+  ]
+ },
+ "parameters": {
+  "rebaixo_do_assento": 0.6,
+  "folga_do_assento": 0,
+  "folga_chuteira_meiao": 0,
+  "folgas_status": "nominais zero; os valores de fabricação saem do G3",
+  "listras_do_meiao_abaixo_da_borda": {
+   "preta": [
+    3.0,
+    5.1
+   ],
+   "vermelha": [
+    6.4,
+    8.4
+   ]
+  },
+  "planos_das_listras": "perpendiculares à normal de sock_top, como na REF-002/003",
+  "altura_do_punho": 9.5,
+  "ressalto_do_punho": 0.72,
+  "nervuras_do_canelado": {
+   "punho": 40,
+   "perna": 20
+  },
+  "sulco_de_divisa": 0.3,
+  "cruzamentos_do_cadarco": 5,
+  "camada_de_cor_da_base": 1.2,
+  "chanfro_da_base": 0.6
+ },
+ "base": {
+  "largura_mm": 134.7,
+  "profundidade_mm": 125.8,
+  "altura_mm": 12.0,
+  "largura_minima_mm": 134.658,
+  "escala_mm_por_unidade": 0.82633,
+  "y_frente_mm": 61.42,
+  "y_ponta_mm": -64.39,
+  "biqueira_y_mm": 23.17,
+  "faixa_termina_y_mm": 25.17,
+  "centro_de_massa_conjunto_mm": [
+   -0.83,
+   0.47,
+   82.91
+  ],
+  "centro_de_massa_mascote_mm": [
+   -1.13,
+   -5.51,
+   111.18
+  ],
+  "cauda_passa_do_contorno_mm": 28.7,
+  "alternativas": {
+   "solas na área branca, 3 mm (pedido)": [
+    134.7,
+    125.8
+   ],
+   "solas dentro do contorno externo, 3 mm": [
+    127.2,
+    118.8
+   ],
+   "solas na área branca, sem margem": [
+    126.7,
+    118.4
+   ],
+   "108 mm: margem até a borda branca": -7.1,
+   "116 mm: margem até a borda branca": -4.1,
+   "125 mm: margem até a borda branca": -0.7
+  }
+ },
+ "pinos_sugeridos": {
+  "status": "sugestão para o G3; nenhum conector foi modelado",
+  "por_pe": {
+   "D": [
+    {
+     "id": "D_calcanhar",
+     "posicao_mm": [
+      25.67,
+      -6.37,
+      12.0
+     ],
+     "direcao": [
+      0,
+      0,
+      1
+     ],
+     "distancia_ao_contorno_da_sola_mm": 8.27,
+     "material_acima_do_plano_da_sola_mm": 15.0,
+     "material_na_base_abaixo_do_assento_mm": 11.4
+    },
+    {
+     "id": "D_antepé",
+     "posicao_mm": [
+      32.16,
+      9.88,
+      12.0
+     ],
+     "direcao": [
+      0,
+      0,
+      1
+     ],
+     "distancia_ao_contorno_da_sola_mm": 8.45,
+     "material_acima_do_plano_da_sola_mm": 12.7,
+     "material_na_base_abaixo_do_assento_mm": 11.4
+    }
+   ],
+   "E": [
+    {
+     "id": "E_calcanhar",
+     "posicao_mm": [
+      -25.67,
+      -6.37,
+      12.0
+     ],
+     "direcao": [
+      0,
+      0,
+      1
+     ],
+     "distancia_ao_contorno_da_sola_mm": 8.27,
+     "material_acima_do_plano_da_sola_mm": 15.0,
+     "material_na_base_abaixo_do_assento_mm": 11.4
+    },
+    {
+     "id": "E_antepé",
+     "posicao_mm": [
+      -32.16,
+      9.88,
+      12.0
+     ],
+     "direcao": [
+      0,
+      0,
+      1
+     ],
+     "distancia_ao_contorno_da_sola_mm": 8.45,
+     "material_acima_do_plano_da_sola_mm": 12.7,
+     "material_na_base_abaixo_do_assento_mm": 11.4
+    }
+   ]
+  }
+ },
+ "pecas": {
+  "chuteira_D": {
+   "3mf": "chuteira_D.3mf",
+   "solidos": {
+    "chuteira_D_preto": {
+     "triangulos": 100942,
+     "cascas": 1,
+     "volume_mm3": 7757.9,
+     "massa_pla_g": 9.62,
+     "caixa_mm": [
+      26.29,
+      38.94,
+      21.4
+     ]
+    }
+   },
+   "massa_pla_g": 9.62
+  },
+  "chuteira_E": {
+   "3mf": "chuteira_E.3mf",
+   "solidos": {
+    "chuteira_E_preto": {
+     "triangulos": 100942,
+     "cascas": 1,
+     "volume_mm3": 7757.9,
+     "massa_pla_g": 9.62,
+     "caixa_mm": [
+      26.29,
+      38.94,
+      21.4
+     ]
+    }
+   },
+   "massa_pla_g": 9.62
+  },
+  "meiao_D": {
+   "3mf": "meiao_D.3mf",
+   "solidos": {
+    "meiao_D_branco": {
+     "triangulos": 97454,
+     "cascas": 3,
+     "volume_mm3": 6025.6,
+     "massa_pla_g": 7.47,
+     "caixa_mm": [
+      23.97,
+      26.42,
+      28.33
+     ]
+    },
+    "meiao_D_preto": {
+     "triangulos": 13104,
+     "cascas": 1,
+     "volume_mm3": 1045.9,
+     "massa_pla_g": 1.3,
+     "caixa_mm": [
+      23.95,
+      26.27,
+      5.99
+     ]
+    },
+    "meiao_D_vermelho": {
+     "triangulos": 12706,
+     "cascas": 1,
+     "volume_mm3": 929.2,
+     "massa_pla_g": 1.15,
+     "caixa_mm": [
+      23.45,
+      25.47,
+      5.75
+     ]
+    }
+   },
+   "massa_pla_g": 9.92
+  },
+  "meiao_E": {
+   "3mf": "meiao_E.3mf",
+   "solidos": {
+    "meiao_E_branco": {
+     "triangulos": 97454,
+     "cascas": 3,
+     "volume_mm3": 6025.6,
+     "massa_pla_g": 7.47,
+     "caixa_mm": [
+      23.97,
+      26.42,
+      28.33
+     ]
+    },
+    "meiao_E_preto": {
+     "triangulos": 13104,
+     "cascas": 1,
+     "volume_mm3": 1045.9,
+     "massa_pla_g": 1.3,
+     "caixa_mm": [
+      23.95,
+      26.27,
+      5.99
+     ]
+    },
+    "meiao_E_vermelho": {
+     "triangulos": 12706,
+     "cascas": 1,
+     "volume_mm3": 929.2,
+     "massa_pla_g": 1.15,
+     "caixa_mm": [
+      23.45,
+      25.47,
+      5.75
+     ]
+    }
+   },
+   "massa_pla_g": 9.92
+  },
+  "base": {
+   "3mf": "base.3mf",
+   "solidos": {
+    "base_branco": {
+     "triangulos": 1734,
+     "cascas": 4,
+     "volume_mm3": 4540.2,
+     "massa_pla_g": 5.63,
+     "caixa_mm": [
+      128.67,
+      117.8,
+      1.2
+     ]
+    },
+    "base_preto": {
+     "triangulos": 3434,
+     "cascas": 1,
+     "volume_mm3": 124694.4,
+     "massa_pla_g": 154.62,
+     "caixa_mm": [
+      134.7,
+      125.8,
+      12.0
+     ]
+    },
+    "base_vermelho": {
+     "triangulos": 680,
+     "cascas": 1,
+     "volume_mm3": 1481.6,
+     "massa_pla_g": 1.84,
+     "caixa_mm": [
+      48.35,
+      62.69,
+      1.2
+     ]
+    }
+   },
+   "massa_pla_g": 162.09
+  }
+ },
+ "densidade_pla_g_cm3": 1.24,
+ "massa_total_g": 201.2,
+ "arquivos_privados": "base (BLEND, STL, 3MF) e montagem ficam em references/private/parts_01/, fora do git, até autorização",
+ "verificacoes": {
+  "pecas": [
+   {
+    "item": "objetos esperados",
+    "valor": [
+     "chuteira_D_preto",
+     "chuteira_E_preto",
+     "meiao_D_branco",
+     "meiao_D_preto",
+     "meiao_D_vermelho",
+     "meiao_E_branco",
+     "meiao_E_preto",
+     "meiao_E_vermelho"
+    ],
+    "limite": "chuteira (1 cor) e meião (3 cores) por lado",
+    "ok": true
+   },
+   {
+    "item": "meiao_E_vermelho: malha fechada",
+    "valor": 0,
+    "limite": "0 arestas sem par, volume positivo",
+    "ok": true
+   },
+   {
+    "item": "meiao_E_preto: malha fechada",
+    "valor": 0,
+    "limite": "0 arestas sem par, volume positivo",
+    "ok": true
+   },
+   {
+    "item": "meiao_E_branco: malha fechada",
+    "valor": 0,
+    "limite": "0 arestas sem par, volume positivo",
+    "ok": true
+   },
+   {
+    "item": "meiao_D_vermelho: malha fechada",
+    "valor": 0,
+    "limite": "0 arestas sem par, volume positivo",
+    "ok": true
+   },
+   {
+    "item": "meiao_D_preto: malha fechada",
+    "valor": 0,
+    "limite": "0 arestas sem par, volume positivo",
+    "ok": true
+   },
+   {
+    "item": "meiao_D_branco: malha fechada",
+    "valor": 0,
+    "limite": "0 arestas sem par, volume positivo",
+    "ok": true
+   },
+   {
+    "item": "chuteira_E_preto: malha fechada",
+    "valor": 0,
+    "limite": "0 arestas sem par, volume positivo",
+    "ok": true
+   },
+   {
+    "item": "chuteira_D_preto: malha fechada",
+    "valor": 0,
+    "limite": "0 arestas sem par, volume positivo",
+    "ok": true
+   },
+   {
+    "item": "D: casca única da chuteira",
+    "valor": 1,
+    "limite": "1",
+    "ok": true
+   },
+   {
+    "item": "D: pegada × right_sole",
+    "valor": 0.061,
+    "limite": "≤ 0,1 mm",
+    "ok": true
+   },
+   {
+    "item": "D: sola plana (Z 11.4)",
+    "valor": 0.0,
+    "limite": "plana em 0,01 mm",
+    "ok": true
+   },
+   {
+    "item": "D: boca da chuteira × right_ankle",
+    "valor": 0.029,
+    "limite": "≤ 0,1 mm",
+    "ok": true
+   },
+   {
+    "item": "D: meião × right_ankle",
+    "valor": 0.029,
+    "limite": "≤ 0,1 mm",
+    "ok": true
+   },
+   {
+    "item": "D: meião × right_sock_top",
+    "valor": 0.05,
+    "limite": "≤ 0,1 mm",
+    "ok": true
+   },
+   {
+    "item": "D: penetração chuteira–meião",
+    "valor": 0.0002,
+    "limite": "< 0,02 mm",
+    "ok": true
+   },
+   {
+    "item": "D: penetração branco–preto",
+    "valor": 0.001,
+    "limite": "< 0,005 mm",
+    "ok": true
+   },
+   {
+    "item": "D: penetração branco–vermelho",
+    "valor": 0.0006,
+    "limite": "< 0,005 mm",
+    "ok": true
+   },
+   {
+    "item": "D: penetração preto–vermelho",
+    "valor": 0.0,
+    "limite": "< 0,005 mm",
+    "ok": true
+   },
+   {
+    "item": "D: planos das listras (mm abaixo da borda)",
+    "valor": [
+     3.0,
+     5.1,
+     6.4,
+     8.4
+    ],
+    "limite": "(3.0, 5.1, 6.4, 8.4)",
+    "ok": true
+   },
+   {
+    "item": "D: divisa preto–branco, maior vão",
+    "valor": 0.0,
+    "limite": "< 0,005 mm",
+    "ok": true
+   },
+   {
+    "item": "D: divisa vermelho–branco, maior vão",
+    "valor": 0.0,
+    "limite": "< 0,005 mm",
+    "ok": true
+   },
+   {
+    "item": "E: casca única da chuteira",
+    "valor": 1,
+    "limite": "1",
+    "ok": true
+   },
+   {
+    "item": "E: pegada × left_sole",
+    "valor": 0.078,
+    "limite": "≤ 0,1 mm",
+    "ok": true
+   },
+   {
+    "item": "E: sola plana (Z 11.4)",
+    "valor": 0.0,
+    "limite": "plana em 0,01 mm",
+    "ok": true
+   },
+   {
+    "item": "E: boca da chuteira × left_ankle",
+    "valor": 0.03,
+    "limite": "≤ 0,1 mm",
+    "ok": true
+   },
+   {
+    "item": "E: meião × left_ankle",
+    "valor": 0.03,
+    "limite": "≤ 0,1 mm",
+    "ok": true
+   },
+   {
+    "item": "E: meião × left_sock_top",
+    "valor": 0.051,
+    "limite": "≤ 0,1 mm",
+    "ok": true
+   },
+   {
+    "item": "E: penetração chuteira–meião",
+    "valor": 0.0001,
+    "limite": "< 0,02 mm",
+    "ok": true
+   },
+   {
+    "item": "E: penetração branco–preto",
+    "valor": 0.0014,
+    "limite": "< 0,005 mm",
+    "ok": true
+   },
+   {
+    "item": "E: penetração branco–vermelho",
+    "valor": 0.003,
+    "limite": "< 0,005 mm",
+    "ok": true
+   },
+   {
+    "item": "E: penetração preto–vermelho",
+    "valor": 0.0,
+    "limite": "< 0,005 mm",
+    "ok": true
+   },
+   {
+    "item": "E: planos das listras (mm abaixo da borda)",
+    "valor": [
+     3.0,
+     5.1,
+     6.4,
+     8.4
+    ],
+    "limite": "(3.0, 5.1, 6.4, 8.4)",
+    "ok": true
+   },
+   {
+    "item": "E: divisa preto–branco, maior vão",
+    "valor": 0.0,
+    "limite": "< 0,005 mm",
+    "ok": true
+   },
+   {
+    "item": "E: divisa vermelho–branco, maior vão",
+    "valor": 0.0,
+    "limite": "< 0,005 mm",
+    "ok": true
+   },
+   {
+    "item": "costura gáspea: profundidade × largura",
+    "valor": [
+     0.53,
+     1.12
+    ],
+    "limite": "≥ 0,5 × ≥ 0,8 mm",
+    "ok": true
+   },
+   {
+    "item": "costura biqueira: profundidade × largura",
+    "valor": [
+     0.55,
+     1.28
+    ],
+    "limite": "≥ 0,5 × ≥ 0,8 mm",
+    "ok": true
+   },
+   {
+    "item": "costura lateral: profundidade × largura",
+    "valor": [
+     0.5,
+     1.28
+    ],
+    "limite": "≥ 0,5 × ≥ 0,8 mm",
+    "ok": true
+   },
+   {
+    "item": "cadarço: menor relevo × menor largura a meia altura",
+    "valor": [
+     0.82,
+     0.96
+    ],
+    "limite": "≥ 0,5 × ≥ 0,9 mm",
+    "ok": true
+   },
+   {
+    "item": "cadarço: cruzamentos",
+    "valor": 5,
+    "limite": "5 a 6",
+    "ok": true
+   },
+   {
+    "item": "friso da sola: profundidade",
+    "valor": 0.67,
+    "limite": "≥ 0,5 mm",
+    "ok": true
+   },
+   {
+    "item": "borda da sola: altura",
+    "valor": [
+     2.6,
+     2.95
+    ],
+    "limite": "2,5 a 3 mm",
+    "ok": true
+   },
+   {
+    "item": "canelado, perna: profundidade × largura",
+    "valor": [
+     0.57,
+     1.34
+    ],
+    "limite": "alvo 0,5 × 0,8 mm",
+    "ok": true
+   },
+   {
+    "item": "canelado, tornozelo: profundidade × largura",
+    "valor": [
+     0.58,
+     0.82
+    ],
+    "limite": "alvo 0,5 × 0,8 mm",
+    "ok": true
+   },
+   {
+    "item": "canelado, punho (hem): profundidade × largura",
+    "valor": [
+     0.55,
+     0.81
+    ],
+    "limite": "alvo 0,5 × 0,8 mm",
+    "ok": true
+   }
+  ],
+  "base": [
+   {
+    "item": "base_vermelho: malha fechada",
+    "valor": 0,
+    "limite": "0 arestas sem par, volume positivo",
+    "ok": true
+   },
+   {
+    "item": "base_preto: malha fechada",
+    "valor": 0,
+    "limite": "0 arestas sem par, volume positivo",
+    "ok": true
+   },
+   {
+    "item": "base_branco: malha fechada",
+    "valor": 0,
+    "limite": "0 arestas sem par, volume positivo",
+    "ok": true
+   },
+   {
+    "item": "largura usada × mínima calculada",
+    "valor": [
+     134.7,
+     134.66
+    ],
+    "limite": "mínima arredondada para cima em 0,1 mm",
+    "ok": true
+   },
+   {
+    "item": "altura total",
+    "valor": 12.0,
+    "limite": "12 mm",
+    "ok": true
+   },
+   {
+    "item": "proporção do escudo",
+    "valor": 0.934,
+    "limite": "0,934",
+    "ok": true
+   },
+   {
+    "item": "contorno × SVG",
+    "valor": 0.0,
+    "limite": "≤ 0,01 mm",
+    "ok": true
+   },
+   {
+    "item": "faixa FAC livre à frente das biqueiras",
+    "valor": 2.0,
+    "limite": "≥ 2 mm",
+    "ok": true
+   },
+   {
+    "item": "letras à frente das biqueiras",
+    "valor": 5.42,
+    "limite": "≥ 2 mm",
+    "ok": true
+   },
+   {
+    "item": "solas dentro da área branca",
+    "valor": 3.02,
+    "limite": "≥ 3 mm",
+    "ok": true
+   },
+   {
+    "item": "D: assento × sola",
+    "valor": 0.0,
+    "limite": "≤ 0,1 mm, 0,6 mm de profundidade",
+    "ok": true
+   },
+   {
+    "item": "D: chuteira × base, penetração no assento",
+    "valor": 0.003,
+    "limite": "≤ 0,1 mm (folga nominal zero)",
+    "ok": true
+   },
+   {
+    "item": "E: assento × sola",
+    "valor": 0.0,
+    "limite": "≤ 0,1 mm, 0,6 mm de profundidade",
+    "ok": true
+   },
+   {
+    "item": "E: chuteira × base, penetração no assento",
+    "valor": 0.031,
+    "limite": "≤ 0,1 mm (folga nominal zero)",
+    "ok": true
+   },
+   {
+    "item": "cores sem sobreposição nem vão (soma × todo)",
+    "valor": [
+     130716.16,
+     130716.15
+    ],
+    "limite": "iguais em 0,05 mm³",
+    "ok": true
+   },
+   {
+    "item": "penetração preto–branco",
+    "valor": 0.002,
+    "limite": "< 0,005 mm",
+    "ok": true
+   },
+   {
+    "item": "penetração preto–vermelho",
+    "valor": 0.0001,
+    "limite": "< 0,005 mm",
+    "ok": true
+   },
+   {
+    "item": "penetração branco–vermelho",
+    "valor": 0.0,
+    "limite": "< 0,005 mm",
+    "ok": true
+   },
+   {
+    "item": "centro de massa, conjunto com a base: margem",
+    "valor": 38.5,
+    "limite": "≥ 8 mm",
+    "ok": true
+   },
+   {
+    "item": "centro de massa, só o mascote, sobre a base: margem",
+    "valor": 34.7,
+    "limite": "≥ 8 mm",
+    "ok": true
+   },
+   {
+    "item": "cauda acima da base",
+    "valor": 23.5,
+    "limite": "≥ 20 mm (não toca)",
+    "ok": true
+   },
+   {
+    "item": "cabe na menor mesa",
+    "valor": [
+     134.7,
+     125.8
+    ],
+    "limite": "220 × 220 mm com 5 mm de borda",
+    "ok": true
+   },
+   {
+    "item": "altura do conjunto",
+    "valor": 200.0,
+    "limite": "199,5 a 200,5 mm",
+    "ok": true
+   }
+  ]
+ },
+ "pendencias": [
+  "letras FAC do escudo aguardam aprovação do clube",
+  "posição das letras na base (legíveis de frente ou escudo rígido) aguarda o usuário",
+  "conectores, folgas e pinos: G3",
+  "fatiamento e impressão não ensaiados"
+ ]
+}
