@@ -4,10 +4,10 @@
 Claude Code.
 
 ## Tarefa concluída
-Ajustes do G3, G3-07 (massa) e G3-08 (3MF mestre e manual), sobre a g3_v02. **Aprovada pelo usuário em 25/12/2026; sem merge.** A V9.1 (G2-15.2) continua sendo a última versão aprovada da escultura. O gate G2 continua aberto.
+Ajustes do G3, G3-07 (massa) e G3-08 (3MF mestre e manual), sobre a g3_v02. **Aprovada pelo usuário em 25/12/2026, com merge na main autorizado no mesmo dia.** A V9.1 (G2-15.2) continua sendo a última versão aprovada da escultura. O gate G2 continua aberto.
 
 ## Branch e commit de entrega
-feat/g3-geometria, criada da main em 79bfa2c. Sem merge.
+feat/g3-geometria, criada da main em 79bfa2c. Merge na main por avanço direto.
 
 ## Versão da malha
 blender/production/g3_v02.blend, gerado por scripts/g3/run.sh. fabrication/g3/stl_v02/ tem só as peças que mudaram (cabeça, short, perna esquerda, arcada de baixo e plaquinha do short); as outras seguem em fabrication/g3/stl/. O 3MF mestre, a base e os STLs com o escudo ficam só neste computador (references/private/g3/ e .gitignore).
@@ -31,7 +31,7 @@ scripts/g3/run.sh conferir e sabotar em Blender 4.0.2; scripts/g3/project.py con
 reports/g3_07_08.md, inspection/g3_v02/, engineering/specifications/g3_plates.json. Da v01: reports/g3_geometria.md e inspection/g3_v01/.
 
 ## Problemas pendentes
-Autorização do merge. O 3MF ainda não foi aberto num fatiador. Suporte, purga e tempo a fatiar pelo operador; o teto de 300 g só se declara depois. Folgas são hipóteses até o teste dos cupons. Cubo de purga fora do repositório. Resistência do topo da base só no teste físico. Listras do punho vistas de perfil continuam em aberto.
+O 3MF ainda não foi aberto num fatiador. Suporte, purga e tempo a fatiar pelo operador; o teto de 300 g só se declara depois. Folgas são hipóteses até o teste dos cupons. Cubo de purga fora do repositório. Resistência do topo da base só no teste físico. Listras do punho vistas de perfil continuam em aberto.
 
 ### PARTS-01, concluída em paralelo
 Chuteiras, meiões e base em escudo, feitas nas interfaces congeladas e conferidas na V8. Relatório: reports/parts_01.md; medidas e verificações: engineering/specifications/parts_01.json. Decisões do usuário: UD-025 (mascote de costas para o "FAC", substitui a UD-017), UD-026 (base compacta) e UD-027 (meião liso).
