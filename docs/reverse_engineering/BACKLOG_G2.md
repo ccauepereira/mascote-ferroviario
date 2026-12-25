@@ -255,13 +255,14 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Regiões protegidas | todas as demais do atlas |
 | Requisitos | RA-013, RA-014, RA-015, RA-016 |
 | Referências | REF-001, REF-002, REF-003 |
-| Entradas | blender/blockout/mascote_sculpt_v06.blend, engineering/specifications/anatomy_regions.json, engineering/specifications/face_details.json, docs/decisions/USER_DECISIONS.md, docs/decisions/briefing_body_details.md |
+| Entradas | blender/blockout/mascote_sculpt_v06.blend, engineering/specifications/anatomy_regions.json, engineering/specifications/face_details.json, docs/decisions/USER_DECISIONS.md, docs/decisions/briefing_body_details.md, blender/blockout/mascote_sculpt_v07_2.blend, engineering/interfaces/body_interfaces.json, docs/decisions/briefing_color_modules_g2_15_g3.md |
 | Dependências | G2-14 |
-| Objetivo geométrico | Camisa, short, meiões e chuteiras de sola lisa; rebaixos de escudos; sem nome ou número nas costas; interfaces de cor/corte preservadas. |
-| Testes | contorno frente/costas/perfis sobre REF-002/003; regressão dos objetos protegidos; dimensões e forma além de envelopes; topologia e marcos; regiões de interface G2→G3 |
-| Evidências | renders da malha real mesmas câmeras; resultado de comparação de silhueta; lista de objetos e alterações; hashes protegidos |
-| Concluída quando | UD-008, UD-009, UD-015 e UD-018 respeitadas; substitui G2-07/08 |
-| Parar se | alteração da cabeça V6 aprovada; conflito de decisão do usuário; região protegida modificada; falha geométrica crítica |
+| Objetivo geométrico | Refinar roupa e especificar zonas de cor, bainhas ocultadoras de emendas e rebaixos, seguindo UD-008/009/015/018/020 e UD-022/024/025. Propor garganta branca e módulos de dentes/olhos SEM editar, cortar ou perfurar a cabeça V6; cortes definitivos e conectores pertencem ao G3-04/G3-06. Respeitar V7.2 e body_interfaces.json congelados. |
+| Testes | contorno frente/costas/perfis sobre REF-002/003; regressão dos objetos protegidos; dimensões e forma além de envelopes; topologia e marcos; regiões de interface G2→G3; regressão explícita da V6 e da V7.2 e verificação de interfaces frozen |
+| Evidências | renders da malha real mesmas câmeras; resultado de comparação de silhueta; lista de objetos e alterações; hashes protegidos; mapa de cores por região e alternativas A/B/C/D com identificação de proposta vs. implementado |
+| Concluída quando | UD-008, UD-009, UD-015 e UD-018 respeitadas; substitui G2-07/08; instruções UD-022 e UD-025 registradas como propostas de interfaces sem modificação em regiões protegidas; montagem ainda sujeita a ensaios. |
+| Parar se | alteração da cabeça V6 aprovada; conflito de decisão do usuário; região protegida modificada; falha geométrica crítica; mudança na cabeça/pescoço V6 ou contrato V7.2 congelado sem autorização formal |
+
 
 ## G2-16 — Cauda
 
@@ -273,13 +274,14 @@ Situação de cada tarefa em [HANDOFF_G2.md](HANDOFF_G2.md). Contrato completo d
 | Regiões protegidas | todas as demais do atlas |
 | Requisitos | RA-017 |
 | Referências | REF-003 |
-| Entradas | blender/blockout/mascote_sculpt_v06.blend, engineering/specifications/anatomy_regions.json, engineering/specifications/face_details.json, docs/decisions/USER_DECISIONS.md, docs/decisions/briefing_body_details.md |
+| Entradas | blender/blockout/mascote_sculpt_v06.blend, engineering/specifications/anatomy_regions.json, engineering/specifications/face_details.json, docs/decisions/USER_DECISIONS.md, docs/decisions/briefing_body_details.md, blender/blockout/mascote_sculpt_v07_2.blend, engineering/interfaces/body_interfaces.json, docs/decisions/briefing_color_modules_g2_15_g3.md |
 | Dependências | G2-15 |
-| Objetivo geométrico | Raiz no short, descida central na vista traseira e gancho para trás e cima no perfil; sem alterar cabeça V6. |
+| Objetivo geométrico | Preservar a trajetória aprovada da cauda V7.2 (UD-021), sua raiz, inserção e interfaces congeladas; estudar a região inferior clara B5 mantida por UD-023, sem escolher cortes nem folgas finais antes de G3. |
 | Testes | contorno frente/costas/perfis sobre REF-002/003; regressão dos objetos protegidos; dimensões e forma além de envelopes; topologia e marcos; regiões de interface G2→G3 |
 | Evidências | renders da malha real mesmas câmeras; resultado de comparação de silhueta; lista de objetos e alterações; hashes protegidos |
-| Concluída quando | cauda aprovada em frente/trás/perfis, folgas revalidadas; substitui G2-09 |
+| Concluída quando | cauda aprovada em frente/trás/perfis, folgas revalidadas; substitui G2-09; B5 mantido e opções de fabricação documentadas, com decisão de interface/custo reservada a G3. |
 | Parar se | alteração da cabeça V6 aprovada; conflito de decisão do usuário; região protegida modificada; falha geométrica crítica |
+
 
 ## G2-10 — Integração anatômica
 
