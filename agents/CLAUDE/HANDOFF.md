@@ -7,7 +7,7 @@ Claude Code.
 G2-14: musculatura e mãos (V7.2 → V8). **A V8 foi aprovada pelo usuário em 25/12/2026** e está protegida. O gate G2 continua aberto.
 
 ## Branch e commit de entrega
-feat/g2-14-musculature, criada da main em 5f73cc4. Um commit por fase. Sem merge: ainda não autorizado.
+feat/g2-14-musculature, criada da main em 5f73cc4. Um commit por fase. Merge na main autorizado pelo usuário em 25/12/2026, por avanço direto; a main aponta para o HEAD que contém este registro.
 
 ## Versão da malha
 blender/blockout/mascote_sculpt_v08.blend, gerada por scripts/sculpt_v08/build.py a partir da V7.2 e de engineering/specifications/body_details.json.
@@ -34,7 +34,7 @@ reports/g2_14_musculature.md, reports/sculpt_v08_validation.md e inspection/scul
 As mãos viraram peças próprias (Mão D e Mão E), que entram 3 mm no antebraço: o G3 precisa unir ou dividir. Perto das interfaces congeladas (3 mm) não há relevo, o que limita o alto do braço e a B26. Quadríceps, panturrilha e faixa lateral aparecem pouco porque o short e o meião cobrem quase toda a perna. C-MOUTH-001 continua aberto.
 
 ## Próxima tarefa recomendada
-Merge da branch, se o usuário autorizar. Depois, G2-15 (roupa, chuteiras e plaquinhas), a partir da V8.
+G2-15 (roupa, chuteiras e plaquinhas), a partir da V8.
 
 ### Para o GPT Work: interfaces G2→G3
 - **Contrato:** engineering/interfaces/body_interfaces.json, situação `frozen` (25/12/2026). Só o Claude Code o altera. Validar com `python3 scripts/sculpt_v07/validate_interfaces.py`.
