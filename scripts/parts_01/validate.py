@@ -78,6 +78,28 @@ def overlap(a, b):
     return deep
 
 
+def beyond(white, stripe, depth, lo, hi):
+    """Quanto o branco entra na faixa lo–hi ou a listra sai dela, em mm. Exato: os sólidos são separados por planos."""
+    out = max(max(lo-d, d-hi) for d in map(depth, stripe[0]))
+    side = [depth(p) for p in white[0]]
+    for f in white[1]:
+        a, b = min(side[i] for i in f), max(side[i] for i in f)
+        out = max(out, min(b-lo, hi-a))      # triângulo inteiro de um lado da faixa dá ≤ 0
+    return max(out, 0.0)
+
+
+def wave(polar):
+    """Maior ondulação do contorno: raio de cada ponto contra a parábola ajustada à vizinhança de ±10° (a curva da perna não conta)."""
+    from mathutils import Matrix
+    out = 0.0
+    for a, r in polar:
+        near = [(((b-a+math.pi) % (2*math.pi)-math.pi)/math.radians(10), q-r) for b, q in polar]
+        near = [(x, q) for x, q in near if abs(x) < 1]
+        m = Matrix([[sum(x**(i+j) for x, _ in near) for j in range(3)] for i in range(3)])
+        out = max(out, abs((m.inverted() @ Vector([sum(q*x**i for x, q in near) for i in range(3)]))[0]))
+    return out
+
+
 def solids(meshes):
     for name, (v, f) in meshes.items():
         check(f'{name}: malha fechada', C.closed(f), C.closed(f) == 0 and C.volume(v, f)[0] > 0, '0 arestas sem par, volume positivo')
@@ -137,10 +159,12 @@ def pieces():
         check(f'{t}: meião × {side}_sock_top', round(d, 3), d <= .1, '≤ 0,1 mm')
         v = overlap(shoe, white)
         check(f'{t}: penetração chuteira–meião', round(v, 4), v < .02, '< 0,02 mm')
-        for a, b in (('branco', 'preto'), ('branco', 'vermelho'), ('preto', 'vermelho')):
-            v = overlap(M[f'meiao_{t}_{a}'], M[f'meiao_{t}_{b}'])
-            check(f'{t}: penetração {a}–{b}', round(v, 4), v < .005, '< 0,005 mm')
         depth = lambda p: F.below_top(s*p[0], p[1], p[2])
+        for a, color, (lo, hi) in (('branco', 'preto', F.STRIPES[:2]), ('branco', 'vermelho', F.STRIPES[2:])):
+            v = beyond(white, M[f'meiao_{t}_{color}'], depth, lo, hi)
+            check(f'{t}: penetração {a}–{color}', round(v, 4), v < .005, '< 0,005 mm além do plano de divisa')
+        v = overlap(M[f'meiao_{t}_preto'], M[f'meiao_{t}_vermelho'])
+        check(f'{t}: penetração preto–vermelho', round(v, 4), v < .005, '< 0,005 mm')
         black, red = [depth(p) for p in M[f'meiao_{t}_preto'][0]], [depth(p) for p in M[f'meiao_{t}_vermelho'][0]]
         got = [min(black), max(black), min(red), max(red)]
         e = max(abs(a-b) for a, b in zip(got, F.STRIPES))
@@ -174,18 +198,11 @@ def pieces():
     tops = [F.sole_top(a) for a in (-7, 0, 5, 12, 20, 28)]
     check('borda da sola: altura', [round(min(tops)-12, 2), round(max(tops)-12, 2)], min(tops) >= 14.5 and max(tops) <= 15, '2,5 a 3 mm')
     sock = tuple(M['meiao_D_branco'][k] for k in (0, 1))
-    for name, z, ribs in (('perna', 41.5, F.RIBS['perna']), ('tornozelo', 31.6, F.RIBS['perna']), ('punho (hem)', None, F.RIBS['punho'])):
+    for name, z in (('perna', 41.5), ('tornozelo', 31.6), ('punho', None)):
         at, nn = ((22, -5.7, z), (0, 0, 1)) if z else (tuple(top-8.9*n), tuple(n))
-        loop = C.S.section(*sock, at, nn)
-        smooth = F.sock(True)
-        turns = sorted((math.atan2(p[1]-F.center(p[2])[1], p[0]-F.center(p[2])[0]), smooth(*p)) for p in loop)
-        h = [d for _, d in turns]
-        mean = sum(h)/len(h)
-        length = sum(math.dist(a, b) for a, b in zip(loop, loop[1:]+loop[:1]))
-        hi, lo = sorted(h)[int(.95*len(h))], sorted(h)[int(.05*len(h))]
-        pitch = 2*math.pi/ribs
-        r = min(math.dist(p[:2], F.center(p[2])) for p in loop)
-        check(f'canelado, {name}: profundidade × largura', [round(hi-lo, 2), round(r*pitch/2, 2)], hi-lo >= .45 and r*pitch/2 >= .78, 'alvo 0,5 × 0,8 mm')
+        polar = [(math.atan2(p[1]-F.center(p[2])[1], p[0]-F.center(p[2])[0]), math.dist(p[:2], F.center(p[2]))) for p in C.S.section(*sock, at, nn)]
+        w = wave(polar)
+        check(f'meião liso, {name}: maior ondulação', round(w, 3), w <= .1, '≤ 0,1 mm')
     out = {n: {'volume': round(C.volume(*m)[0], 1), 'centro': [round(c, 3) for c in C.volume(*m)[1]]} for n, m in M.items()}
     for t in 'DE':
         box = [[round(f(p[i] for p in M[f'chuteira_{t}_preto'][0]), 2) for f in (min, max)] for i in range(3)]
@@ -215,11 +232,11 @@ def base():
     ys = [p[1] for v, _ in M.values() for p in v]
     zs = [p[2] for v, _ in M.values() for p in v]
     width, depth, height = max(xs)-min(xs), max(ys)-min(ys), max(zs)-min(zs)
-    toe = max(p[1] for f in feet.values() for p in f)
-    least = B.smallest(toe, svg, feet)
+    heel = min(p[1] for t in 'DE' for p in P[f'chuteira_{t}_preto'][0])
+    least = B.smallest(heel, svg, feet)
     check('largura usada × mínima calculada', [round(width, 2), round(least, 2)], 0 <= width-least <= .11, 'mínima arredondada para cima em 0,1 mm')
     check('altura total', round(height, 3), abs(height-12) < .001, '12 mm')
-    shape = B.regions(width, toe, svg)
+    shape = B.regions(width, heel, svg)
     ratio = depth/width
     check('proporção do escudo', round(ratio, 4), abs(ratio-152.245/163.01) < .001, '0,934')
     # contorno medido na malha × contorno do SVG
@@ -227,12 +244,11 @@ def base():
     wall = [p[:2] for p in M['base_preto'][0] if p[2] < .01 and B.edge_dist(p[:2], loop) < .3]
     d = max(min(math.dist(q, p) for q in wall) for p in loop)
     check('contorno × SVG', round(d, 4), d < .01, '≤ 0,01 mm')
-    toes = max(p[1] for t in 'DE' for p in P[f'chuteira_{t}_preto'][0])
     band = shape['faixa_preta'][0]
-    gap = min(p[1] for p in band)-toes
+    gap = heel-max(p[1] for p in band)
     letters = [p for l in shape['letras_FAC'] for p in l]
-    check('faixa FAC livre à frente das biqueiras', round(gap, 2), gap >= 1.95, '≥ 2 mm')
-    check('letras à frente das biqueiras', round(min(p[1] for p in letters)-toes, 2), min(p[1] for p in letters) > toes+2, '≥ 2 mm')
+    check('faixa FAC livre atrás dos calcanhares', round(gap, 2), gap >= 1.95, '≥ 2 mm')
+    check('letras atrás dos calcanhares', round(heel-max(p[1] for p in letters), 2), max(p[1] for p in letters) < heel-2, '≥ 2 mm')
     m = min(B.edge_dist(p, shape['borda_branca'][0])*(1 if B.inside(p, shape['borda_branca'][0]) else -1) for f in feet.values() for p in f)
     check('solas dentro da área branca', round(m, 2), m >= 2.999, '≥ 3 mm')
     # assento: contorno do rebaixo na malha × pegada da chuteira
@@ -292,12 +308,12 @@ def base():
                             'material_na_base_abaixo_do_assento_mm': 11.4})
     options = {}
     for label, kw in (('solas na área branca, 3 mm (pedido)', {}), ('solas dentro do contorno externo, 3 mm', {'region': 'contorno'}), ('solas na área branca, sem margem', {'margin': 0})):
-        w = B.smallest(toe, svg, feet, **kw)
+        w = B.smallest(heel, svg, feet, **kw)
         options[label] = [round(w, 1), round(w*152.245/163.01, 1)]
-    for w in (108, 116, 125):
-        options[f'{w} mm: margem até a borda branca'] = round(B.fits(w, toe, svg, feet, margin=0), 1)
+    for w in (116, 125, 135):
+        options[f'{w} mm: margem até a borda branca'] = round(B.fits(w, heel, svg, feet, margin=0), 1)
     return {'largura_mm': round(width, 2), 'profundidade_mm': round(depth, 2), 'altura_mm': 12.0, 'largura_minima_mm': round(least, 3), 'escala_mm_por_unidade': round(width/163.01, 5),
-            'y_frente_mm': round(max(ys), 2), 'y_ponta_mm': round(min(ys), 2), 'biqueira_y_mm': round(toe, 2), 'faixa_termina_y_mm': round(min(p[1] for p in band), 2),
+            'y_ponta_mm': round(max(ys), 2), 'y_fundo_mm': round(min(ys), 2), 'calcanhar_y_mm': round(heel, 2), 'faixa_comeca_y_mm': round(max(p[1] for p in band), 2),
             'centro_de_massa_conjunto_mm': [round(k, 2) for k in c], 'centro_de_massa_mascote_mm': [round(k, 2) for k in g],
             'cauda_passa_do_contorno_mm': round(over, 1), 'pinos_sugeridos': pins, 'alternativas': options}
 

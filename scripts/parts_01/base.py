@@ -1,6 +1,6 @@
 """Base em escudo: calcula a menor largura e monta o mosaico de cores a partir do SVG privado.
 
-blender -b --factory-startup --python-exit-code 1 -P scripts/parts_01/base.py -- [--largura mm] [--letras frente|escudo] [--nome base]
+blender -b --factory-startup --python-exit-code 1 -P scripts/parts_01/base.py -- [--largura mm] [--nome base]
 
 Tudo o que sai daqui deriva do escudo do clube e fica em references/private/parts_01/ (fora do git).
 Só a conta da largura vai para engineering/specifications/parts_01.json, gravado por validate.py.
@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as C  # noqa: E402
 
 HEIGHT, INLAY, SEAT, CHAMFER = 12.0, 1.2, .6, .6
-FRONT_GAP, SOLE_MARGIN, MASS_MARGIN = 2.0, 3.0, 8.0
+BAND_GAP, SOLE_MARGIN, MASS_MARGIN = 2.0, 3.0, 8.0
 AXIS = 199.5                                 # eixo de simetria do escudo, em unidades do SVG
 COLOR = {'contorno': 'preto', 'borda_branca': 'branco', 'faixa_preta': 'preto', 'metade_vermelha': 'vermelho', 'metade_preta': 'preto', 'letras_FAC': 'branco'}
 
@@ -82,42 +82,35 @@ def soles():
     return {t: C.sole_loop(n) for t, (n, _) in C.SIDES.items()}
 
 
-def placement(width, toe, svg):
-    """Transformação SVG → planta: faixa na frente (+Y), ponta para trás; a faixa termina FRONT_GAP à frente da biqueira."""
-    xs, ys = [p[0] for p in svg['contorno'][0]], [p[1] for p in svg['contorno'][0]]
+def placement(width, heel, svg):
+    """Transformação SVG → planta: o mascote fica de costas para a faixa (−Y) e a ponta vai para a frente (+Y).
+
+    É uma rotação do escudo inteiro: para quem olha de frente ele aparece em pé, com o FAC legível no fundo.
+    A faixa começa BAND_GAP atrás do calcanhar."""
+    xs = [p[0] for p in svg['contorno'][0]]
     s = width/(max(xs)-min(xs))
-    back = max(p[1] for p in svg['faixa_preta'][0])
-    y0 = toe+FRONT_GAP
-    # X espelhado: quem olha de frente vê o vermelho à esquerda, como no escudo do peito.
-    return s, lambda p: (-(p[0]-AXIS)*s, y0+(back-p[1])*s)
+    front = max(p[1] for p in svg['faixa_preta'][0])
+    return s, lambda p: (-(p[0]-AXIS)*s, heel-BAND_GAP+(p[1]-front)*s)
 
 
-def fits(width, toe, svg, feet, region='borda_branca', margin=SOLE_MARGIN):
-    _, to = placement(width, toe, svg)
+def fits(width, heel, svg, feet, region='borda_branca', margin=SOLE_MARGIN):
+    _, to = placement(width, heel, svg)
     loop = [to(p) for p in svg[region][0]]
     return min(edge_dist(p, loop)*(1 if inside(p, loop) else -1) for f in feet.values() for p in f)-margin
 
 
-def smallest(toe, svg, feet, **kw):
+def smallest(heel, svg, feet, **kw):
     lo, hi = 60.0, 260.0
     for _ in range(50):
         m = (lo+hi)/2
-        lo, hi = (lo, m) if fits(m, toe, svg, feet, **kw) >= 0 else (m, hi)
+        lo, hi = (lo, m) if fits(m, heel, svg, feet, **kw) >= 0 else (m, hi)
     return hi
 
 
-def regions(width, toe, svg, letters='frente'):
-    """Contornos em mm, por região. Com letters='frente' o FAC fica legível para quem está na frente."""
-    s, to = placement(width, toe, svg)
-    out = {k: [[to(p) for p in l] for l in v] for k, v in svg.items()}
-    band = out['faixa_preta'][0]
-    mid = (min(p[1] for p in band)+max(p[1] for p in band))/2
-    if letters == 'frente':                  # gira o FAC sem espelhar: topo das letras para longe de quem olha
-        low, high = (f(p[1] for l in svg['letras_FAC'] for p in l) for f in (min, max))
-        out['letras_FAC'] = [[(-(x-AXIS)*s, mid+(y-(low+high)/2)*s) for x, y in l] for l in svg['letras_FAC']]
-    else:                                    # escudo rígido, girado inteiro: o FAC aparece de cabeça para baixo de frente
-        out = {k: [[(-x, y) for x, y in l] for l in v] for k, v in out.items()}
-    return out
+def regions(width, heel, svg):
+    """Contornos em mm, por região."""
+    _, to = placement(width, heel, svg)
+    return {k: [[to(p) for p in l] for l in v] for k, v in svg.items()}
 
 
 def mosaic(shape, feet):
@@ -226,10 +219,12 @@ if __name__ == '__main__':
     args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
     get = lambda k, d: args[args.index(k)+1] if k in args else d
     svg, feet = paths(), soles()
-    toe = max(p[1] for f in feet.values() for p in f)
-    least = smallest(toe, svg, feet)
+    with bpy.data.libraries.load(str(C.BLEND)) as (src, dst):
+        dst.objects = [n for n in src.objects if n.startswith('chuteira')]
+    heel = min(v.co.y for o in dst.objects for v in o.data.vertices)
+    least = smallest(heel, svg, feet)
     width = float(get('--largura', math.ceil(least*10)/10))
-    shape = regions(width, toe, svg, get('--letras', 'frente'))
+    shape = regions(width, heel, svg)
     verts, cells, rim = mosaic(shape, feet)
     print(f'mínima {least:.3f} mm; usada {width:.1f} mm; {len(cells)} células')
     for o in list(bpy.data.objects):

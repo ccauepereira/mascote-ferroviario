@@ -25,7 +25,7 @@ spec = {
         'folgas_status': 'nominais zero; os valores de fabricação saem do G3',
         'listras_do_meiao_abaixo_da_borda': {'preta': list(F.STRIPES[:2]), 'vermelha': list(F.STRIPES[2:])},
         'planos_das_listras': 'perpendiculares à normal de sock_top, como na REF-002/003', 'altura_do_punho': F.CUFF, 'ressalto_do_punho': F.CUFF_UP,
-        'nervuras_do_canelado': F.RIBS, 'sulco_de_divisa': F.GROOVE, 'cruzamentos_do_cadarco': len(F.ROWS)-1,
+        'superficie_do_meiao': 'lisa, sem canelado e sem rugas (pedido do usuário em 25/12/2026)', 'sulco_de_divisa': F.GROOVE, 'cruzamentos_do_cadarco': len(F.ROWS)-1,
         'camada_de_cor_da_base': 1.2, 'chanfro_da_base': .6},
     'base': base['medidas'],
     'pinos_sugeridos': {'status': 'sugestão para o G3; nenhum conector foi modelado', 'por_pe': pins},
@@ -34,7 +34,7 @@ spec = {
     'massa_total_g': round(sum(p['massa_pla_g'] for p in {**out, **out_base}.values()), 1),
     'arquivos_privados': 'base (BLEND, STL, 3MF) e montagem ficam em references/private/parts_01/, fora do git, até autorização',
     'verificacoes': {'pecas': pieces['verificacoes'], 'base': base['verificacoes']},
-    'pendencias': ['letras FAC do escudo aguardam aprovação do clube', 'posição das letras na base (legíveis de frente ou escudo rígido) aguarda o usuário',
+    'pendencias': ['letras FAC do escudo aguardam aprovação do clube', 'UD-017 (faixa na frente) foi substituída pelo usuário em 25/12/2026: mascote de costas para o FAC; registrar em USER_DECISIONS na integração (G2-10)',
                    'conectores, folgas e pinos: G3', 'fatiamento e impressão não ensaiados']}
 C.SPEC.write_text(json.dumps(spec, ensure_ascii=False, indent=1)+'\n', encoding='utf-8')
 print('gravado', C.SPEC.relative_to(C.ROOT), 'massa total', spec['massa_total_g'], 'g')
