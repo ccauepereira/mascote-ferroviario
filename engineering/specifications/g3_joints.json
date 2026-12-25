@@ -1,0 +1,397 @@
+{
+ "schema_version": "1.0.0",
+ "task": "G3-06",
+ "unit": "mm",
+ "status": "hipótese até o teste dos cupons (G4)",
+ "pin_clearance_mm": 0.4,
+ "contour_clearance_per_side_mm": 0.1,
+ "end_clearance_mm": 0.4,
+ "minimum_wall_mm": 1.2,
+ "pins": [
+  {
+   "id": "pino_central",
+   "type": "pino quadrado solto",
+   "size_mm": 10,
+   "from_mm": [
+    0,
+    -3,
+    91
+   ],
+   "to_mm": [
+    0,
+    -3,
+    140.5
+   ],
+   "pin_length_mm": 48.7,
+   "hint": [
+    1,
+    0,
+    0
+   ],
+   "parts": [
+    "short",
+    "tronco_1_barra",
+    "tronco_2_faixa_preta",
+    "tronco_3_meio",
+    "tronco_4_faixa_vermelha",
+    "tronco_5_peito"
+   ]
+  },
+  {
+   "id": "pino_pescoco",
+   "type": "pino quadrado solto",
+   "size_mm": 8,
+   "from_mm": [
+    0,
+    -13,
+    148.5
+   ],
+   "to_mm": [
+    0,
+    -13,
+    172
+   ],
+   "pin_length_mm": 22.7,
+   "hint": [
+    1,
+    0,
+    0
+   ],
+   "parts": [
+    "tronco_5_peito",
+    "cabeca"
+   ]
+  },
+  {
+   "id": "pino_ombro_D",
+   "type": "pino quadrado solto",
+   "size_mm": 8,
+   "from_mm": [
+    40.416,
+    -9.294,
+    118.328
+   ],
+   "to_mm": [
+    30.931,
+    -9.263,
+    140.374
+   ],
+   "pin_length_mm": 23.2,
+   "hint": [
+    0,
+    1,
+    0
+   ],
+   "parts": [
+    "braco_D",
+    "punho_D",
+    "tronco_5_peito"
+   ]
+  },
+  {
+   "id": "pino_perna_D",
+   "type": "pino quadrado solto",
+   "size_mm": 8,
+   "from_mm": [
+    23.911,
+    -8.865,
+    44.343
+   ],
+   "to_mm": [
+    15.236,
+    1.867,
+    75.752
+   ],
+   "pin_length_mm": 33.51,
+   "hint": [
+    1,
+    0,
+    0
+   ],
+   "parts": [
+    "meiao_D",
+    "perna_D",
+    "short"
+   ]
+  },
+  {
+   "id": "pino_tornozelo_D",
+   "type": "pino quadrado solto",
+   "size_mm": 5,
+   "from_mm": [
+    24.571,
+    -5.623,
+    19.5
+   ],
+   "to_mm": [
+    24.571,
+    -5.623,
+    35.0
+   ],
+   "pin_length_mm": 14.7,
+   "hint": [
+    1,
+    0,
+    0
+   ],
+   "parts": [
+    "chuteira_D",
+    "meiao_D"
+   ]
+  },
+  {
+   "id": "pino_base_D_calcanhar",
+   "type": "pino quadrado solto",
+   "size_mm": 5,
+   "from_mm": [
+    25.67,
+    -6.37,
+    4
+   ],
+   "to_mm": [
+    25.67,
+    -6.37,
+    18
+   ],
+   "pin_length_mm": 13.2,
+   "hint": [
+    1,
+    0,
+    0
+   ],
+   "parts": [
+    "base_corpo",
+    "base_topo",
+    "chuteira_D"
+   ]
+  },
+  {
+   "id": "pino_base_D_antepé",
+   "type": "pino quadrado solto",
+   "size_mm": 5,
+   "from_mm": [
+    32.16,
+    9.88,
+    4
+   ],
+   "to_mm": [
+    32.16,
+    9.88,
+    18
+   ],
+   "pin_length_mm": 13.2,
+   "hint": [
+    1,
+    0,
+    0
+   ],
+   "parts": [
+    "base_corpo",
+    "base_topo",
+    "chuteira_D"
+   ]
+  },
+  {
+   "id": "pino_ombro_E",
+   "type": "pino quadrado solto",
+   "size_mm": 8,
+   "from_mm": [
+    -40.416,
+    -9.294,
+    118.328
+   ],
+   "to_mm": [
+    -30.931,
+    -9.263,
+    140.374
+   ],
+   "pin_length_mm": 23.2,
+   "hint": [
+    0,
+    1,
+    0
+   ],
+   "parts": [
+    "braco_E",
+    "punho_E",
+    "tronco_5_peito"
+   ]
+  },
+  {
+   "id": "pino_perna_E",
+   "type": "pino quadrado solto",
+   "size_mm": 8,
+   "from_mm": [
+    -23.909,
+    -8.865,
+    44.342
+   ],
+   "to_mm": [
+    -15.239,
+    1.867,
+    75.752
+   ],
+   "pin_length_mm": 33.51,
+   "hint": [
+    1,
+    0,
+    0
+   ],
+   "parts": [
+    "meiao_E",
+    "perna_E",
+    "short"
+   ]
+  },
+  {
+   "id": "pino_tornozelo_E",
+   "type": "pino quadrado solto",
+   "size_mm": 5,
+   "from_mm": [
+    -24.571,
+    -5.623,
+    19.5
+   ],
+   "to_mm": [
+    -24.571,
+    -5.623,
+    35.0
+   ],
+   "pin_length_mm": 14.7,
+   "hint": [
+    1,
+    0,
+    0
+   ],
+   "parts": [
+    "chuteira_E",
+    "meiao_E"
+   ]
+  },
+  {
+   "id": "pino_base_E_calcanhar",
+   "type": "pino quadrado solto",
+   "size_mm": 5,
+   "from_mm": [
+    -25.67,
+    -6.37,
+    4
+   ],
+   "to_mm": [
+    -25.67,
+    -6.37,
+    18
+   ],
+   "pin_length_mm": 13.2,
+   "hint": [
+    1,
+    0,
+    0
+   ],
+   "parts": [
+    "base_corpo",
+    "base_topo",
+    "chuteira_E"
+   ]
+  },
+  {
+   "id": "pino_base_E_antepé",
+   "type": "pino quadrado solto",
+   "size_mm": 5,
+   "from_mm": [
+    -32.16,
+    9.88,
+    4
+   ],
+   "to_mm": [
+    -32.16,
+    9.88,
+    18
+   ],
+   "pin_length_mm": 13.2,
+   "hint": [
+    1,
+    0,
+    0
+   ],
+   "parts": [
+    "base_corpo",
+    "base_topo",
+    "chuteira_E"
+   ]
+  }
+ ],
+ "glued": [
+  {
+   "parts": [
+    "cabeca",
+    "garganta"
+   ],
+   "type": "encaixe reto por baixo, folga por contorno"
+  },
+  {
+   "parts": [
+    "cabeca",
+    "arcada_superior"
+   ],
+   "type": "trilho embutido na gengiva, entra de baixo para cima"
+  },
+  {
+   "parts": [
+    "cabeca",
+    "arcada_inferior"
+   ],
+   "type": "trilho embutido na gengiva, entra de cima para baixo"
+  },
+  {
+   "parts": [
+    "cabeca",
+    "lingua"
+   ],
+   "type": "apoio colado no assoalho da boca"
+  },
+  {
+   "parts": [
+    "cabeca",
+    "olho_D"
+   ],
+   "type": "encaixe pela frente, na direção do olhar"
+  },
+  {
+   "parts": [
+    "cabeca",
+    "olho_E"
+   ],
+   "type": "encaixe pela frente, na direção do olhar"
+  },
+  {
+   "parts": [
+    "tronco_4_faixa_vermelha",
+    "plaquinha_peito"
+   ],
+   "type": "rebaixo de fundo plano com o mesmo contorno"
+  },
+  {
+   "parts": [
+    "tronco_5_peito",
+    "plaquinha_peito"
+   ],
+   "type": "estrelas em rebaixos de fundo plano"
+  },
+  {
+   "parts": [
+    "short",
+    "plaquinha_short"
+   ],
+   "type": "rebaixo de fundo plano com o mesmo contorno"
+  },
+  {
+   "parts": [
+    "base_corpo",
+    "base_topo"
+   ],
+   "type": "apoio plano sobre a parede e as nervuras"
+  }
+ ],
+ "contact": "As demais faces de junta são coincidentes (folga zero) e coladas; a posição vem dos pinos."
+}

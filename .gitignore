@@ -40,3 +40,7 @@ Thumbs.db
 
 # Comparações com as referências: só locais, nunca versionadas.
 comparacoes_privadas/
+
+# G3: peças que levam o escudo do clube, só neste computador (a base e as plaquinhas).
+/fabrication/g3/stl/base_*
+/fabrication/g3/stl/plaquinha_*
